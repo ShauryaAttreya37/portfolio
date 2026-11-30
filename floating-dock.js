@@ -188,7 +188,7 @@
   // ==========================================
   // Active Section Spy (Desktop & Mobile)
   // ==========================================
-  var sectionIds = ['top', 'research', 'projects', 'interests', 'about'];
+  var sectionIds = ['top', 'research', 'projects', 'skills', 'about'];
   var sectionElements = sectionIds
     .map(function (id) {
       return document.getElementById(id);

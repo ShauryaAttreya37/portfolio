@@ -724,89 +724,57 @@ details[open] summary {
   margin: 0.5rem;
 }
 
-.interests-section {
-  display: block;
+.skill-groups {
+  margin: 0;
+  border-top: 1px solid var(--line);
 }
 
-.interests-section .section-heading {
+.skill-group {
   display: grid;
   grid-template-columns: 9.5rem minmax(0, 1fr);
-  gap: 2rem;
-  align-items: start;
-  margin-bottom: 1.6rem;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.interests-section .section-heading h2 {
-  font-size: 1.45rem;
-}
-
-.interest-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.35fr);
-  gap: 1rem;
-  align-items: stretch;
-}
-
-.interest-grid article {
-  padding: 1.15rem 1.25rem 1.25rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.interest-grid .reading-card {
-  background: var(--wash);
-}
-
-.interest-grid h3 {
-  margin-bottom: 0.4rem;
-}
-
-.interest-grid article > p:last-child {
-  margin-bottom: 0;
+.skill-group dt {
+  padding-top: 0.3rem;
   color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.interest-number {
-  margin-bottom: 0.85rem;
-  color: var(--link);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.66rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
-.reading-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.8rem 2rem;
+.skill-group dd {
+  margin: 0;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
   padding: 0;
-  margin: 0.85rem 0 0;
+  margin: 0;
   list-style: none;
 }
 
-.shelf-note {
-  margin-bottom: 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.reading-list li {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.reading-list cite {
-  font-style: normal;
-  line-height: 1.4;
-}
-
-.reading-list span {
-  color: var(--muted);
+.skill-list li {
+  padding: 0.22rem 0.62rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.67rem;
+  font-size: 0.8rem;
   line-height: 1.45;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.skill-list li:hover {
+  border-color: var(--link);
+  background: var(--wash);
 }
 
 .two-column {
@@ -1173,20 +1141,6 @@ footer p {
     font-size: 1.45rem;
   }
 
-  .interests-section .section-heading {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .interest-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .interest-grid .reading-card {
-    grid-column: 1 / -1;
-  }
-
   .two-column {
     gap: 2rem;
   }
@@ -1203,6 +1157,11 @@ footer p {
 @media (max-width: 500px) {
   body {
     font-size: 1rem;
+  }
+
+  .skill-group {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 
   .nav-links {
@@ -1310,15 +1269,6 @@ footer p {
 
   .two-column {
     grid-template-columns: 1fr;
-  }
-
-  .interest-grid,
-  .reading-list {
-    grid-template-columns: 1fr;
-  }
-
-  .interest-grid .reading-card {
-    grid-column: auto;
   }
 }
 

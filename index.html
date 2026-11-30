@@ -790,41 +790,98 @@
         </div>
       </section>
 
-      <section class="section interests-section" id="interests" aria-labelledby="interests-title">
+      <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="section-heading">
-          <p class="section-kicker">Outside the work</p>
-          <h2 id="interests-title">Other things I enjoy</h2>
+          <p class="section-kicker">Toolkit</p>
+          <h2 id="skills-title">Coding &amp; software skills</h2>
         </div>
 
-        <div class="interest-grid">
-          <article>
-            <p class="interest-number" aria-hidden="true">01</p>
-            <h3>Soccer</h3>
-            <p>I play soccer—a welcome change of pace from long hours spent building and debugging.</p>
-          </article>
-          <article>
-            <p class="interest-number" aria-hidden="true">02</p>
-            <h3>Chess</h3>
-            <p>I enjoy chess and the quiet work of thinking through a position before making a move. I represented Kurukshetra at the zonal/district and state level in the 2024–25 season.</p>
-          </article>
-          <article class="reading-card">
-            <p class="interest-number" aria-hidden="true">03</p>
-            <h3>On my shelf</h3>
-            <p class="shelf-note">
-              These books have helped shape how I think, work, and approach difficult problems.
-            </p>
-            <ul class="reading-list">
-              <li>
-                <cite>Can’t Hurt Me</cite>
-                <span>David Goggins</span>
-              </li>
-              <li>
-                <cite>Artificial Intelligence: A Modern Approach</cite>
-                <span>4th edition · Stuart Russell and Peter Norvig</span>
-              </li>
-            </ul>
-          </article>
-        </div>
+        <dl class="skill-groups">
+          <div class="skill-group">
+            <dt>Languages</dt>
+            <dd>
+              <ul class="skill-list">
+                <li>Python</li>
+                <li>C / C++</li>
+                <li>CUDA C++</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>Julia</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Machine learning</dt>
+            <dd>
+              <ul class="skill-list">
+                <li>PyTorch</li>
+                <li>JAX</li>
+                <li>scikit-learn</li>
+                <li>DeepXDE</li>
+                <li>Vision transformers</li>
+                <li>Neural operators (FNO)</li>
+                <li>Physics-informed neural networks</li>
+                <li>Gradient-boosted trees</li>
+                <li>LangChain</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Scientific computing</dt>
+            <dd>
+              <ul class="skill-list">
+                <li>GPU computing</li>
+                <li>Lattice Boltzmann / CFD</li>
+                <li>FEniCSx</li>
+                <li>Numerical integrators (RK4, RK45)</li>
+                <li>Digital image correlation</li>
+                <li>DICOM</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Web &amp; backend</dt>
+            <dd>
+              <ul class="skill-list">
+                <li>React</li>
+                <li>TanStack</li>
+                <li>Tailwind CSS</li>
+                <li>shadcn/ui</li>
+                <li>Vite</li>
+                <li>Canvas / WebGL</li>
+                <li>PWAs</li>
+                <li>FastAPI</li>
+                <li>REST APIs</li>
+                <li>Supabase</li>
+                <li>Model Context Protocol</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Hardware</dt>
+            <dd>
+              <ul class="skill-list">
+                <li>ESP32</li>
+                <li>Arduino</li>
+                <li>Bluetooth Low Energy</li>
+                <li>Sensor integration</li>
+                <li>CadQuery</li>
+                <li>3D printing</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skill-group">
+            <dt>Tools</dt>
+            <dd>
+              <ul class="skill-list">
+                <li>Git &amp; GitHub</li>
+                <li>Linux</li>
+                <li>Jupyter</li>
+                <li>LaTeX</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <section class="section" id="about" aria-labelledby="about-title">
@@ -835,9 +892,9 @@
 
         <div class="two-column">
           <article>
-            <h3>School STEM Hub</h3>
+            <h3>Student STEM Hub</h3>
             <p>
-              I founded a school group for hands-on physics, introductory machine
+              I founded a student group for hands-on physics, introductory machine
               learning, and Arduino projects. I write workshop material and help
               younger students turn classroom ideas into working prototypes.
             </p>
@@ -915,12 +972,13 @@
           <span class="dock-dot" aria-hidden="true"></span>
         </a>
 
-        <a href="#interests" class="dock-item" aria-label="Interests" role="menuitem">
+        <a href="#skills" class="dock-item" aria-label="Skills" role="menuitem">
           <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.18" />
+            <polyline points="8 7 3 12 8 17" />
+            <polyline points="16 7 21 12 16 17" />
+            <line x1="14" y1="4" x2="10" y2="20" />
           </svg>
-          <span class="dock-tooltip" role="tooltip">Interests</span>
+          <span class="dock-tooltip" role="tooltip">Skills</span>
           <span class="dock-dot" aria-hidden="true"></span>
         </a>
 
@@ -988,12 +1046,13 @@
             <span>Projects</span>
           </a>
 
-          <a href="#interests" class="dock-mobile-item" role="menuitem">
+          <a href="#skills" class="dock-mobile-item" role="menuitem">
             <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.18" />
+              <polyline points="8 7 3 12 8 17" />
+              <polyline points="16 7 21 12 16 17" />
+              <line x1="14" y1="4" x2="10" y2="20" />
             </svg>
-            <span>Interests</span>
+            <span>Skills</span>
           </a>
 
           <a href="#about" class="dock-mobile-item" role="menuitem">
