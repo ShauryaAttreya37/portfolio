@@ -529,7 +529,7 @@ main:focus {
 /* Spec figures, laid out like a product tech-specs strip. */
 .specs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 32px;
   margin-top: clamp(48px, 6vw, 72px);
 }
@@ -539,7 +539,15 @@ main:focus {
   border-top: 1px solid var(--hair);
 }
 
+/* Four figures read better as two pairs than as four cramped columns. */
+.specs-pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 6vw, 80px);
+  row-gap: 40px;
+}
+
 .specs dt {
+  white-space: nowrap;
   color: var(--fg);
   font-size: clamp(36px, 5vw, 56px);
   font-weight: 600;
@@ -645,6 +653,37 @@ main:focus {
   line-height: 1.45;
 }
 
+/* Four segments under the figure: how far through the story you are. */
+.story-progress {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.story-progress span {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--hair);
+}
+
+.story-progress span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5f5f7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.story-progress span.is-done::after {
+  transform: scaleX(1);
+}
+
+/* Overlay: callout pills and instrument marks over the fringe field. */
 .fringe-overlay {
   overflow: visible;
   font-family: var(--font);
@@ -652,60 +691,106 @@ main:focus {
 
 .fringe-overlay .ov {
   opacity: 0;
-  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
+  transition: opacity 0.45s ease, transform 0.7s var(--ease-out);
 }
 
 .fringe-overlay text {
   fill: #f5f5f7;
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 600;
-  letter-spacing: 0;
-  paint-order: stroke;
-  stroke: #000;
-  stroke-width: 3px;
+  letter-spacing: 0.01em;
 }
 
-.ov-window rect {
+.pill rect {
+  fill: rgba(29, 29, 31, 0.86);
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 0.5;
+}
+
+.pill-blue text {
+  fill: var(--blue-on-dark);
+}
+
+.pill-verdict text {
+  font-size: 8.5px;
+}
+
+.pill-green rect {
+  fill: #30d158;
+  stroke: none;
+}
+
+.pill-green text {
+  fill: #002109;
+}
+
+.pill-red rect {
+  fill: #ff453a;
+  stroke: none;
+}
+
+.pill-red text {
+  fill: #fff;
+}
+
+.ov-dim {
+  fill: rgba(0, 0, 0, 0.62);
+}
+
+.window-frame {
   fill: none;
   stroke: #f5f5f7;
-  stroke-dasharray: 4 3;
+  stroke-dasharray: 3 3;
   stroke-width: 1;
 }
 
-.ov-sensor line {
-  stroke: #f5f5f7;
-  stroke-width: 1.5;
+.occluder {
+  fill: rgba(18, 18, 20, 0.95);
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-dasharray: 3 3;
+  stroke-width: 0.75;
 }
 
-.ov-physics path {
-  stroke: #f5f5f7;
-  stroke-width: 1.5;
-}
-
-.ov-image circle {
-  fill: none;
-  stroke: #f5f5f7;
-  stroke-width: 1.5;
-}
-
-.ov-flag rect {
-  fill: #ff453a;
-}
-
-.ov-flag text {
-  fill: #fff;
-  stroke: none;
-}
-
-.ov-occlusion text {
+.occluder-label {
   fill: var(--grey-on-dark);
-  stroke: none;
   font-weight: 500;
 }
 
-.fringe-overlay[data-phase="1"] .ov-window,
-.fringe-overlay[data-phase="2"] :is(.ov-image, .ov-physics, .ov-sensor),
-.fringe-overlay[data-phase="3"] :is(.ov-image, .ov-physics, .ov-sensor, .ov-occlusion, .ov-flag) {
+.sensor-tick,
+.physics-mark,
+.gauge-line {
+  fill: none;
+  stroke: #f5f5f7;
+  stroke-width: 1.25;
+}
+
+.gauge-projection {
+  fill: none;
+  stroke: rgba(245, 245, 247, 0.55);
+  stroke-dasharray: 2 2;
+  stroke-width: 0.75;
+}
+
+.image-mark {
+  fill: none;
+  stroke: var(--blue-on-dark);
+  stroke-width: 1.5;
+}
+
+.image-dot {
+  fill: var(--blue-on-dark);
+}
+
+.sensor-tick,
+.physics-mark,
+.gauge-line,
+.image-mark {
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9));
+}
+
+.fringe-overlay[data-phase="1"] :is(.ov-dim, .ov-window),
+.fringe-overlay[data-phase="2"] :is(.ov-sensor, .ov-gauge, .ov-physics, .ov-image, .ov-agree),
+.fringe-overlay[data-phase="3"] :is(.ov-occlusion, .ov-sensor, .ov-gauge, .ov-image, .ov-flag) {
   opacity: 1;
 }
 
@@ -718,8 +803,8 @@ main:focus {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 82vh;
-  opacity: 0.28;
+  min-height: 72vh;
+  opacity: 0.25;
   transition: opacity 0.5s ease;
 }
 
@@ -729,13 +814,14 @@ main:focus {
 
 .story-steps h3 {
   margin-bottom: 14px;
-  font-size: clamp(24px, 2.6vw, 32px);
+  font-size: clamp(26px, 2.8vw, 34px);
   font-weight: 600;
-  letter-spacing: -0.024em;
-  line-height: 1.15;
+  letter-spacing: -0.026em;
+  line-height: 1.12;
 }
 
 .story-steps p {
+  max-width: 26em;
   color: var(--muted);
   font-size: clamp(17px, 1.6vw, 19px);
 }
@@ -761,8 +847,7 @@ main:focus {
 }
 
 .product-shot figcaption,
-.flow-figure figcaption,
-.graph-figure figcaption {
+.flow-figure figcaption {
   margin-top: 14px;
   color: var(--muted);
   font-size: 12px;
@@ -952,13 +1037,11 @@ main:focus {
 
 .tiles {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 20px;
-  align-items: start;
 }
 
 .tile {
-  padding: clamp(28px, 4vw, 48px);
+  overflow: hidden;
   border-radius: 28px;
   background: var(--tile);
 }
@@ -971,17 +1054,26 @@ main:focus {
   margin-top: 14px;
 }
 
+.tile .tile-lead {
+  margin-bottom: 20px;
+  color: var(--fg);
+  font-size: clamp(19px, 1.9vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
 .tile-meta {
   margin-bottom: 8px;
   font-size: 14px;
 }
 
 .tile-title {
-  margin-bottom: 16px;
-  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 14px;
+  font-size: clamp(32px, 3.6vw, 48px);
   font-weight: 700;
-  letter-spacing: -0.028em;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .tile-title a {
@@ -989,25 +1081,61 @@ main:focus {
 }
 
 .tile .stack {
-  margin-top: 24px;
-}
-
-.graph-figure {
   margin-top: 28px;
 }
 
-.graph-figure canvas {
-  display: block;
+/* Feature tile: copy on the left, a full-height live visual on the right. */
+.tile-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+}
+
+.tile-copy {
+  padding: clamp(32px, 4.5vw, 64px);
+}
+
+.tile-visual {
+  position: relative;
+  min-height: 460px;
+  margin: 0;
+  background: #fbfbfd;
+  box-shadow: inset 1px 0 0 var(--hair);
+}
+
+.tile-visual canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 300px;
-  border-radius: 18px;
-  background: var(--mist);
+  height: 100%;
   cursor: grab;
   touch-action: pan-y;
 }
 
-.graph-figure canvas:active {
+.tile-visual canvas:active {
   cursor: grabbing;
+}
+
+.tile-visual figcaption {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  left: 24px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Row tile: title on the left, description on the right, same grid as above. */
+.tile-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  padding: clamp(32px, 4.5vw, 64px);
+  column-gap: clamp(32px, 4.5vw, 64px);
+}
+
+.tile-row .tile-title {
+  margin-bottom: 0;
 }
 
 .spec-table {
@@ -1227,9 +1355,9 @@ main:focus {
   }
 
   .story-stage {
-    top: calc(var(--nav-h) + 12px);
+    top: var(--nav-h);
     z-index: 2;
-    padding-bottom: 12px;
+    padding-block: 12px;
     background: var(--bg);
   }
 
@@ -1237,18 +1365,30 @@ main:focus {
     display: none;
   }
 
+  /* Each step is exactly the band left below the pinned figure
+     (frame at 4:3 of the column width, plus progress bar and padding). */
   .story-steps li {
-    justify-content: flex-start;
-    min-height: 60vh;
-    padding-top: 32px;
+    justify-content: center;
+    min-height: calc(100svh - var(--nav-h) - (100vw - 2 * var(--gutter)) * 0.75 - 64px);
+    padding-block: 24px;
   }
 
   .orbit-demo {
     grid-template-columns: 1fr;
   }
 
-  .tiles {
+  .tile-feature,
+  .tile-row {
     grid-template-columns: 1fr;
+  }
+
+  .tile-visual {
+    min-height: 340px;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .tile-row .tile-title {
+    margin-bottom: 16px;
   }
 }
 
@@ -1335,7 +1475,7 @@ main:focus {
   .lightbox,
   .flow-figure,
   .orbit-demo,
-  .graph-figure,
+  .tile-visual,
   .strip {
     display: none !important;
   }

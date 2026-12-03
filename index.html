@@ -79,44 +79,47 @@
               <div class="fringe-frame">
                 <canvas
                   data-photoelastic
-                  width="360"
-                  height="270"
+                  width="540"
+                  height="405"
                   role="img"
                   aria-label="Illustrated photoelastic fringe pattern around a crack tip that grows as you scroll, with markers for each estimator"
                 ></canvas>
                 <svg class="fringe-overlay" viewBox="0 0 360 270" data-phase="0" aria-hidden="true">
-                  <defs>
-                    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                      <rect width="6" height="6" fill="#1d1d1f" />
-                      <line x1="0" y1="0" x2="0" y2="6" stroke="#424245" stroke-width="3" />
-                    </pattern>
-                  </defs>
-                  <g class="ov ov-occlusion" data-ov="occlusion">
-                    <rect width="92" height="74" rx="4" fill="url(#hatch)" />
-                    <text x="6" y="12">Occluded</text>
-                  </g>
+                  <path class="ov ov-dim" data-ov="dim" fill-rule="evenodd" d="M-2000-2000H2000V2000H-2000Z M0 0V80H80V0Z" />
                   <g class="ov ov-window" data-ov="window">
-                    <rect width="80" height="80" rx="3" />
-                    <text x="0" y="-6">Measurement window</text>
+                    <rect class="window-frame" width="80" height="80" rx="5" />
+                    <g class="pill" transform="translate(0 -19)"><rect height="14" rx="7" /><text x="7" y="10">Measurement window</text></g>
+                  </g>
+                  <g class="ov ov-occlusion" data-ov="occlusion">
+                    <rect class="occluder" width="84" height="66" rx="8" />
+                    <text class="occluder-label" x="42" y="36" text-anchor="middle">Occluded</text>
+                  </g>
+                  <g class="ov ov-gauge" data-ov="gauge">
+                    <path class="gauge-projection" data-gauge-projection d="" />
+                    <path class="gauge-line" data-gauge-line d="" />
                   </g>
                   <g class="ov ov-sensor" data-ov="sensor">
-                    <line x1="0" y1="0" x2="0" y2="16" />
-                    <text x="6" y="12">Crack-length sensor</text>
+                    <path class="sensor-tick" d="M0 0V16" />
+                    <g class="pill" transform="translate(7 3)"><rect height="14" rx="7" /><text x="7" y="10">Crack-length sensor</text></g>
                   </g>
                   <g class="ov ov-physics" data-ov="physics">
-                    <path d="M-8 0H8M0-8V8" />
-                    <text x="10" y="18">Physics fit</text>
+                    <path class="physics-mark" d="M-7 0H7M0-7V7" />
+                    <g class="pill" data-pill-anchor="end" transform="translate(-10 9)"><rect height="14" rx="7" /><text x="7" y="10">Physics fit</text></g>
                   </g>
                   <g class="ov ov-image" data-ov="image">
-                    <circle r="7" />
-                    <text x="10" y="-9">Image model</text>
+                    <circle class="image-mark" r="6.5" />
+                    <circle class="image-dot" r="1.5" />
+                    <g class="pill pill-blue" transform="translate(10 -23)"><rect height="14" rx="7" /><text x="7" y="10">Image model</text></g>
+                  </g>
+                  <g class="ov ov-agree" data-ov="agree">
+                    <g class="pill pill-verdict pill-green" data-pill-anchor="middle"><rect height="16" rx="8" /><text x="8" y="11">Estimates agree</text></g>
                   </g>
                   <g class="ov ov-flag" data-ov="flag">
-                    <rect width="150" height="22" rx="11" />
-                    <text x="75" y="15" text-anchor="middle">Estimates disagree: review</text>
+                    <g class="pill pill-verdict pill-red" data-pill-anchor="middle"><rect height="16" rx="8" /><text x="8" y="11">Disagreement: flagged for review</text></g>
                   </g>
                 </svg>
               </div>
+              <div class="story-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
               <figcaption>
                 Illustration: analytic mode I isochromatic fringes around a crack tip (Irwin’s
                 two-parameter model), as a circular polariscope would show them. Not experimental data.
@@ -160,7 +163,7 @@
         </div>
 
         <div class="wrap">
-          <dl class="specs" aria-label="Selected development results">
+          <dl class="specs specs-pairs" aria-label="Selected development results">
             <div>
               <dt><span data-count="0.801" data-decimals="3">0.801</span> mm</dt>
               <dd>Median crack-tip error</dd>
@@ -172,6 +175,10 @@
             <div>
               <dt><span data-count="167">167</span></dt>
               <dd>External acquisitions from a DLR experiment the model never trained on</dd>
+            </div>
+            <div>
+              <dt><span data-count="1">1</span> of 1</dt>
+              <dd>Misses caught by the disagreement check</dd>
             </div>
           </dl>
           <p class="body-text">
@@ -483,40 +490,47 @@
 
         <!-- More work -->
         <section class="chapter theme-mist" id="more" aria-labelledby="more-title">
-          <header class="chapter-head wrap" data-reveal>
+          <header class="chapter-head wrap-wide" data-reveal>
             <h2 class="headline" id="more-title">More work.</h2>
           </header>
           <div class="tiles wrap-wide">
-            <article class="tile tile-graph">
-              <p class="tile-meta">Internship, July 2026 to present</p>
-              <h3 class="tile-title"><a href="https://github.com/OpenGraphAI/opengraph-ai">OpenGraph AI</a></h3>
-              <p>
-                Frontend designer and AI engineer on an open-source platform that turns tables, text,
-                images, audio and video into queryable knowledge graphs for AI agents.
-              </p>
-              <p>
-                I designed and built the public landing page end to end: the story, an interactive
-                graph-exploration playground and a guided pipeline walkthrough, on React 19, TanStack,
-                Tailwind and shadcn/ui with Supabase auth and graph export. It isn’t published yet; my
-                first PRs are next. I’ve also contributed to the MCP tooling for <code>opengraph-image</code>,
-                which exposes five tools so any MCP-compatible agent can build and query an image-derived
-                knowledge graph.
-              </p>
-              <figure class="graph-figure">
+            <article class="tile tile-feature">
+              <div class="tile-copy">
+                <p class="tile-meta">Internship, July 2026 to present</p>
+                <h3 class="tile-title"><a href="https://github.com/OpenGraphAI/opengraph-ai">OpenGraph AI</a></h3>
+                <p class="tile-lead">
+                  Knowledge graphs from tables, text, images, audio and video, built for AI agents to query.
+                </p>
+                <p>
+                  I’m a frontend designer and AI engineer on this open-source platform. I designed and built
+                  its public landing page end to end: the story, an interactive graph-exploration playground
+                  and a guided pipeline walkthrough, with sign-in and graph export. It isn’t published yet;
+                  my first PRs are next.
+                </p>
+                <p>
+                  I’ve also contributed to the MCP tooling for <code>opengraph-image</code>, which exposes five
+                  tools so any MCP-compatible agent can build and query an image-derived knowledge graph.
+                </p>
+                <p class="stack">Built with React 19, TypeScript, TanStack, Tailwind, shadcn/ui, Supabase, Python and MCP.</p>
+              </div>
+              <figure class="tile-visual">
                 <canvas data-graph aria-hidden="true"></canvas>
                 <figcaption>Drag a node. The layout is a spring and charge simulation.</figcaption>
               </figure>
-              <p class="stack">Built with React 19, TypeScript, TanStack, Tailwind, shadcn/ui, Supabase, Python and MCP.</p>
             </article>
-            <article class="tile">
-              <p class="tile-meta">Prototype</p>
-              <h3 class="tile-title">Open-response marking engine</h3>
-              <p>
-                A tool that compares written student answers with a teacher’s rubric. It combines
-                language-model feedback with semantic matching and fixed validation rules, so scoring is
-                more consistent and easier to audit.
-              </p>
-              <p class="stack">Built with Python, language models and REST APIs.</p>
+            <article class="tile tile-row">
+              <div>
+                <p class="tile-meta">Prototype</p>
+                <h3 class="tile-title">Open-response marking engine</h3>
+              </div>
+              <div>
+                <p class="tile-lead">Compares written student answers with a teacher’s rubric.</p>
+                <p>
+                  It combines language-model feedback with semantic matching and fixed validation rules,
+                  so scoring is more consistent and easier to audit.
+                </p>
+                <p class="stack">Built with Python, language models and REST APIs.</p>
+              </div>
             </article>
           </div>
         </section>

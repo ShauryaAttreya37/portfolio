@@ -11,14 +11,17 @@
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
 
-  var REPULSION = 1400;
+  // Lengths are tuned for a 300 px canvas and scaled to the real size.
+  var BASE_SIZE = 300;
+  var BASE_REPULSION = 1400;
+  var BASE_REST = 92; // hub-to-centre spring length
+  var LEAF_REST = 0.37; // as a fraction of BASE_REST
+  var CROSS_REST = 0.9;
   var SPRING = 0.04;
   var CENTERING = 0.004;
   var DAMPING = 0.82;
-  var REST_HUB = 92;
-  var REST_LEAF = 34;
   var SLEEP_ENERGY = 0.015;
-  var GRAB_RADIUS = 22;
+  var GRAB_RADIUS = 24;
 
   var MODALITIES = ['Tables', 'Text', 'Images', 'Audio', 'Video'];
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,12 +44,12 @@
   var leavesByHub = [];
   MODALITIES.forEach(function (name) {
     var hub = addNode('hub', name);
-    edges.push([center, hub, REST_HUB]);
+    edges.push([center, hub, 1]);
     var leaves = [];
     var count = 3 + Math.floor(random() * 3);
     for (var i = 0; i < count; i++) {
       var leaf = addNode('leaf');
-      edges.push([hub, leaf, REST_LEAF]);
+      edges.push([hub, leaf, LEAF_REST]);
       leaves.push(leaf);
     }
     leavesByHub.push(leaves);
@@ -54,11 +57,13 @@
   for (var c = 0; c < 6; c++) {
     var a = leavesByHub[c % 5];
     var b = leavesByHub[(c + 2) % 5];
-    edges.push([a[Math.floor(random() * a.length)], b[Math.floor(random() * b.length)], REST_HUB * 0.9]);
+    edges.push([a[Math.floor(random() * a.length)], b[Math.floor(random() * b.length)], CROSS_REST]);
   }
 
   var width = 0;
   var height = 0;
+  var restUnit = BASE_REST;
+  var repulsion = BASE_REPULSION;
   var dragged = -1;
   var running = false;
   var visible = false;
@@ -78,6 +83,9 @@
     var first = width === 0;
     width = rect.width;
     height = rect.height;
+    var scale = Math.max(0.8, Math.min(width, height * 1.2) / BASE_SIZE);
+    restUnit = BASE_REST * scale;
+    repulsion = BASE_REPULSION * scale * scale;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -94,7 +102,7 @@
         var dy = nodes[j].y - nodes[i].y;
         var d2 = Math.max(dx * dx + dy * dy, 36);
         var d = Math.sqrt(d2);
-        var push = REPULSION / d2;
+        var push = repulsion / d2;
         var fx = (dx / d) * push;
         var fy = (dy / d) * push;
         nodes[i].vx -= fx;
@@ -109,7 +117,7 @@
       var dx = q.x - p.x;
       var dy = q.y - p.y;
       var d = Math.sqrt(dx * dx + dy * dy) || 1;
-      var pull = SPRING * (d - edge[2]);
+      var pull = SPRING * (d - edge[2] * restUnit);
       var fx = (dx / d) * pull;
       var fy = (dy / d) * pull;
       p.vx += fx;
@@ -145,9 +153,9 @@
     });
     ctx.stroke();
 
-    ctx.font = '12px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
+    ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
     nodes.forEach(function (node, index) {
-      var radius = node.kind === 'center' ? 7 : node.kind === 'hub' ? 5 : 3;
+      var radius = node.kind === 'center' ? 8 : node.kind === 'hub' ? 5.5 : 3.5;
       ctx.fillStyle = index === dragged ? '#0071e3' : node.kind === 'leaf' ? '#86868b' : '#1d1d1f';
       ctx.beginPath();
       ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);

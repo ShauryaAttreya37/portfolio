@@ -7,7 +7,12 @@
  * to σ1 − σ2, and white-light fringe colours come from summing sin²(πΓ/λ)
  * over the visible spectrum, as in a dark-field circular polariscope.
  *
- * Scrolling through the story grows the crack and steps through the overlays.
+ * Scrolling through the story grows the crack and steps through four phases:
+ *   0  the crack grows
+ *   1  a small measurement window, everything else dimmed
+ *   2  image model, physics fit and crack-length sensor agree
+ *   3  under occlusion the image model jumps ahead; the gauge against the
+ *      sensor shows the disagreement and the prediction is flagged
  */
 (function () {
   'use strict';
@@ -18,28 +23,42 @@
   var story = canvas.closest('[data-story]');
   var overlay = story ? story.querySelector('.fringe-overlay') : null;
   var steps = story ? Array.prototype.slice.call(story.querySelectorAll('li[data-step]')) : [];
+  var progressBars = story ? Array.prototype.slice.call(story.querySelectorAll('.story-progress span')) : [];
+  var stage = story ? story.querySelector('.story-stage') : null;
+  var singleColumn = window.matchMedia('(max-width: 833px)');
 
   var W = canvas.width;
   var H = canvas.height;
+  var VIEW_W = 360; // overlay viewBox width
+  var TO_VIEW = VIEW_W / W;
   var PLATE_WIDTH = W / H; // model units; the plate is 1 unit tall
   var PX_PER_UNIT = H;
   var CRACK_Y = 0.5;
 
   var CRACK_START = 0.42;
   var CRACK_GROWTH = 0.4;
-  // Tuned so roughly three colour orders sit within ~40 px of the tip and the
-  // far field stays in dark first-order grey, as in a dark-field polariscope.
-  var K_SCALE = 760; // nm of retardation per unit of K/√(2πr)
+  // Tuned so the far field stays in dark first-order grey and the colour
+  // orders gather near the tip, as in a dark-field polariscope.
+  var K_SCALE = 640; // nm of retardation per unit of K/√(2πr)
   var T_STRESS = -60; // nm; tilts the fringe loops forward
-  var BRIGHTNESS = 1.0;
+  var BRIGHTNESS = 1.15;
+  var EXPOSURE_GAMMA = 1.8; // darkens low-order greys, keeps colour orders vivid
   var MAX_RETARDATION = 2800;
   var WASHOUT_START = 1500; // high orders wash out to white in white light
   var LUT_SIZE = 1400;
+
+  var GAUGE_Y = 26;
+  var OCCLUDED_JUMP_X = 50;
+  var OCCLUDED_JUMP_Y = -30;
+  var VERDICT_DROP = 56;
 
   var lut = buildLut();
   var image = ctx.createImageData(W, H);
   var currentLength = -1;
   var currentStep = -1;
+  var pillWidths = new Map();
+
+  /* ---------- Fringe field ---------- */
 
   function wavelengthToRgb(nm) {
     var r = 0;
@@ -97,7 +116,7 @@
       for (var c = 0; c < 3; c++) {
         var value = Math.min(1, (sum[c] / total[c]) * BRIGHTNESS);
         value = value * (1 - washout) + 0.9 * washout;
-        table[j * 3 + c] = Math.pow(value, 0.9) * 255;
+        table[j * 3 + c] = Math.pow(value, EXPOSURE_GAMMA) * 255;
       }
     }
     return table;
@@ -127,19 +146,54 @@
     }
     ctx.putImageData(image, 0, 0);
 
-    // The crack itself: a dark line from a notch at the left edge to the tip.
+    // The crack: a dark line from a notch at the left edge to the tip.
     var tipPx = tipX * PX_PER_UNIT;
     var midPx = CRACK_Y * PX_PER_UNIT;
+    var notch = H * 0.026;
     ctx.fillStyle = '#000';
     ctx.beginPath();
-    ctx.moveTo(0, midPx - 7);
-    ctx.lineTo(16, midPx - 0.8);
-    ctx.lineTo(tipPx, midPx - 0.4);
-    ctx.lineTo(tipPx, midPx + 0.4);
-    ctx.lineTo(16, midPx + 0.8);
-    ctx.lineTo(0, midPx + 7);
+    ctx.moveTo(0, midPx - notch);
+    ctx.lineTo(notch * 2.4, midPx - 1.2);
+    ctx.lineTo(tipPx, midPx - 0.5);
+    ctx.lineTo(tipPx, midPx + 0.5);
+    ctx.lineTo(notch * 2.4, midPx + 1.2);
+    ctx.lineTo(0, midPx + notch);
     ctx.closePath();
     ctx.fill();
+  }
+
+  /* ---------- Overlay ---------- */
+
+  function parseTranslate(value) {
+    var match = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)\s*\)/.exec(value || '');
+    return match ? [parseFloat(match[1]), parseFloat(match[2])] : [0, 0];
+  }
+
+  // Size each callout pill to its rendered text and honour its anchor. On a
+  // small figure the pills scale up so labels never render below ~11 px.
+  var MIN_LABEL_PX = 11;
+  var LABEL_UNITS = 8; // font size of pill text in viewBox units
+  var pillScale = 1;
+
+  function sizePills() {
+    if (!overlay) return;
+    var shownWidth = overlay.getBoundingClientRect().width || VIEW_W;
+    pillScale = Math.max(1, (MIN_LABEL_PX / LABEL_UNITS) * (VIEW_W / shownWidth));
+    Array.prototype.forEach.call(overlay.querySelectorAll('.pill'), function (pill) {
+      var text = pill.querySelector('text');
+      var rect = pill.querySelector('rect');
+      var padding = parseFloat(text.getAttribute('x')) || 7;
+      var width = text.getComputedTextLength() + padding * 2;
+      rect.setAttribute('width', width.toFixed(1));
+      pillWidths.set(pill, width * pillScale);
+
+      if (!pill.hasAttribute('data-base')) pill.setAttribute('data-base', pill.getAttribute('transform') || '');
+      var base = parseTranslate(pill.getAttribute('data-base'));
+      var anchor = pill.getAttribute('data-pill-anchor');
+      var shift = (anchor === 'end' ? -width : anchor === 'middle' ? -width / 2 : 0) * pillScale;
+      pill.setAttribute('transform',
+        'translate(' + (base[0] + shift).toFixed(1) + ' ' + base[1] + ') scale(' + pillScale.toFixed(3) + ')');
+    });
   }
 
   function place(name, x, y) {
@@ -149,15 +203,39 @@
   }
 
   function positionOverlay(crackLength, step) {
-    var tipX = crackLength * PX_PER_UNIT;
-    var tipY = CRACK_Y * PX_PER_UNIT;
+    if (!overlay) return;
+    var tipX = crackLength * PX_PER_UNIT * TO_VIEW;
+    var tipY = CRACK_Y * PX_PER_UNIT * TO_VIEW;
     var occluded = step >= 3;
+    var imageX = occluded ? tipX + OCCLUDED_JUMP_X : tipX + 2.5;
+    var imageY = occluded ? tipY + OCCLUDED_JUMP_Y : tipY - 2;
+
+    place('dim', tipX - 40, tipY - 40);
     place('window', tipX - 40, tipY - 40);
+    place('occlusion', tipX - 38, tipY - 42);
     place('sensor', tipX, 0);
-    place('physics', tipX - 5, tipY + 4);
-    place('image', occluded ? tipX + 52 : tipX + 4, occluded ? tipY - 34 : tipY - 3);
-    place('occlusion', tipX - 34, tipY - 50);
-    place('flag', Math.max(8, tipX - 176), tipY + 40);
+    place('physics', tipX - 3, tipY + 2.5);
+    place('image', imageX, imageY);
+
+    var verdictX = Math.min(VIEW_W - 100, Math.max(100, tipX));
+    place('agree', verdictX, tipY + VERDICT_DROP);
+    place('flag', verdictX, tipY + VERDICT_DROP);
+
+    // Keep the sensor's label inside the frame near the right edge.
+    var sensorPill = overlay.querySelector('[data-ov="sensor"] .pill');
+    var sensorWidth = pillWidths.get(sensorPill) || 90;
+    var flip = tipX + 7 + sensorWidth > VIEW_W - 8;
+    sensorPill.setAttribute('transform',
+      'translate(' + (flip ? -7 - sensorWidth : 7).toFixed(1) + ' 3) scale(' + pillScale.toFixed(3) + ')');
+
+    // Caliper gauge: the sensor's crack length against the image estimate.
+    var line = overlay.querySelector('[data-gauge-line]');
+    var projection = overlay.querySelector('[data-gauge-projection]');
+    line.setAttribute('d',
+      'M' + tipX.toFixed(1) + ' ' + (GAUGE_Y - 4) + 'V' + (GAUGE_Y + 4) +
+      'M' + tipX.toFixed(1) + ' ' + GAUGE_Y + 'H' + imageX.toFixed(1) +
+      'M' + imageX.toFixed(1) + ' ' + (GAUGE_Y - 4) + 'V' + (GAUGE_Y + 4));
+    projection.setAttribute('d', 'M' + imageX.toFixed(1) + ' ' + (GAUGE_Y + 4) + 'V' + (imageY - 8).toFixed(1));
   }
 
   function setStep(step) {
@@ -166,29 +244,27 @@
     steps.forEach(function (el, index) {
       el.classList.toggle('is-active', index === step);
     });
+    progressBars.forEach(function (bar, index) {
+      bar.classList.toggle('is-done', index <= step);
+    });
     if (overlay) overlay.setAttribute('data-phase', String(step));
     positionOverlay(currentLength, step);
   }
 
-  var stage = story ? story.querySelector('.story-stage') : null;
-  var singleColumn = window.matchMedia('(max-width: 833px)');
-
-  // Desktop: the step whose centre is nearest the middle of the viewport.
-  // Single column: the figure sticks to the top, so the active step is the one
-  // whose heading sits in the visible band just below it.
+  // The active step is the one whose centre is nearest the middle of the
+  // visible band: the whole viewport on desktop, or the space below the pinned
+  // figure in the single-column layout (where each step is one band tall).
   function activeStep(viewportHeight) {
     var best = 0;
     var bestDistance = Infinity;
-    var stacked = singleColumn.matches && stage;
     var reference = viewportHeight * 0.5;
-    if (stacked) {
+    if (singleColumn.matches && stage) {
       var stageBottom = stage.getBoundingClientRect().bottom;
-      reference = stageBottom + (viewportHeight - stageBottom) * 0.3;
+      reference = stageBottom + (viewportHeight - stageBottom) * 0.5;
     }
     steps.forEach(function (el, index) {
       var rect = el.getBoundingClientRect();
-      var anchor = stacked ? el.firstElementChild.getBoundingClientRect().top : rect.top + rect.height * 0.5;
-      var distance = Math.abs(anchor - reference);
+      var distance = Math.abs(rect.top + rect.height * 0.5 - reference);
       if (distance < bestDistance) {
         bestDistance = distance;
         best = index;
@@ -223,6 +299,17 @@
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    sizePills();
+    positionOverlay(currentLength, currentStep);
+    onScroll();
+  }, { passive: true });
+
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(function () {
+    sizePills();
+    positionOverlay(currentLength, currentStep);
+  });
+  sizePills();
   update();
 })();
