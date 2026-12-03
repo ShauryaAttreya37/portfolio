@@ -226,6 +226,51 @@
     cleanUrl();
   }
 
+  /* ---------- Detail sheets ---------- */
+  // A "+" link opens a <dialog> sheet with a chapter's full detail. The
+  // browser traps focus, handles Escape and restores focus on close; this adds
+  // the close button, backdrop clicks and a scroll lock on the page behind.
+  function initSheets() {
+    var root = document.documentElement;
+    var openers = Array.prototype.slice.call(document.querySelectorAll('[data-sheet-open]'));
+
+    openers.forEach(function (opener) {
+      var sheet = document.getElementById(opener.getAttribute('data-sheet-open'));
+      if (!sheet) return;
+      // Without <dialog> support the sheet's content simply shows inline.
+      if (typeof sheet.showModal !== 'function') {
+        opener.hidden = true;
+        return;
+      }
+      opener.addEventListener('click', function () {
+        sheet.showModal();
+        root.classList.add('sheet-open');
+        var panel = sheet.querySelector('.sheet-panel');
+        if (panel) panel.scrollTop = 0;
+      });
+      // Safari doesn't focus a clicked button, so return focus explicitly.
+      sheet.addEventListener('close', function () {
+        opener.focus({ preventScroll: true });
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('dialog.sheet'), function (sheet) {
+      sheet.addEventListener('close', function () {
+        root.classList.remove('sheet-open');
+      });
+      // The panel fills the dialog, so a click on the dialog itself is the backdrop.
+      sheet.addEventListener('click', function (event) {
+        if (event.target === sheet) sheet.close();
+      });
+      var closeButton = sheet.querySelector('[data-sheet-close]');
+      if (closeButton) {
+        closeButton.addEventListener('click', function () {
+          sheet.close();
+        });
+      }
+    });
+  }
+
   initNav();
   initReveal();
   initStatement();
@@ -233,6 +278,7 @@
   initHeroFade();
   initScaleIn();
   initLightboxes();
+  initSheets();
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });

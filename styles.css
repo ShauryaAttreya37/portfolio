@@ -552,6 +552,171 @@ main:focus {
   font-weight: 600;
 }
 
+/* ==========================================================================
+   Progressive disclosure: a "+" link on the page, the detail in a sheet.
+   ========================================================================== */
+
+.sheet-cta {
+  margin-top: clamp(40px, 5vw, 56px);
+}
+
+.plus-link {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(17px, 1.6vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.plus-link::after {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+    var(--tile);
+  transition: transform 0.3s var(--ease-out), background-color 0.3s;
+}
+
+.plus-link:hover::after {
+  transform: rotate(90deg);
+}
+
+.plus-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 6px;
+  border-radius: 999px;
+}
+
+.sheet {
+  width: min(880px, calc(100% - 2 * var(--gutter)));
+  max-width: none;
+  max-height: calc(100dvh - 64px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.45s var(--ease-out) both;
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+}
+
+.sheet-panel {
+  max-height: inherit;
+  padding: clamp(48px, 7vw, 80px) clamp(24px, 7vw, 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat,
+    var(--tile);
+  color: var(--fg);
+  cursor: pointer;
+  transform: rotate(45deg);
+}
+
+.sheet-close:hover {
+  background-color: var(--hair);
+}
+
+.sheet-close:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.sheet-title {
+  max-width: 18em;
+  margin-top: 8px;
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.sheet-lead {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.016em;
+  line-height: 1.38;
+}
+
+.sheet-note {
+  max-width: 44em;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.sheet .specs {
+  margin-top: 48px;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(32px, 5vw, 56px);
+  margin-top: 56px;
+}
+
+.sheet-grid p,
+.sheet .columns p {
+  color: var(--muted);
+}
+
+.sheet-grid p + p {
+  margin-top: 12px;
+}
+
+.sheet-links {
+  margin-top: 32px;
+  font-size: 17px;
+}
+
+.sheet .list-head:first-of-type {
+  margin-top: 48px;
+}
+
+html.sheet-open {
+  overflow: hidden;
+}
+
 /* Spec figures, laid out like a product tech-specs strip. */
 .specs {
   display: grid;
@@ -647,10 +812,7 @@ main:focus {
    ========================================================================== */
 
 .varpro {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+  max-width: 680px;
 }
 
 .varpro-figure canvas {
@@ -677,16 +839,6 @@ main:focus {
   font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-.varpro-notes {
-  display: grid;
-  gap: 36px;
-  padding-top: 8px;
-}
-
-.varpro-notes p {
-  color: var(--muted);
 }
 
 /* ==========================================================================
@@ -1526,8 +1678,7 @@ main:focus {
   }
 
   .tile-feature,
-  .tile-row,
-  .varpro {
+  .tile-row {
     grid-template-columns: 1fr;
   }
 
@@ -1556,6 +1707,19 @@ main:focus {
   .specs {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  /* On a phone the sheet takes the whole screen, like an iOS modal. */
+  .sheet {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .sheet-grid,
+  .sheet .specs-pairs {
+    grid-template-columns: 1fr;
   }
 
   .columns,
@@ -1672,5 +1836,25 @@ main:focus {
 
   .story-stage {
     position: static;
+  }
+
+  /* Print the detail inline, since nobody can press a button on paper. */
+  .sheet {
+    display: block;
+    position: static;
+    width: auto;
+    max-height: none;
+    box-shadow: none;
+  }
+
+  .sheet-panel {
+    max-height: none;
+    padding: 24px 0 0;
+    overflow: visible;
+  }
+
+  .sheet-cta,
+  .sheet-close {
+    display: none !important;
   }
 }
