@@ -22,6 +22,7 @@
   --fringe: #d79cff;
   --aether: #b64400;
   --flow: #64d2ff;
+  --varpro: #3634a3; /* the deep end of the residual map */
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue",
     Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -114,6 +115,11 @@ figure,
 ol,
 ul {
   margin: 0;
+}
+
+sub,
+sup {
+  line-height: 0;
 }
 
 img {
@@ -458,6 +464,10 @@ main:focus {
   color: var(--flow);
 }
 
+.eyebrow-varpro {
+  color: var(--varpro);
+}
+
 .headline {
   max-width: 15em;
   font-size: clamp(40px, 6.4vw, 80px);
@@ -610,6 +620,127 @@ main:focus {
 .js [data-reveal].is-in > * {
   opacity: 1;
   transform: none;
+}
+
+.columns-tight {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+/* ==========================================================================
+   WilliamsVarPro: residual landscape and notes
+   ========================================================================== */
+
+.varpro {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.varpro-figure canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 28px;
+  background: #fbfbfd;
+  box-shadow: 0 0 0 1px var(--hair);
+  cursor: crosshair;
+}
+
+.varpro-figure figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.varpro-readout {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.varpro-notes {
+  display: grid;
+  gap: 36px;
+  padding-top: 8px;
+}
+
+.varpro-notes p {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Papers and open-source lists
+   ========================================================================== */
+
+.papers,
+.pr-list {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 32px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.paper-status {
+  grid-row: span 2;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.paper-title {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.paper-title a {
+  color: var(--fg);
+}
+
+.paper-title a:hover {
+  color: var(--link);
+}
+
+.paper-venue {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.list-head {
+  margin: clamp(56px, 7vw, 80px) 0 12px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pr-list li {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.pr-name {
+  font-weight: 600;
+}
+
+.pr-desc {
+  color: var(--muted);
 }
 
 /* ==========================================================================
@@ -1136,6 +1267,7 @@ main:focus {
 
 .tile-row .tile-title {
   margin-bottom: 0;
+  font-size: clamp(28px, 2.8vw, 38px);
 }
 
 .spec-table {
@@ -1378,8 +1510,20 @@ main:focus {
   }
 
   .tile-feature,
-  .tile-row {
+  .tile-row,
+  .varpro {
     grid-template-columns: 1fr;
+  }
+
+  .paper,
+  .pr-list li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .paper-status {
+    grid-row: auto;
+    padding-top: 0;
   }
 
   .tile-visual {
