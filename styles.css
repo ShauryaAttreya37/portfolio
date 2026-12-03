@@ -359,6 +359,22 @@ main:focus {
   }
 }
 
+/* Animating a large blur is costly on phone GPUs; fade only. */
+@media (max-width: 833px), (pointer: coarse) {
+  .js .hero-eyebrow,
+  .js .hero-name,
+  .js .hero-sub,
+  .js .hero-actions {
+    animation-name: hero-fade-in;
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ==========================================================================
    Buttons and links
    ========================================================================== */

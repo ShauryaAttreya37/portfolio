@@ -26,6 +26,7 @@
   var MAX_SPEED_SQ = 0.2 * 0.2;
 
   var PIXELS_PER_PARTICLE = 1300;
+  var LOW_POWER_PIXELS_PER_PARTICLE = 2400; // trail drawing is the main cost on phones
   var PARTICLE_LIFE_MIN = 120;
   var PARTICLE_LIFE_SPREAD = 240;
   var TRAIL_POINTS = 14; // history kept per particle; trails are redrawn each frame
@@ -38,12 +39,18 @@
 
   var STIR_RADIUS = 7;
   var STIR_GAIN = 0.35;
-  var MAX_STEPS_PER_FRAME = 4;
-  var BOOST_FRAMES = 150; // extra steps while the hero first fades in
+  // Phones and tablets get a coarser lattice, a smaller per-frame budget and a
+  // gentler off-screen warm-up, so scrolling stays smooth on mobile CPUs.
+  var LOW_POWER = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+  var MAX_STEPS_PER_FRAME = LOW_POWER ? 3 : 4;
+  var STEP_BUDGET_MS = LOW_POWER ? 6 : 11; // drop a step per frame above this
+  var BOOST_FRAMES = LOW_POWER ? 0 : 150; // extra steps while the hero first fades in
   var BOOST_STEPS_PER_FRAME = 7;
-  var OFFSCREEN_WARMUP_STEPS = 6000;
-  var WARMUP_SLICE_MS = 8;
-  var WARMUP_PAUSE_MS = 24;
+  var OFFSCREEN_WARMUP_STEPS = LOW_POWER ? 1800 : 6000;
+  var WARMUP_SLICE_MS = LOW_POWER ? 4 : 8;
+  var WARMUP_PAUSE_MS = LOW_POWER ? 60 : 24;
+  var MAX_DPR = LOW_POWER ? 1.5 : 2;
+  var LOW_POWER_CELLS = 8000;
   var STILL_WARMUP_STEPS = 1500;
   var STILL_TRACE_STEPS = 60;
 
@@ -177,7 +184,7 @@
       cssW = rect.width;
       cssH = rect.height;
 
-      var targetCells = cssW < 700 ? 14000 : mode === 'text' ? 32000 : 24000;
+      var targetCells = LOW_POWER ? LOW_POWER_CELLS : cssW < 700 ? 14000 : mode === 'text' ? 32000 : 24000;
       cell = Math.max(3, Math.sqrt((cssW * cssH) / targetCells));
       nx = Math.ceil(cssW / cell);
       ny = Math.ceil(cssH / cell);
@@ -189,7 +196,7 @@
       uy = new Float32Array(n);
       solid = new Uint8Array(n);
 
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssH * dpr);
 
@@ -197,7 +204,7 @@
       else markCylinder();
       reset();
 
-      particleCount = Math.round((cssW * cssH) / PIXELS_PER_PARTICLE);
+      particleCount = Math.round((cssW * cssH) / (LOW_POWER ? LOW_POWER_PIXELS_PER_PARTICLE : PIXELS_PER_PARTICLE));
       particles = new Float32Array(particleCount * 3);
       trails = new Float32Array(particleCount * TRAIL_POINTS * 2);
       trailHead = new Uint8Array(particleCount);
@@ -439,7 +446,7 @@
       if (boostFrames > 0) {
         boostFrames--;
         if (elapsed > 20) boostFrames = 0;
-      } else if (elapsed > 11 && stepsPerFrame > 1) {
+      } else if (elapsed > STEP_BUDGET_MS && stepsPerFrame > 1) {
         stepsPerFrame--;
       } else if (elapsed < 5 && stepsPerFrame < MAX_STEPS_PER_FRAME) {
         stepsPerFrame++;

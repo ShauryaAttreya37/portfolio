@@ -122,21 +122,46 @@
     return table;
   }
 
-  function render(crackLength) {
-    var data = image.data;
-    var k = K_SCALE * Math.sqrt(crackLength);
-    var tipX = crackLength;
+  // The crack length moves the tip (a shift in x) and scales K, nothing else,
+  // so the trigonometry is tabulated once relative to the tip. Each scroll
+  // frame is then a multiply-add and a square root per pixel, which keeps
+  // the story smooth on phones.
+  var TIP_MIN_PX = Math.floor(CRACK_START * PX_PER_UNIT);
+  var TIP_MAX_PX = Math.ceil((PLATE_WIDTH - 0.3) * PX_PER_UNIT);
+  var FIELD_W = W + TIP_MAX_PX - TIP_MIN_PX;
+  var field = null; // per cell: sinθ/√(2πr), T·sin(1.5θ), (T·cos(1.5θ))²
+
+  function buildField() {
+    field = new Float32Array(FIELD_W * H * 3);
     for (var py = 0; py < H; py++) {
       var dy = (py + 0.5) / PX_PER_UNIT - CRACK_Y;
-      for (var px = 0; px < W; px++) {
-        var dx = (px + 0.5) / PX_PER_UNIT - tipX;
+      for (var j = 0; j < FIELD_W; j++) {
+        var dx = (j - TIP_MAX_PX + 0.5) / PX_PER_UNIT;
         var r = Math.sqrt(dx * dx + dy * dy) + 1e-4;
         var theta = Math.atan2(dy, dx);
-        var near = k / Math.sqrt(2 * Math.PI * r);
-        var a = near * Math.sin(theta) + T_STRESS * Math.sin(1.5 * theta);
         var b = T_STRESS * Math.cos(1.5 * theta);
-        var retardation = Math.sqrt(a * a + b * b);
-        var index = Math.min(LUT_SIZE - 1, ((retardation / MAX_RETARDATION) * (LUT_SIZE - 1)) | 0) * 3;
+        var q = (py * FIELD_W + j) * 3;
+        field[q] = Math.sin(theta) / Math.sqrt(2 * Math.PI * r);
+        field[q + 1] = T_STRESS * Math.sin(1.5 * theta);
+        field[q + 2] = b * b;
+      }
+    }
+  }
+
+  function render(crackLength) {
+    if (!field) buildField();
+    var data = image.data;
+    var k = K_SCALE * Math.sqrt(crackLength);
+    var tipPx = Math.min(TIP_MAX_PX, Math.max(TIP_MIN_PX, Math.round(crackLength * PX_PER_UNIT)));
+    var shift = TIP_MAX_PX - tipPx;
+    var toLut = (LUT_SIZE - 1) / MAX_RETARDATION;
+    for (var py = 0; py < H; py++) {
+      var row = py * FIELD_W + shift;
+      for (var px = 0; px < W; px++) {
+        var q = (row + px) * 3;
+        var a = k * field[q] + field[q + 1];
+        var retardation = Math.sqrt(a * a + field[q + 2]);
+        var index = Math.min(LUT_SIZE - 1, (retardation * toLut) | 0) * 3;
         var p = (py * W + px) * 4;
         data[p] = lut[index];
         data[p + 1] = lut[index + 1];
@@ -147,7 +172,6 @@
     ctx.putImageData(image, 0, 0);
 
     // The crack: a dark line from a notch at the left edge to the tip.
-    var tipPx = tipX * PX_PER_UNIT;
     var midPx = CRACK_Y * PX_PER_UNIT;
     var notch = H * 0.026;
     ctx.fillStyle = '#000';
