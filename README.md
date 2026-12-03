@@ -1,6 +1,7 @@
 # Shaurya Attreya — portfolio
 
-A small, framework-free personal website built with semantic HTML and CSS.
+A framework-free personal website in semantic HTML, CSS and vanilla JavaScript,
+laid out like an Apple product page, with live physics simulations as the visuals.
 
 ## Preview locally
 
@@ -14,11 +15,13 @@ Then open <http://localhost:8000>.
 
 ## Files
 
-- `index.html` — content, page structure, and project glimpses
-- `styles.css` — responsive light/dark styling, modal lightboxes, and print layout
-- `particle-sheet.js` — interactive 3D particle terrain canvas simulation
-- `floating-dock.js` — Aceternity-style floating dock with macOS magnification physics
-- `glass.js` — Liquid Glass pointer sheen on cards and Escape-to-close for lightboxes
+- `index.html` — content, page structure, galleries and lightboxes
+- `styles.css` — black, white and mist chapters, responsive layout, lightboxes and print
+- `js/motion.js` — navigation, scroll-lit statement, heading reveals, counters and lightbox behaviour
+- `js/fluid.js` — live D2Q9 lattice Boltzmann flow: around the hero name, and past a cylinder
+- `js/fringes.js` — CrackTwin scroll story with analytic photoelastic crack-tip fringes
+- `js/orbits.js` — one Kepler orbit integrated with Euler, RK4 and Yoshida, with energy error
+- `js/graph.js` — draggable spring-and-charge knowledge-graph sketch
 - `assets/sa-logo.webp` — optimized site mark
 - `assets/favicon.svg` — site icon
 - `assets/rsna_assets/` — RSNA project screenshots and Jupyter notebook results

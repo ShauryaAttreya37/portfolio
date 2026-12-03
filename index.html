@@ -3,1166 +3,776 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#000000">
     <meta
       name="description"
-      content="Shaurya Attreya explores physics, machine learning, scientific computing, and tools for learning."
+      content="Shaurya Attreya builds at the intersection of physics and machine learning: fluid simulation, trustworthy crack-tip estimation, wearable air-quality sensing and browser physics labs."
     >
     <meta property="og:title" content="Shaurya Attreya">
-    <meta
-      property="og:description"
-      content="Physics, machine learning, and things I build."
-    >
+    <meta property="og:description" content="Physics, machine learning, and things I build.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="assets/sa-logo.webp">
     <title>Shaurya Attreya</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <header class="nav" data-nav>
+      <div class="nav-inner">
+        <a class="nav-title" href="#top">Shaurya Attreya</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+          Menu
+        </button>
+        <nav aria-label="Sections">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#research">Research</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#skills">Toolkit</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero" id="top" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Hello, I’m</p>
-          <h1 id="page-title">Shaurya Attreya</h1>
-          <p class="lede">I build at the intersection of physics and machine learning.</p>
-          <p>
-            I specialize in deep learning frameworks, machine learning algorithms, and scientific computing.
+      <!-- Hero: live lattice Boltzmann flow, with the name as the obstacle -->
+      <section class="hero theme-dark" id="top" aria-labelledby="hero-name">
+        <canvas class="hero-flow" data-fluid="text" data-fluid-target="#hero-name" aria-hidden="true"></canvas>
+        <div class="hero-content" data-hero-content>
+          <p class="hero-eyebrow">Physics and machine learning</p>
+          <h1 class="hero-name" id="hero-name"><span data-word>Shaurya</span> <span data-word>Attreya</span></h1>
+          <p class="hero-sub">
+            I build at the intersection of physics and machine learning, with a focus on
+            deep learning frameworks, machine learning algorithms and scientific computing.
           </p>
-          <p class="contact-links">
-            <a href="mailto:shauryaattreya@gmail.com">Email</a>
-            <a href="https://github.com/ShauryaAttreya37" rel="me">GitHub</a>
-            <a href="https://www.linkedin.com/in/shaurya-attreya-ba962033b/" rel="me">LinkedIn</a>
-            <a href="https://www.physiverse.org/">Physiverse</a>
+          <p class="hero-actions">
+            <a class="button" href="#research">See the research</a>
+            <a class="more" href="mailto:shauryaattreya@gmail.com">Get in touch</a>
           </p>
         </div>
-        <div class="hero-mark" aria-hidden="true">
-          <img
-            src="assets/sa-logo.webp"
-            width="640"
-            height="640"
-            alt=""
-          >
-        </div>
+        <p class="hero-caption" data-hero-content>Live lattice Boltzmann flow around the letters. Move across it to stir.</p>
       </section>
 
-      <section class="section" id="research" aria-labelledby="research-title">
-        <div class="section-heading">
-          <p class="section-kicker">2026 · Completed</p>
-          <h2 id="research-title">CrackTwin-Trust</h2>
+      <section class="statement theme-light" aria-label="Introduction">
+        <p class="statement-text wrap" data-words>
+          I like problems where equations and data have to agree. I’ve simulated fluids on GPUs,
+          built a crack-tip estimator that asks for review when its estimates disagree, and made
+          a physics lab that runs in a browser tab.
+        </p>
+      </section>
+
+      <!-- Research: CrackTwin-Trust -->
+      <section class="chapter theme-dark" id="research" aria-labelledby="research-title">
+        <header class="chapter-head wrap" data-reveal>
+          <p class="eyebrow eyebrow-fringe">CrackTwin-Trust</p>
+          <h2 class="headline" id="research-title">A crack-tip estimator that knows when not to trust itself.</h2>
+          <p class="sub">Research project, completed in 2026.</p>
+        </header>
+
+        <div class="story wrap-wide" data-story>
+          <div class="story-stage">
+            <figure class="fringe-figure">
+              <div class="fringe-frame">
+                <canvas
+                  data-photoelastic
+                  width="360"
+                  height="270"
+                  role="img"
+                  aria-label="Illustrated photoelastic fringe pattern around a crack tip that grows as you scroll, with markers for each estimator"
+                ></canvas>
+                <svg class="fringe-overlay" viewBox="0 0 360 270" data-phase="0" aria-hidden="true">
+                  <defs>
+                    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <rect width="6" height="6" fill="#1d1d1f" />
+                      <line x1="0" y1="0" x2="0" y2="6" stroke="#424245" stroke-width="3" />
+                    </pattern>
+                  </defs>
+                  <g class="ov ov-occlusion" data-ov="occlusion">
+                    <rect width="92" height="74" rx="4" fill="url(#hatch)" />
+                    <text x="6" y="12">Occluded</text>
+                  </g>
+                  <g class="ov ov-window" data-ov="window">
+                    <rect width="80" height="80" rx="3" />
+                    <text x="0" y="-6">Measurement window</text>
+                  </g>
+                  <g class="ov ov-sensor" data-ov="sensor">
+                    <line x1="0" y1="0" x2="0" y2="16" />
+                    <text x="6" y="12">Crack-length sensor</text>
+                  </g>
+                  <g class="ov ov-physics" data-ov="physics">
+                    <path d="M-8 0H8M0-8V8" />
+                    <text x="10" y="18">Physics fit</text>
+                  </g>
+                  <g class="ov ov-image" data-ov="image">
+                    <circle r="7" />
+                    <text x="10" y="-9">Image model</text>
+                  </g>
+                  <g class="ov ov-flag" data-ov="flag">
+                    <rect width="150" height="22" rx="11" />
+                    <text x="75" y="15" text-anchor="middle">Estimates disagree: review</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption>
+                Illustration: analytic mode I isochromatic fringes around a crack tip (Irwin’s
+                two-parameter model), as a circular polariscope would show them. Not experimental data.
+              </figcaption>
+            </figure>
+          </div>
+
+          <ol class="story-steps">
+            <li data-step>
+              <h3>Follow the crack.</h3>
+              <p>
+                Engineers use camera measurements to follow fatigue cracks in metal. A model can
+                automate that work, but a confident, wrong prediction is dangerous.
+              </p>
+            </li>
+            <li data-step>
+              <h3>Physics alone wasn’t enough.</h3>
+              <p>
+                I began by trying to make a physics-informed neural network recover crack position
+                directly. It performed poorly: each small measurement window didn’t contain enough
+                information. That failure changed the research question.
+              </p>
+            </li>
+            <li data-step>
+              <h3>Let independent estimates check each other.</h3>
+              <p>
+                Instead of forcing one model to solve every case, I compared image models,
+                fracture-mechanics fits and an independent crack-length sensor, measured what
+                information was actually present, and rejected unsafe predictions.
+              </p>
+            </li>
+            <li data-step>
+              <h3>Flag the disagreement.</h3>
+              <p>
+                On clean data the image model was almost perfect. Under structured occlusion it could
+                fail confidently, while neural confidence and scalar physics residuals were both close
+                to chance. Disagreement with an independent sensor was the signal that worked.
+              </p>
+            </li>
+          </ol>
         </div>
 
-        <article class="feature">
-          <p class="feature-question">
-            Can a crack-tip estimator recognize when it should not be trusted?
-          </p>
-          <p>
-            Engineers use camera measurements to follow fatigue cracks in metal.
-            A model can automate that work, but a confident, wrong prediction is
-            dangerous. I studied how image models, fracture-mechanics fits,
-            and an independent crack-length sensor can check one another—and when
-            the system should stop and ask for review.
-          </p>
-
-          <dl class="results" aria-label="Selected development results">
+        <div class="wrap">
+          <dl class="specs" aria-label="Selected development results">
             <div>
-              <dt>0.801 mm</dt>
-              <dd>median error</dd>
+              <dt><span data-count="0.801" data-decimals="3">0.801</span> mm</dt>
+              <dd>Median crack-tip error</dd>
             </div>
             <div>
-              <dt>333 / 334</dt>
-              <dd>predictions within 2 mm</dd>
+              <dt><span data-count="333">333</span> of 334</dt>
+              <dd>Predictions within the 2 mm target</dd>
             </div>
             <div>
-              <dt>167</dt>
-              <dd>external acquisitions</dd>
+              <dt><span data-count="167">167</span></dt>
+              <dd>External acquisitions from a DLR experiment the model never trained on</dd>
             </div>
           </dl>
-
-          <p>
-            The 64-pixel model reached these results without training on
-            the external DLR experiment. A disagreement check between the image
-            model and the physics estimate also identified the one prediction
-            outside the 2&nbsp;mm target. These are development results, not a final
-            claim: the method is frozen, and the last benchmark split stays sealed
-            for a second, independent test.
+          <p class="body-text">
+            The 64-pixel image model reached these results without training on the external DLR
+            experiment, and the disagreement check identified the one prediction outside the 2&nbsp;mm
+            target. These are development results, not a final claim: the method is frozen, and the
+            last benchmark split stays sealed for a second, independent test.
           </p>
-
-          <details>
-            <summary>How the project changed</summary>
-            <p>
-              I began by trying to make a physics-informed neural network recover
-              crack position directly. It performed poorly: the inverse problem
-              did not contain enough information in each small measurement window.
-              That failure changed the research question. Instead of forcing one
-              model to solve every case, I compared several estimators, measured
-              what information was actually present, and rejected unsafe predictions.
-            </p>
-            <p>
-              A second surprise came from damaged inputs. On clean benchmark data,
-              the image model was almost perfect. Under structured occlusion it
-              could fail confidently, while simple neural confidence and scalar
-              physics residuals were both close to chance. The useful signal came
-              from disagreement with an independent sensor—not from assuming that
-              any single model knew its own limits.
-            </p>
-          </details>
-
-          <p class="tools">
-            Python · PyTorch · scientific computing · fracture mechanics · DIC
-          </p>
-        </article>
-      </section>
-
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <p class="section-kicker">Selected work</p>
-          <h2 id="projects-title">Things I’ve built</h2>
-        </div>
-
-        <div class="project-list">
-          <article class="project">
-            <div class="project-meta">
-              <span>Internship · Frontend &amp; AI</span>
-              <span>July 2026—present</span>
-            </div>
-            <h3><a href="https://github.com/OpenGraphAI/opengraph-ai">OpenGraph AI</a></h3>
-            <p>
-              Frontend designer and AI engineer at OpenGraph AI, an open-source
-              platform that turns tables, text, images, audio, and video into
-              queryable knowledge graphs for AI agent reasoning.
-            </p>
-            <p>
-              I designed and built the full public-facing landing page end to
-              end—marketing narrative, an interactive graph-exploration
-              playground, and a guided pipeline walkthrough—on React 19,
-              TanStack Router/Start/Query, Tailwind, and shadcn/ui, with
-              Supabase-backed auth and graph export. It isn't published yet;
-              I'm opening my first PRs next. I've also contributed to the
-              project's Model Context Protocol (MCP) tooling for
-              <code>opengraph-image</code>, which exposes five MCP tools so
-              any MCP-compatible agent can build and reason over an
-              image-derived knowledge graph conversationally.
-            </p>
-            <p class="tools">React 19 · TypeScript · TanStack · Tailwind · shadcn/ui · Supabase · Python · MCP</p>
-          </article>
-
-          <article class="project" id="project-aether">
-            <div class="project-meta">
-              <span>Hardware · Air quality</span>
-              <span>Complete · vivo Ignite 2026 · Achiever 30, Ed. 4</span>
-            </div>
-            <h3>Aether Smart Badge</h3>
-            <p>
-              A wearable air-quality monitor for outdoor workers. The badge
-              measures the PM2.5 a person actually encounters, keeps track of
-              cumulative exposure, and gives a physical warning through a haptic
-              motor. A phone connects over Bluetooth and adds a server-generated
-              72-hour pollution forecast.
-            </p>
-            <p class="project-action">
-              <a class="project-button" href="https://shauryaattreya37.github.io/aether-showcase/">Explore Aether <span aria-hidden="true">↗</span></a>
-            </p>
-
-            <dl class="project-results" aria-label="Aether development metrics">
-              <div>
-                <dt>₹4,433</dt>
-                <dd>core badge parts</dd>
-              </div>
-              <div>
-                <dt>142 / 142</dt>
-                <dd>app tests passing</dd>
-              </div>
-              <div>
-                <dt>51.14</dt>
-                <dd>+24 h MAE (µg/m³)</dd>
-              </div>
-            </dl>
-
-            <p>
-              The first badge is assembled. An ESP32-C3, an SPS30 particle sensor
-              and a BME280 sit in a 3D-printed enclosure, and the badge's own
-              display shows the air-quality band, live PM2.5, running shift dose,
-              temperature and humidity, with no phone required. The companion app
-              is an installable PWA, also packaged for Android, and the FastAPI
-              server that feeds it passes its 15 API tests.
-            </p>
-
-            <div class="project-glimpses" aria-label="Aether prototype glimpse">
-              <div class="glimpse-heading">
-                <span class="glimpse-kicker">Prototype Glimpse</span>
-                <span class="glimpse-hint">Select to inspect full size</span>
-              </div>
-              <div class="glimpse-grid">
-                <a href="#modal-aether-badge" class="glimpse-card glimpse-card-wide" aria-label="Inspect: Assembled Aether badge prototype">
-                  <div class="glimpse-thumb">
-                    <img src="assets/aether_assets/badge-prototype.webp" alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale" width="1600" height="900" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Hardware</span>
-                    <strong>Assembled badge with live reading and shift dose</strong>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div id="modal-aether-badge" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Assembled Aether badge prototype">
-              <a href="#project-aether" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Hardware</span>
-                    <strong>Assembled Aether Badge: Live PM2.5, Band and Shift Dose On-Device</strong>
-                  </div>
-                  <a href="#project-aether" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/aether_assets/badge-prototype.webp" alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>3D-printed enclosure, caliper for scale · 1600 × 900 px</span>
-                  <a href="assets/aether_assets/badge-prototype.webp" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-glimpses" aria-label="Aether companion app screens">
-              <div class="glimpse-heading">
-                <span class="glimpse-kicker">App Glimpse</span>
-                <span class="glimpse-hint">Select a screen to enlarge</span>
-              </div>
-              <div class="phone-gallery">
-                <a href="#modal-aether-app-pairing" class="phone-card" aria-label="Inspect: Aether app pairing screen">
-                  <div class="iphone">
-                    <div class="iphone-screen">
-                      <img src="assets/aether_assets/app-pairing.webp" alt="Aether app pairing screen: Meet Aether, Air you can act on, a disconnected badge, a Pair badge button, and a Private by design note saying there is no account and no cloud history" width="393" height="852" loading="lazy">
-                    </div>
-                    <span class="iphone-island" aria-hidden="true"></span>
-                  </div>
-                  <span class="phone-caption">
-                    <span class="glimpse-tag">Pair</span>
-                    <strong>Private by design</strong>
-                  </span>
-                </a>
-
-                <a href="#modal-aether-app-now" class="phone-card" aria-label="Inspect: Aether app Now screen">
-                  <div class="iphone">
-                    <div class="iphone-screen">
-                      <img src="assets/aether_assets/app-now.webp" alt="Aether app Now screen in demo mode with sample data: PM2.5 of 78 µg/m³ in the Moderate band, advice to limit exposure, shift dose at 64% of a 192 µg·h/m³ reference budget, and 138 µg/m³ expected in the next two hours" width="393" height="852" loading="lazy">
-                    </div>
-                    <span class="iphone-island" aria-hidden="true"></span>
-                  </div>
-                  <span class="phone-caption">
-                    <span class="glimpse-tag">Now</span>
-                    <strong>Live reading &amp; shift dose</strong>
-                  </span>
-                </a>
-
-                <a href="#modal-aether-app-forecast" class="phone-card" aria-label="Inspect: Aether app Forecast screen">
-                  <div class="iphone">
-                    <div class="iphone-screen">
-                      <img src="assets/aether_assets/app-forecast.webp" alt="Aether app Forecast screen in demo mode with sample forecast data: mask-hour tiles for now, +1 h and +6 h, and a 72-hour outlook chart for Delhi-NCR with a shaded error band" width="393" height="852" loading="lazy">
-                    </div>
-                    <span class="iphone-island" aria-hidden="true"></span>
-                  </div>
-                  <span class="phone-caption">
-                    <span class="glimpse-tag">Forecast</span>
-                    <strong>Mask hours &amp; 72-hour outlook</strong>
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div id="modal-aether-app-pairing" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Aether app pairing screen">
-              <a href="#project-aether" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box glimpse-modal-box-phone">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Pair</span>
-                    <strong>Pair the Badge, No Account</strong>
-                  </div>
-                  <a href="#project-aether" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <div class="iphone">
-                    <div class="iphone-screen">
-                      <img src="assets/aether_assets/app-pairing.webp" alt="Aether app pairing screen: Meet Aether, Air you can act on, a disconnected badge, a Pair badge button, and a Private by design note saying there is no account and no cloud history">
-                    </div>
-                    <span class="iphone-island" aria-hidden="true"></span>
-                  </div>
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Companion PWA · 393 × 852 px</span>
-                  <a href="assets/aether_assets/app-pairing.webp" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-aether-app-now" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Aether app Now screen">
-              <a href="#project-aether" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box glimpse-modal-box-phone">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Now</span>
-                    <strong>Live Reading and Shift Dose</strong>
-                  </div>
-                  <a href="#project-aether" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <div class="iphone">
-                    <div class="iphone-screen">
-                      <img src="assets/aether_assets/app-now.webp" alt="Aether app Now screen in demo mode with sample data: PM2.5 of 78 µg/m³ in the Moderate band, advice to limit exposure, shift dose at 64% of a 192 µg·h/m³ reference budget, and 138 µg/m³ expected in the next two hours">
-                    </div>
-                    <span class="iphone-island" aria-hidden="true"></span>
-                  </div>
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Companion PWA · demo mode, sample data · 393 × 852 px</span>
-                  <a href="assets/aether_assets/app-now.webp" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-aether-app-forecast" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Aether app Forecast screen">
-              <a href="#project-aether" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box glimpse-modal-box-phone">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Forecast</span>
-                    <strong>Mask Hours and 72-Hour Outlook</strong>
-                  </div>
-                  <a href="#project-aether" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <div class="iphone">
-                    <div class="iphone-screen">
-                      <img src="assets/aether_assets/app-forecast.webp" alt="Aether app Forecast screen in demo mode with sample forecast data: mask-hour tiles for now, +1 h and +6 h, and a 72-hour outlook chart for Delhi-NCR with a shaded error band">
-                    </div>
-                    <span class="iphone-island" aria-hidden="true"></span>
-                  </div>
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Companion PWA · demo mode, sample forecast data · 393 × 852 px</span>
-                  <a href="assets/aether_assets/app-forecast.webp" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <p>
-              I froze the evaluation rules before training. The deployable
-              gradient-boosted model clears the +24-hour gate on an untouched test
-              winter (51.14 MAE and 84.62&nbsp;µg/m³ RMSE, versus persistence at
-              51.86 and 99.46) and remains the forecast used by the demo.
-            </p>
-            <p>
-              The retrained residual Fourier Neural Operator is a partial success:
-              on the anchored evaluation it beats persistence and climatology at
-              +6, +48, and +72 hours, but not at +24 hours. I report the winning
-              and losing horizons explicitly; the next model change is a trained
-              origin-observation channel, not an unsupported production claim.
-            </p>
-            <p>
-              Still open: the sensor has not been calibrated against a reference
-              monitor, so dose is a relative measure for now; the forecast in the
-              demo is a labelled historical hindcast, not live data; and no badge
-              has yet run a full shift on a worker. Calibration and a small field
-              pilot come next.
-            </p>
-            <p class="tools">ESP32-C3 · C++ · BLE · Python · FastAPI · PWA · CadQuery · 3D printing · forecasting</p>
-          </article>
-
-          <article class="project" id="project-lbm">
-            <div class="project-meta">
-              <span>Scientific computing · GPU</span>
-              <span>Fluid simulation</span>
-            </div>
-            <h3>High-Performance LBM on GPU</h3>
-            <p>
-              A lattice Boltzmann fluid solver for 2D and 3D flow, written in
-              Python and CUDA C++. The project page explains the physics,
-              boundary conditions, GPU optimizations, and validation behind it.
-            </p>
-            <p class="project-action">
-              <a class="project-button" href="https://shauryaattreya37.github.io/High-Performance-LBM-On-GPU-//">Explore GPU simulator <span aria-hidden="true">↗</span></a>
-            </p>
-            <p class="tools">Python · CUDA C++ · lattice Boltzmann method · GPU computing</p>
-          </article>
-
-          <article class="project" id="project-rsna">
-            <div class="project-meta">
-              <span>Medical imaging · Competition</span>
-              <span>Complete</span>
-            </div>
-            <h3>RSNA Knee MRI Abnormality Detection</h3>
-            <p>
-              A system for predicting twelve knee abnormalities from multi-series
-              MRI scans. The dataset contains 4,407 studies but only 58 with expert
-              labels, so I used multilingual radiology reports to create soft
-              supervision for the remaining scans, then trained a 2.5D vision
-              transformer across sagittal, coronal, and axial views.
-            </p>
-            <p class="project-action">
-              <a class="project-button" href="https://shauryaattreya37.github.io/rsna-knee-mri/">Explore RSNA project <span aria-hidden="true">↗</span></a>
-            </p>
-
-            <dl class="project-results" aria-label="RSNA development metrics">
-              <div>
-                <dt>0.7835</dt>
-                <dd>pooled OOF macro AUC</dd>
-              </div>
-              <div>
-                <dt>+0.0973</dt>
-                <dd>AUC over the first version</dd>
-              </div>
-              <div>
-                <dt>819,078</dt>
-                <dd>training DICOMs audited</dd>
-              </div>
-            </dl>
-
-            <p>
-              With the imaging architecture held fixed, a stronger three-source
-              report-label ensemble improved every validation fold. Its label AUC
-              was 0.8956 on the common 57-study expert subset, while five-fold mean
-              imaging AUC rose from 0.7239 to 0.8125. The 0.7835 figure is the strict
-              pooled out-of-fold result across all 58 expert-labeled studies. A
-              competition leaderboard result is still pending, and this is a
-              research system—not a clinical diagnostic tool.
-            </p>
-
-            <div class="project-glimpses" aria-label="RSNA pipeline and notebook glimpses">
-              <div class="glimpse-heading">
-                <span class="glimpse-kicker">Notebook &amp; Model Glimpse</span>
-                <span class="glimpse-hint">Select to inspect full size</span>
-              </div>
-              <div class="glimpse-grid">
-                <a href="#modal-rsna-2" class="glimpse-card" aria-label="Inspect: Full-FOV Aspect-Fitted MRI Slice Cache">
-                  <div class="glimpse-thumb">
-                    <img src="assets/rsna_assets/2.png" alt="Jupyter notebook output of 8 knee MRI sagittal slices aspect-fitted" width="1919" height="921" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">DICOM Processing</span>
-                    <strong>Cached series slices (aspect-fitted)</strong>
-                  </div>
-                </a>
-
-                <a href="#modal-rsna-4" class="glimpse-card" aria-label="Inspect: Training Convergence Gate Curves">
-                  <div class="glimpse-thumb">
-                    <img src="assets/rsna_assets/4.png" alt="Jupyter notebook plots of loss convergence, binary accuracy, and macro AUC progression" width="1920" height="919" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Gate Verification</span>
-                    <strong>Loss, accuracy &amp; macro AUC gate</strong>
-                  </div>
-                </a>
-
-                <a href="#modal-rsna-1" class="glimpse-card" aria-label="Inspect: Cache Inspection & Gate Setup Notebook">
-                  <div class="glimpse-thumb">
-                    <img src="assets/rsna_assets/1.png" alt="Jupyter notebook cell inspecting tensor shapes and setting overfit gate requirements" width="1920" height="911" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Pipeline Setup</span>
-                    <strong>Study cache inspection &amp; gate criteria</strong>
-                  </div>
-                </a>
-
-                <a href="#modal-rsna-3" class="glimpse-card" aria-label="Inspect: 160-Epoch Memorization Gate Logs">
-                  <div class="glimpse-thumb">
-                    <img src="assets/rsna_assets/3.png" alt="Jupyter notebook training logs from epoch 1 to epoch 160 showing convergence" width="1921" height="920" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Training Logs</span>
-                    <strong>160-epoch memorization progress</strong>
-                  </div>
-                </a>
-
-                <a href="#modal-rsna-5" class="glimpse-card glimpse-card-wide" aria-label="Inspect: Gold Fine-Tuning Loss & Held-Out Macro AUC">
-                  <div class="glimpse-thumb glimpse-thumb-wide">
-                    <img src="assets/rsna_assets/5.png" alt="Plots of gold fine-tuning loss and held-out gold macro AUC across epochs" width="1275" height="392" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Model Evaluation</span>
-                    <strong>Gold fine-tuning loss &amp; held-out macro AUC</strong>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <!-- Modals for RSNA -->
-            <div id="modal-rsna-2" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Cached series slices (aspect-fitted)">
-              <a href="#project-rsna" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">DICOM Processing</span>
-                    <strong>Cached Series Slices (Full-FOV Aspect-Fitted)</strong>
-                  </div>
-                  <a href="#project-rsna" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/rsna_assets/2.png" alt="Jupyter notebook output of 8 knee MRI sagittal slices aspect-fitted">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Aspect-fitted multi-slice knee MRI series (Slice 0 to 14) · 1919 × 921 px</span>
-                  <a href="assets/rsna_assets/2.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-rsna-4" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Loss, accuracy & macro AUC gate">
-              <a href="#project-rsna" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Gate Verification</span>
-                    <strong>Overfit Training Gate: BCE Loss, Accuracy &amp; Macro AUC</strong>
-                  </div>
-                  <a href="#project-rsna" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/rsna_assets/4.png" alt="Jupyter notebook plots of loss convergence, binary accuracy, and macro AUC progression">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Convergence curves reaching loss &le; 0.05, accuracy 100%, macro AUC &ge; 0.99 · 1920 × 919 px</span>
-                  <a href="assets/rsna_assets/4.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-rsna-1" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Study cache inspection & gate criteria">
-              <a href="#project-rsna" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Pipeline Setup</span>
-                    <strong>Study Cache Inspection &amp; Gate Specifications</strong>
-                  </div>
-                  <a href="#project-rsna" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/rsna_assets/1.png" alt="Jupyter notebook cell inspecting tensor shapes and setting overfit gate requirements">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Tensor cache dimensions, hit rate verification, and gate setup · 1920 × 911 px</span>
-                  <a href="assets/rsna_assets/1.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-rsna-3" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="160-epoch memorization progress">
-              <a href="#project-rsna" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Training Logs</span>
-                    <strong>160-Epoch Memorization Gate Progress</strong>
-                  </div>
-                  <a href="#project-rsna" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/rsna_assets/3.png" alt="Jupyter notebook training logs from epoch 1 to epoch 160 showing convergence">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Epoch-by-epoch loss reduction and macro AUC progression to 0.9874 · 1921 × 920 px</span>
-                  <a href="assets/rsna_assets/3.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-rsna-5" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Gold fine-tuning loss & held-out macro AUC">
-              <a href="#project-rsna" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Model Evaluation</span>
-                    <strong>Gold Fine-Tuning Loss &amp; Held-Out Macro AUC</strong>
-                  </div>
-                  <a href="#project-rsna" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/rsna_assets/5.png" alt="Plots of gold fine-tuning loss and held-out gold macro AUC across epochs">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Training BCE loss and held-out gold macro AUC across 11 fine-tuning epochs · 1275 × 392 px</span>
-                  <a href="assets/rsna_assets/5.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <p class="tools">PyTorch · DINOv2 · DICOM · weak supervision · five-fold validation</p>
-          </article>
-
-          <article class="project" id="project-physiverse">
-            <div class="project-meta">
-              <span>Web · Physics</span>
-              <span>Complete</span>
-            </div>
-            <h3><a href="https://www.physiverse.org/">Physiverse</a></h3>
-            <p>
-              A browser-based physics lab for learning by changing a system and
-              watching it respond. I built interactive simulations that connect
-              equations with motion, parameter sweeps, and visual experiments.
-            </p>
-
-            <dl class="project-results" aria-label="Physiverse platform metrics">
-              <div>
-                <dt>40</dt>
-                <dd>interactive simulations</dd>
-              </div>
-              <div>
-                <dt>8</dt>
-                <dd>subject areas</dd>
-              </div>
-              <div>
-                <dt>3</dt>
-                <dd>numerical solvers</dd>
-              </div>
-            </dl>
-
-            <p>
-              The library spans mechanics, fluids, electromagnetism, optics,
-              thermodynamics, waves, quantum mechanics, and introductory machine
-              learning. Simulations include live measurements, graphs, guided
-              experiments, and data export.
-            </p>
-
-            <div class="project-glimpses" aria-label="Physiverse simulation glimpses">
-              <div class="glimpse-heading">
-                <span class="glimpse-kicker">Simulation Glimpse</span>
-                <span class="glimpse-hint">Select to inspect full size</span>
-              </div>
-              <div class="glimpse-grid">
-                <a href="#modal-physiverse-engine" class="glimpse-card" aria-label="Inspect: Interactive 4-Stroke Engine & PV Diagram">
-                  <div class="glimpse-thumb">
-                    <img src="assets/physiverse_assets/Screenshot_20260908_072958.png" alt="Interactive 3D crank-slider four-stroke engine simulation with live PV diagram" width="1920" height="885" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Thermodynamics &amp; Mechanics</span>
-                    <strong>4-stroke engine &amp; live PV indicator</strong>
-                  </div>
-                </a>
-
-                <a href="#modal-physiverse-quantum" class="glimpse-card" aria-label="Inspect: Wave Packet Barrier Tunneling & 3D Waterfall">
-                  <div class="glimpse-thumb">
-                    <img src="assets/physiverse_assets/Screenshot_20260908_073625.png" alt="Quantum wave packet tunneling with 3D waterfall history and transmission curves" width="1920" height="883" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Quantum Mechanics</span>
-                    <strong>Wave packet barrier tunneling &amp; waterfall</strong>
-                  </div>
-                </a>
-
-                <a href="#modal-physiverse-fluids" class="glimpse-card" aria-label="Inspect: Kármán Vortex Street Velocity Field">
-                  <div class="glimpse-thumb">
-                    <img src="assets/physiverse_assets/Screenshot_20260908_073651.png" alt="Fluid dynamics simulation showing Kármán vortex street velocity field" width="1920" height="882" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Fluid Dynamics</span>
-                    <strong>Kármán vortex street velocity field</strong>
-                  </div>
-                </a>
-
-                <a href="#modal-physiverse-lab" class="glimpse-card" aria-label="Inspect: Physiverse Lab Simulation Catalog">
-                  <div class="glimpse-thumb">
-                    <img src="assets/physiverse_assets/Screenshot_20260908_072941.png" alt="Physiverse Lab interactive simulation library across 8 subject areas" width="1637" height="948" loading="lazy">
-                    <span class="glimpse-zoom-badge" aria-hidden="true">Inspect ↗</span>
-                  </div>
-                  <div class="glimpse-caption">
-                    <span class="glimpse-tag">Library</span>
-                    <strong>40 interactive modules across 8 domains</strong>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <!-- Modals for Physiverse -->
-            <div id="modal-physiverse-engine" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="4-stroke engine & live PV indicator">
-              <a href="#project-physiverse" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Thermodynamics &amp; Mechanics</span>
-                    <strong>Interactive 4-Stroke Crank-Slider Engine &amp; Live PV Diagram</strong>
-                  </div>
-                  <a href="#project-physiverse" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/physiverse_assets/Screenshot_20260908_072958.png" alt="Interactive 3D crank-slider four-stroke engine simulation with live PV diagram">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Interactive 3D engine at 240 RPM with real-time pressure-volume cycle · 1920 × 885 px</span>
-                  <a href="assets/physiverse_assets/Screenshot_20260908_072958.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-physiverse-quantum" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Wave packet barrier tunneling & waterfall">
-              <a href="#project-physiverse" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Quantum Mechanics</span>
-                    <strong>Wave Packet Barrier Tunneling, 3D Waterfall &amp; Transmission</strong>
-                  </div>
-                  <a href="#project-physiverse" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/physiverse_assets/Screenshot_20260908_073625.png" alt="Quantum wave packet tunneling with 3D waterfall history and transmission curves">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Time-dependent wave packet dynamics with rotating 3D waterfall history · 1920 × 883 px</span>
-                  <a href="assets/physiverse_assets/Screenshot_20260908_073625.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-physiverse-fluids" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Kármán vortex street velocity field">
-              <a href="#project-physiverse" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Fluid Dynamics</span>
-                    <strong>Kármán Vortex Street Velocity Field Simulation</strong>
-                  </div>
-                  <a href="#project-physiverse" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/physiverse_assets/Screenshot_20260908_073651.png" alt="Fluid dynamics simulation showing Kármán vortex street velocity field">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Fluid flow velocity field and shedding vortices behind an obstacle · 1920 × 882 px</span>
-                  <a href="assets/physiverse_assets/Screenshot_20260908_073651.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div id="modal-physiverse-lab" class="glimpse-modal" role="dialog" aria-modal="true" aria-label="Physiverse Lab simulation catalog">
-              <a href="#project-physiverse" class="glimpse-modal-backdrop" aria-label="Close modal"></a>
-              <div class="glimpse-modal-box">
-                <div class="glimpse-modal-top">
-                  <div class="glimpse-modal-title">
-                    <span class="glimpse-tag">Library</span>
-                    <strong>Physiverse Lab: Interactive Simulation Catalog</strong>
-                  </div>
-                  <a href="#project-physiverse" class="glimpse-modal-close" aria-label="Close modal">&times;</a>
-                </div>
-                <div class="glimpse-modal-view">
-                  <img src="assets/physiverse_assets/Screenshot_20260908_072941.png" alt="Physiverse Lab interactive simulation library across 8 subject areas">
-                </div>
-                <div class="glimpse-modal-bar">
-                  <span>Catalog browser spanning mechanics, fluids, quantum, thermodynamics · 1637 × 948 px</span>
-                  <a href="assets/physiverse_assets/Screenshot_20260908_072941.png" target="_blank" rel="noopener">Open full size ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <p class="tools">JavaScript · Canvas/WebGL · RK4 · adaptive RK45 · Yoshida integration</p>
-          </article>
-
-          <article class="project">
-            <div class="project-meta">
-              <span>Education · AI</span>
-              <span>Prototype</span>
-            </div>
-            <h3>Open-response marking engine</h3>
-            <p>
-              A tool for comparing written student answers with a teacher’s rubric.
-              I combined language-model feedback with semantic matching and fixed
-              validation rules to make the scoring more consistent and easier to
-              audit.
-            </p>
-            <p class="tools">Python · language models · REST APIs</p>
-          </article>
+          <p class="stack">Built with Python, PyTorch, fracture mechanics and digital image correlation.</p>
         </div>
       </section>
 
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <div class="section-heading">
-          <p class="section-kicker">Toolkit</p>
-          <h2 id="skills-title">Coding &amp; software skills</h2>
-        </div>
+      <div id="projects">
+        <!-- Aether Smart Badge -->
+        <section class="chapter theme-mist" id="aether" aria-labelledby="aether-title">
+          <header class="chapter-head wrap" data-reveal>
+            <p class="eyebrow eyebrow-aether">Aether Smart Badge</p>
+            <h2 class="headline" id="aether-title">Air you can act on.</h2>
+            <p class="sub">
+              A wearable PM2.5 monitor for outdoor workers. It measures the air a person actually
+              breathes, keeps a running dose for the shift, and warns the wearer with a haptic buzz.
+              A phone adds a 72-hour pollution forecast.
+            </p>
+            <p class="chapter-links">
+              <a class="more" href="https://shauryaattreya37.github.io/aether-showcase/">Explore Aether</a>
+            </p>
+          </header>
 
-        <dl class="skill-groups">
-          <div class="skill-group">
+          <figure class="product-shot wrap-wide" data-scale-in>
+            <a href="#lb-aether-badge" class="product-link" aria-label="Enlarge: assembled Aether badge prototype">
+              <img
+                src="assets/aether_assets/badge-prototype.webp"
+                alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale"
+                width="1600"
+                height="900"
+                loading="lazy"
+              >
+            </a>
+            <figcaption>The first assembled badge, with a caliper for scale.</figcaption>
+          </figure>
+
+          <div class="wrap">
+            <p class="body-text body-lead">
+              An ESP32-C3, an SPS30 particle sensor and a BME280 sit in a 3D-printed enclosure. The
+              badge’s own display shows the air-quality band, live PM2.5, running shift dose,
+              temperature and humidity, with no phone required.
+            </p>
+            <dl class="specs" aria-label="Aether development metrics">
+              <div>
+                <dt>₹<span data-count="4433">4,433</span></dt>
+                <dd>Core badge parts</dd>
+              </div>
+              <div>
+                <dt><span data-count="142">142</span> of 142</dt>
+                <dd>Companion app tests passing</dd>
+              </div>
+              <div>
+                <dt><span data-count="51.14" data-decimals="2">51.14</span></dt>
+                <dd>Forecast MAE at +24 hours, in µg/m³</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="phones wrap-wide" aria-label="Aether companion app screens">
+            <a href="#lb-aether-pair" class="phone-card" aria-label="Enlarge: Aether app pairing screen">
+              <span class="iphone">
+                <span class="iphone-screen">
+                  <img src="assets/aether_assets/app-pairing.webp" alt="Aether app pairing screen: Meet Aether, Air you can act on, a disconnected badge, a Pair badge button, and a Private by design note saying there is no account and no cloud history" width="393" height="852" loading="lazy">
+                </span>
+                <span class="iphone-island" aria-hidden="true"></span>
+              </span>
+              <span class="phone-caption">Pair the badge. No account, no cloud history.</span>
+            </a>
+            <a href="#lb-aether-now" class="phone-card" aria-label="Enlarge: Aether app Now screen">
+              <span class="iphone">
+                <span class="iphone-screen">
+                  <img src="assets/aether_assets/app-now.webp" alt="Aether app Now screen in demo mode with sample data: PM2.5 of 78 µg/m³ in the Moderate band, advice to limit exposure, shift dose at 64% of a 192 µg·h/m³ reference budget, and 138 µg/m³ expected in the next two hours" width="393" height="852" loading="lazy">
+                </span>
+                <span class="iphone-island" aria-hidden="true"></span>
+              </span>
+              <span class="phone-caption">Live reading and shift dose.</span>
+            </a>
+            <a href="#lb-aether-forecast" class="phone-card" aria-label="Enlarge: Aether app Forecast screen">
+              <span class="iphone">
+                <span class="iphone-screen">
+                  <img src="assets/aether_assets/app-forecast.webp" alt="Aether app Forecast screen in demo mode with sample forecast data: mask-hour tiles for now, +1 h and +6 h, and a 72-hour outlook chart for Delhi-NCR with a shaded error band" width="393" height="852" loading="lazy">
+                </span>
+                <span class="iphone-island" aria-hidden="true"></span>
+              </span>
+              <span class="phone-caption">Mask hours and a 72-hour outlook.</span>
+            </a>
+          </div>
+          <p class="wrap note">App screens are shown in demo mode with sample data.</p>
+
+          <div class="wrap columns">
+            <div>
+              <h3 class="minor-head">The forecast</h3>
+              <p>
+                I froze the evaluation rules before training. The deployable gradient-boosted model
+                clears the +24-hour gate on an untouched test winter (51.14 MAE and 84.62&nbsp;µg/m³
+                RMSE, against persistence at 51.86 and 99.46) and is the forecast the demo uses.
+              </p>
+              <p>
+                The retrained residual Fourier Neural Operator is a partial success: it beats
+                persistence and climatology at +6, +48 and +72 hours, but not at +24. The next model
+                change is a trained origin-observation channel.
+              </p>
+            </div>
+            <div>
+              <h3 class="minor-head">Still open</h3>
+              <p>
+                The sensor hasn’t been calibrated against a reference monitor yet, so dose is a
+                relative measure for now. The forecast in the demo is a labelled historical hindcast,
+                not live data, and no badge has run a full shift on a worker. Calibration and a small
+                field pilot come next.
+              </p>
+              <p>
+                The companion app is an installable PWA, also packaged for Android, and its FastAPI
+                server passes its 15 API tests.
+              </p>
+            </div>
+          </div>
+
+          <div class="wrap">
+            <p class="award-line">Selected for vivo Ignite 2026: Achiever 30, Edition 4.</p>
+            <p class="stack">Built with ESP32-C3, C++, Bluetooth Low Energy, Python, FastAPI, a PWA, CadQuery and 3D printing.</p>
+          </div>
+        </section>
+
+        <!-- High-Performance LBM on GPU -->
+        <section class="chapter theme-dark" id="lbm" aria-labelledby="lbm-title">
+          <header class="chapter-head wrap" data-reveal>
+            <p class="eyebrow eyebrow-flow">High-Performance LBM on GPU</p>
+            <h2 class="headline" id="lbm-title">Fluids at GPU speed.</h2>
+            <p class="sub">
+              A lattice Boltzmann solver for 2D and 3D flow, written in Python and CUDA C++. The
+              project page explains the physics, boundary conditions, GPU optimizations and
+              validation behind it.
+            </p>
+            <p class="chapter-links">
+              <a class="more" href="https://shauryaattreya37.github.io/High-Performance-LBM-On-GPU-//">Explore the GPU simulator</a>
+            </p>
+          </header>
+
+          <figure class="flow-figure wrap-wide">
+            <canvas class="flow-canvas" data-fluid="cylinder" aria-hidden="true"></canvas>
+            <figcaption>
+              Flow past a cylinder at a Reynolds number of about <span data-fluid-re>100</span>, computed
+              live in your browser with the same D2Q9 method as the flow at the top of the page. Vortices
+              shed from alternate sides and form a Kármán street. The real solver runs on CUDA.
+            </figcaption>
+          </figure>
+
+          <div class="wrap">
+            <p class="stack">Built with Python, CUDA C++ and the lattice Boltzmann method.</p>
+          </div>
+        </section>
+
+        <!-- RSNA -->
+        <section class="chapter theme-light" id="rsna" aria-labelledby="rsna-title">
+          <header class="chapter-head wrap" data-reveal>
+            <p class="eyebrow">RSNA Knee MRI Abnormality Detection</p>
+            <h2 class="headline" id="rsna-title">Twelve knee conditions. 58 expert labels.</h2>
+            <p class="sub">
+              A system that predicts twelve knee abnormalities from multi-series MRI. Of 4,407 studies,
+              only 58 had expert labels, so I turned multilingual radiology reports into soft labels
+              for the rest and trained a 2.5D vision transformer across sagittal, coronal and axial views.
+            </p>
+            <p class="chapter-links">
+              <a class="more" href="https://shauryaattreya37.github.io/rsna-knee-mri/">Explore the RSNA project</a>
+            </p>
+          </header>
+
+          <div class="wrap">
+            <dl class="specs" aria-label="RSNA development metrics">
+              <div>
+                <dt><span data-count="0.7835" data-decimals="4">0.7835</span></dt>
+                <dd>Pooled out-of-fold macro AUC</dd>
+              </div>
+              <div>
+                <dt>+<span data-count="0.0973" data-decimals="4">0.0973</span></dt>
+                <dd>AUC gained over the first version</dd>
+              </div>
+              <div>
+                <dt><span data-count="819078">819,078</span></dt>
+                <dd>Training DICOMs audited</dd>
+              </div>
+            </dl>
+            <p class="body-text">
+              With the imaging architecture held fixed, a stronger three-source report-label ensemble
+              improved every validation fold. Its label AUC was 0.8956 on the common 57-study expert
+              subset, while five-fold mean imaging AUC rose from 0.7239 to 0.8125. The 0.7835 figure is
+              the strict pooled out-of-fold result across all 58 expert-labelled studies.
+            </p>
+            <p class="body-text">
+              A competition leaderboard result is still pending, and this is a research system, not a
+              clinical diagnostic tool.
+            </p>
+          </div>
+
+          <div class="strip" aria-label="RSNA notebook and model screenshots">
+            <a class="shot" href="#lb-rsna-2">
+              <img src="assets/rsna_assets/2.png" alt="Jupyter notebook output of 8 knee MRI sagittal slices aspect-fitted" width="1919" height="921" loading="lazy">
+              <span>Cached series slices, aspect-fitted</span>
+            </a>
+            <a class="shot" href="#lb-rsna-4">
+              <img src="assets/rsna_assets/4.png" alt="Jupyter notebook plots of loss convergence, binary accuracy, and macro AUC progression" width="1920" height="919" loading="lazy">
+              <span>Overfit gate: loss, accuracy and macro AUC</span>
+            </a>
+            <a class="shot" href="#lb-rsna-1">
+              <img src="assets/rsna_assets/1.png" alt="Jupyter notebook cell inspecting tensor shapes and setting overfit gate requirements" width="1920" height="911" loading="lazy">
+              <span>Study cache inspection and gate criteria</span>
+            </a>
+            <a class="shot" href="#lb-rsna-3">
+              <img src="assets/rsna_assets/3.png" alt="Jupyter notebook training logs from epoch 1 to epoch 160 showing convergence" width="1921" height="920" loading="lazy">
+              <span>160-epoch memorization run</span>
+            </a>
+            <a class="shot" href="#lb-rsna-5">
+              <img src="assets/rsna_assets/5.png" alt="Plots of gold fine-tuning loss and held-out gold macro AUC across epochs" width="1275" height="392" loading="lazy">
+              <span>Gold fine-tuning loss and held-out macro AUC</span>
+            </a>
+          </div>
+
+          <div class="wrap">
+            <p class="stack">Built with PyTorch, DINOv2, DICOM tooling, weak supervision and five-fold validation.</p>
+          </div>
+        </section>
+
+        <!-- Physiverse -->
+        <section class="chapter theme-dark" id="physiverse" aria-labelledby="physiverse-title">
+          <header class="chapter-head wrap" data-reveal>
+            <p class="eyebrow">Physiverse</p>
+            <h2 class="headline" id="physiverse-title">A physics lab in a browser tab.</h2>
+            <p class="sub">
+              Forty interactive simulations across mechanics, fluids, electromagnetism, optics,
+              thermodynamics, waves, quantum mechanics and introductory machine learning, with live
+              measurements, graphs, guided experiments and data export.
+            </p>
+            <p class="chapter-links">
+              <a class="more" href="https://www.physiverse.org/">Open Physiverse</a>
+            </p>
+          </header>
+
+          <div class="wrap">
+            <dl class="specs" aria-label="Physiverse platform metrics">
+              <div>
+                <dt><span data-count="40">40</span></dt>
+                <dd>Interactive simulations</dd>
+              </div>
+              <div>
+                <dt><span data-count="8">8</span></dt>
+                <dd>Subject areas</dd>
+              </div>
+              <div>
+                <dt><span data-count="3">3</span></dt>
+                <dd>Numerical solvers: RK4, adaptive RK45 and Yoshida</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="orbit-demo wrap" data-orbits>
+            <div class="orbit-intro">
+              <h3 class="minor-head">Why the solver matters.</h3>
+              <p>
+                The same orbit, with the same time step, integrated three ways. The dashed ellipse is
+                the exact path. Explicit Euler is here for contrast; the other two are methods Physiverse uses.
+              </p>
+              <button class="pill-button" type="button" data-orbit-restart>Restart orbits</button>
+            </div>
+            <div class="orbits">
+              <figure class="orbit" data-orbit="euler">
+                <canvas aria-hidden="true"></canvas>
+                <figcaption><strong>Explicit Euler</strong><span data-readout>Energy error 0%</span></figcaption>
+              </figure>
+              <figure class="orbit" data-orbit="rk4">
+                <canvas aria-hidden="true"></canvas>
+                <figcaption><strong>Runge–Kutta 4</strong><span data-readout>Energy error 0%</span></figcaption>
+              </figure>
+              <figure class="orbit" data-orbit="yoshida">
+                <canvas aria-hidden="true"></canvas>
+                <figcaption><strong>Yoshida, symplectic</strong><span data-readout>Energy error 0%</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="strip" aria-label="Physiverse simulation screenshots">
+            <a class="shot" href="#lb-phys-engine">
+              <img src="assets/physiverse_assets/Screenshot_20260908_072958.png" alt="Interactive 3D crank-slider four-stroke engine simulation with live PV diagram" width="1920" height="885" loading="lazy">
+              <span>Four-stroke engine with a live PV diagram</span>
+            </a>
+            <a class="shot" href="#lb-phys-quantum">
+              <img src="assets/physiverse_assets/Screenshot_20260908_073625.png" alt="Quantum wave packet tunneling with 3D waterfall history and transmission curves" width="1920" height="883" loading="lazy">
+              <span>Wave packet tunnelling through a barrier</span>
+            </a>
+            <a class="shot" href="#lb-phys-fluids">
+              <img src="assets/physiverse_assets/Screenshot_20260908_073651.png" alt="Fluid dynamics simulation showing Kármán vortex street velocity field" width="1920" height="882" loading="lazy">
+              <span>Kármán vortex street velocity field</span>
+            </a>
+            <a class="shot" href="#lb-phys-lab">
+              <img src="assets/physiverse_assets/Screenshot_20260908_072941.png" alt="Physiverse Lab interactive simulation library across 8 subject areas" width="1637" height="948" loading="lazy">
+              <span>The simulation library</span>
+            </a>
+          </div>
+
+          <div class="wrap">
+            <p class="stack">Built with JavaScript, Canvas and WebGL, RK4, adaptive RK45 and Yoshida integration.</p>
+          </div>
+        </section>
+
+        <!-- More work -->
+        <section class="chapter theme-mist" id="more" aria-labelledby="more-title">
+          <header class="chapter-head wrap" data-reveal>
+            <h2 class="headline" id="more-title">More work.</h2>
+          </header>
+          <div class="tiles wrap-wide">
+            <article class="tile tile-graph">
+              <p class="tile-meta">Internship, July 2026 to present</p>
+              <h3 class="tile-title"><a href="https://github.com/OpenGraphAI/opengraph-ai">OpenGraph AI</a></h3>
+              <p>
+                Frontend designer and AI engineer on an open-source platform that turns tables, text,
+                images, audio and video into queryable knowledge graphs for AI agents.
+              </p>
+              <p>
+                I designed and built the public landing page end to end: the story, an interactive
+                graph-exploration playground and a guided pipeline walkthrough, on React 19, TanStack,
+                Tailwind and shadcn/ui with Supabase auth and graph export. It isn’t published yet; my
+                first PRs are next. I’ve also contributed to the MCP tooling for <code>opengraph-image</code>,
+                which exposes five tools so any MCP-compatible agent can build and query an image-derived
+                knowledge graph.
+              </p>
+              <figure class="graph-figure">
+                <canvas data-graph aria-hidden="true"></canvas>
+                <figcaption>Drag a node. The layout is a spring and charge simulation.</figcaption>
+              </figure>
+              <p class="stack">Built with React 19, TypeScript, TanStack, Tailwind, shadcn/ui, Supabase, Python and MCP.</p>
+            </article>
+            <article class="tile">
+              <p class="tile-meta">Prototype</p>
+              <h3 class="tile-title">Open-response marking engine</h3>
+              <p>
+                A tool that compares written student answers with a teacher’s rubric. It combines
+                language-model feedback with semantic matching and fixed validation rules, so scoring is
+                more consistent and easier to audit.
+              </p>
+              <p class="stack">Built with Python, language models and REST APIs.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Toolkit -->
+      <section class="chapter theme-light" id="skills" aria-labelledby="skills-title">
+        <header class="chapter-head wrap" data-reveal>
+          <h2 class="headline" id="skills-title">Toolkit.</h2>
+        </header>
+        <dl class="spec-table wrap">
+          <div class="spec-row">
             <dt>Languages</dt>
-            <dd>
-              <ul class="skill-list">
-                <li>Python</li>
-                <li>C / C++</li>
-                <li>CUDA C++</li>
-                <li>JavaScript</li>
-                <li>TypeScript</li>
-                <li>Julia</li>
-              </ul>
-            </dd>
+            <dd>Python, C and C++, CUDA C++, JavaScript, TypeScript, Julia</dd>
           </div>
-          <div class="skill-group">
+          <div class="spec-row">
             <dt>Machine learning</dt>
-            <dd>
-              <ul class="skill-list">
-                <li>PyTorch</li>
-                <li>JAX</li>
-                <li>scikit-learn</li>
-                <li>DeepXDE</li>
-                <li>Vision transformers</li>
-                <li>Neural operators (FNO)</li>
-                <li>Physics-informed neural networks</li>
-                <li>Gradient-boosted trees</li>
-                <li>LangChain</li>
-              </ul>
-            </dd>
+            <dd>PyTorch, JAX, scikit-learn, DeepXDE, vision transformers, Fourier neural operators, physics-informed neural networks, gradient-boosted trees, LangChain</dd>
           </div>
-          <div class="skill-group">
+          <div class="spec-row">
             <dt>Scientific computing</dt>
-            <dd>
-              <ul class="skill-list">
-                <li>GPU computing</li>
-                <li>Lattice Boltzmann / CFD</li>
-                <li>FEniCSx</li>
-                <li>Numerical integrators (RK4, RK45)</li>
-                <li>Digital image correlation</li>
-                <li>DICOM</li>
-              </ul>
-            </dd>
+            <dd>GPU computing, lattice Boltzmann and CFD, FEniCSx, numerical integrators (RK4, RK45), digital image correlation, DICOM</dd>
           </div>
-          <div class="skill-group">
-            <dt>Web &amp; backend</dt>
-            <dd>
-              <ul class="skill-list">
-                <li>React</li>
-                <li>TanStack</li>
-                <li>Tailwind CSS</li>
-                <li>shadcn/ui</li>
-                <li>Vite</li>
-                <li>Canvas / WebGL</li>
-                <li>PWAs</li>
-                <li>FastAPI</li>
-                <li>REST APIs</li>
-                <li>Supabase</li>
-                <li>Model Context Protocol</li>
-              </ul>
-            </dd>
+          <div class="spec-row">
+            <dt>Web and backend</dt>
+            <dd>React, TanStack, Tailwind CSS, shadcn/ui, Vite, Canvas and WebGL, PWAs, FastAPI, REST APIs, Supabase, Model Context Protocol</dd>
           </div>
-          <div class="skill-group">
+          <div class="spec-row">
             <dt>Hardware</dt>
-            <dd>
-              <ul class="skill-list">
-                <li>ESP32</li>
-                <li>Arduino</li>
-                <li>Bluetooth Low Energy</li>
-                <li>Sensor integration</li>
-                <li>CadQuery</li>
-                <li>3D printing</li>
-              </ul>
-            </dd>
+            <dd>ESP32, Arduino, Bluetooth Low Energy, sensor integration, CadQuery, 3D printing</dd>
           </div>
-          <div class="skill-group">
+          <div class="spec-row">
             <dt>Tools</dt>
-            <dd>
-              <ul class="skill-list">
-                <li>Git &amp; GitHub</li>
-                <li>Linux</li>
-                <li>Jupyter</li>
-                <li>LaTeX</li>
-              </ul>
-            </dd>
+            <dd>Git and GitHub, Linux, Jupyter, LaTeX</dd>
           </div>
         </dl>
       </section>
 
-      <section class="section" id="about" aria-labelledby="about-title">
-        <div class="section-heading">
-          <p class="section-kicker">Away from the screen</p>
-          <h2 id="about-title">Learning with others</h2>
-        </div>
-
-        <div class="two-column">
-          <article>
-            <h3>Student STEM Hub</h3>
+      <!-- Research interests -->
+      <section class="chapter theme-mist" id="interests" aria-labelledby="interests-title">
+        <header class="chapter-head wrap" data-reveal>
+          <h2 class="headline" id="interests-title">What I want to work on next.</h2>
+        </header>
+        <div class="grid-2 wrap">
+          <div>
+            <h3 class="minor-head">Physics-informed surrogates</h3>
             <p>
-              I founded a student group for hands-on physics, introductory machine
-              learning, and Arduino projects. I write workshop material and help
-              younger students turn classroom ideas into working prototypes.
+              Neural surrogates that build conservation laws into their training, and the honest
+              question of when that helps. CrackTwin taught me that a physics loss can’t recover
+              information the data never contained.
             </p>
-          </article>
-          <article>
-            <h3>Scientific computing community</h3>
+          </div>
+          <div>
+            <h3 class="minor-head">CFD benchmarking</h3>
             <p>
-              I also coordinate an online student community for physics simulation
-              and machine learning, with peer reviews, shared technical resources,
-              and small open-source collaborations.
+              Solving 2D incompressible Navier–Stokes problems across Reynolds numbers to see where
+              PINNs converge, where they stall, and why their gradients misbehave.
             </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="interests" aria-labelledby="interests-title">
-        <div class="section-heading">
-          <p class="section-kicker">What I want to work on next</p>
-          <h2 id="interests-title">Research interests</h2>
-        </div>
-
-        <div class="two-column">
-          <article>
-            <h3>Physics-informed surrogates</h3>
+          </div>
+          <div>
+            <h3 class="minor-head">Damage and microstructure</h3>
             <p>
-              Neural surrogates that build conservation laws into their training,
-              and the honest question of when that helps. CrackTwin taught me that
-              a physics loss cannot recover information the data never contained.
+              Machine learning for damage mechanics, anisotropic material models, and how stress moves
+              through a material’s microstructure.
             </p>
-          </article>
-          <article>
-            <h3>CFD benchmarking</h3>
+          </div>
+          <div>
+            <h3 class="minor-head">Automated research workflows</h3>
             <p>
-              Solving 2D incompressible Navier–Stokes problems across Reynolds
-              numbers to see where PINNs converge, where they stall, and why their
-              gradients misbehave.
+              AI pipelines that pull results from technical papers, curate data and draft scientific
+              code, with checks a researcher can trust.
             </p>
-          </article>
-          <article>
-            <h3>Damage and microstructure</h3>
-            <p>
-              Machine learning for damage mechanics, anisotropic material models,
-              and how stress moves through a material's microstructure.
-            </p>
-          </article>
-          <article>
-            <h3>Automated research workflows</h3>
-            <p>
-              AI pipelines that pull results from technical papers, curate data,
-              and draft scientific code, with checks a researcher can trust.
-            </p>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section class="section" id="recognition" aria-labelledby="recognition-title">
-        <div class="section-heading">
-          <p class="section-kicker">Recognition</p>
-          <h2 id="recognition-title">Awards</h2>
-        </div>
-
-        <div class="two-column">
-          <article>
-            <h3>vivo Ignite 2026</h3>
+      <!-- About -->
+      <section class="chapter theme-light" id="about" aria-labelledby="about-title">
+        <header class="chapter-head wrap" data-reveal>
+          <h2 class="headline" id="about-title">Beyond the work.</h2>
+          <p class="sub">
+            I work mostly in Python, Julia, JavaScript and C/C++, with PyTorch, JAX, WebGL and Arduino.
+            My interests sit between computational mechanics, scientific machine learning, and building
+            better ways to explore difficult ideas.
+          </p>
+        </header>
+        <div class="grid-2 wrap">
+          <div>
+            <h3 class="minor-head">Student STEM Hub</h3>
             <p>
-              Achiever 30, Edition 4. My Aether Smart Badge idea was selected.
+              I founded a student group for hands-on physics, introductory machine learning and Arduino
+              projects. I write the workshop material and help younger students turn classroom ideas into
+              working prototypes.
             </p>
-          </article>
-          <article>
-            <h3>Chess</h3>
+          </div>
+          <div>
+            <h3 class="minor-head">Scientific computing community</h3>
             <p>
-              Represented Kurukshetra at zonal/district and state level in the
-              2024–25 session.
+              I coordinate an online student community for physics simulation and machine learning,
+              with peer reviews, shared technical resources and small open-source collaborations.
             </p>
-          </article>
+          </div>
+          <div>
+            <h3 class="minor-head">vivo Ignite 2026</h3>
+            <p>Achiever 30, Edition 4. My Aether Smart Badge idea was selected.</p>
+          </div>
+          <div>
+            <h3 class="minor-head">Chess</h3>
+            <p>Represented Kurukshetra at zonal, district and state level in the 2024–25 session.</p>
+          </div>
         </div>
       </section>
 
-      <section class="section short-section" id="background" aria-labelledby="background-title">
-        <div class="section-heading">
-          <p class="section-kicker">Background</p>
-          <h2 id="background-title">A little more</h2>
+      <!-- Contact -->
+      <section class="contact theme-dark" id="contact" aria-labelledby="contact-title">
+        <div class="wrap" data-reveal>
+          <h2 class="headline" id="contact-title">Let’s talk physics.</h2>
+          <p class="sub">If you’d like to talk about physics, research or something you’re building, send me a note.</p>
+          <p class="contact-actions">
+            <a class="button" href="mailto:shauryaattreya@gmail.com">Email me</a>
+            <a class="more" href="https://github.com/ShauryaAttreya37" rel="me">GitHub</a>
+            <a class="more" href="https://www.linkedin.com/in/shaurya-attreya-ba962033b/" rel="me">LinkedIn</a>
+            <a class="more" href="https://www.physiverse.org/">Physiverse</a>
+          </p>
         </div>
-        <p>
-          I work mostly in
-          Python, Julia, JavaScript, and C/C++, with tools including PyTorch, JAX,
-          WebGL, and Arduino. My interests sit between computational mechanics,
-          scientific machine learning, and building better ways to explore
-          difficult ideas.
-        </p>
       </section>
     </main>
 
-    <section class="particle-sheet-section" aria-label="Interactive 3D particle terrain">
-      <canvas id="particle-sheet" class="particle-sheet-canvas"></canvas>
-      <div class="particle-sheet-baseline" aria-hidden="true"></div>
-    </section>
-
-    <footer>
-      <p>
-        If you’d like to talk about physics, research, or something you’re building,
-        <a href="mailto:shauryaattreya@gmail.com">send me a note</a>.
-      </p>
-      <p class="footer-note">Made with plain HTML and CSS. No framework, no tracking.</p>
+    <footer class="footer theme-mist">
+      <div class="wrap">
+        <p>Plain HTML, CSS and JavaScript. Every simulation on this page runs live in your browser. No framework, no tracking.</p>
+      </div>
     </footer>
 
-    <!-- Aceternity-style Floating Dock Navigation -->
-    <nav class="floating-dock" aria-label="Floating navigation">
-      <!-- Desktop Floating Dock (macOS Magnification Physics) -->
-      <div class="floating-dock-desktop" role="menubar">
-        <a href="#top" class="dock-item is-active" aria-label="Home" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
-            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-          </svg>
-          <span class="dock-tooltip" role="tooltip">Home</span>
-          <span class="dock-dot" aria-hidden="true"></span>
-        </a>
-
-        <a href="#research" class="dock-item" aria-label="Research" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="2.2" />
-            <path d="M12 21c-3.314 0 -6 -4.03 -6 -9s2.686 -9 6 -9s6 4.03 6 9s-2.686 9 -6 9z" transform="rotate(35 12 12)" />
-            <path d="M12 21c-3.314 0 -6 -4.03 -6 -9s2.686 -9 6 -9s6 4.03 6 9s-2.686 9 -6 9z" transform="rotate(145 12 12)" />
-          </svg>
-          <span class="dock-tooltip" role="tooltip">Research</span>
-          <span class="dock-dot" aria-hidden="true"></span>
-        </a>
-
-        <a href="#projects" class="dock-item" aria-label="Projects" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 9l3 3l-3 3" />
-            <line x1="13" y1="15" x2="17" y2="15" />
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-          </svg>
-          <span class="dock-tooltip" role="tooltip">Projects</span>
-          <span class="dock-dot" aria-hidden="true"></span>
-        </a>
-
-        <a href="#skills" class="dock-item" aria-label="Skills" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="8 7 3 12 8 17" />
-            <polyline points="16 7 21 12 16 17" />
-            <line x1="14" y1="4" x2="10" y2="20" />
-          </svg>
-          <span class="dock-tooltip" role="tooltip">Skills</span>
-          <span class="dock-dot" aria-hidden="true"></span>
-        </a>
-
-        <a href="#about" class="dock-item" aria-label="About" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="7" r="4" />
-            <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-          </svg>
-          <span class="dock-tooltip" role="tooltip">About</span>
-          <span class="dock-dot" aria-hidden="true"></span>
-        </a>
-
-        <div class="dock-divider" aria-hidden="true"></div>
-
-        <a href="https://github.com/ShauryaAttreya37" target="_blank" rel="me noopener" class="dock-item" aria-label="GitHub" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-          <span class="dock-tooltip" role="tooltip">GitHub</span>
-        </a>
-
-        <a href="https://www.linkedin.com/in/shaurya-attreya-ba962033b/" target="_blank" rel="me noopener" class="dock-item" aria-label="LinkedIn" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25c-.91 0-1.64.73-1.64 1.64s.73 1.64 1.64 1.64 1.64-.73 1.64-1.64-.73-1.64-1.64-1.64z"/>
-          </svg>
-          <span class="dock-tooltip" role="tooltip">LinkedIn</span>
-        </a>
-
-        <a href="mailto:shauryaattreya@gmail.com" class="dock-item" aria-label="Email" role="menuitem">
-          <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <polyline points="3 7 12 13 21 7" />
-          </svg>
-          <span class="dock-tooltip" role="tooltip">Email</span>
-        </a>
+    <!-- Lightboxes. Kept outside the sections so transforms never trap them. -->
+    <div class="lightbox" id="lb-aether-badge" role="dialog" aria-modal="true" aria-label="Assembled Aether badge prototype">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Live PM2.5, air-quality band and shift dose on the badge</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/aether_assets/badge-prototype.webp" alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale" loading="lazy"></div>
+        <div class="lightbox-foot"><span>3D-printed enclosure, caliper for scale</span><a href="assets/aether_assets/badge-prototype.webp" target="_blank" rel="noopener">Open full size</a></div>
       </div>
+    </div>
 
-      <!-- Mobile Expandable Floating Dock (Aceternity Mobile) -->
-      <div class="floating-dock-mobile">
-        <div class="dock-mobile-menu" role="menu" aria-label="Mobile navigation links">
-          <a href="#top" class="dock-mobile-item is-active" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
-              <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-              <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-            </svg>
-            <span>Home</span>
-          </a>
-
-          <a href="#research" class="dock-mobile-item" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="2.2" />
-              <path d="M12 21c-3.314 0 -6 -4.03 -6 -9s2.686 -9 6 -9s6 4.03 6 9s-2.686 9 -6 9z" transform="rotate(35 12 12)" />
-              <path d="M12 21c-3.314 0 -6 -4.03 -6 -9s2.686 -9 6 -9s6 4.03 6 9s-2.686 9 -6 9z" transform="rotate(145 12 12)" />
-            </svg>
-            <span>Research</span>
-          </a>
-
-          <a href="#projects" class="dock-mobile-item" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 9l3 3l-3 3" />
-              <line x1="13" y1="15" x2="17" y2="15" />
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-            </svg>
-            <span>Projects</span>
-          </a>
-
-          <a href="#skills" class="dock-mobile-item" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="8 7 3 12 8 17" />
-              <polyline points="16 7 21 12 16 17" />
-              <line x1="14" y1="4" x2="10" y2="20" />
-            </svg>
-            <span>Skills</span>
-          </a>
-
-          <a href="#about" class="dock-mobile-item" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="7" r="4" />
-              <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-            </svg>
-            <span>About</span>
-          </a>
-
-          <div class="dock-mobile-divider" aria-hidden="true"></div>
-
-          <a href="https://github.com/ShauryaAttreya37" target="_blank" rel="me noopener" class="dock-mobile-item" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-            <span>GitHub</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/shaurya-attreya-ba962033b/" target="_blank" rel="me noopener" class="dock-mobile-item" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25c-.91 0-1.64.73-1.64 1.64s.73 1.64 1.64 1.64 1.64-.73 1.64-1.64-.73-1.64-1.64-1.64z"/>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-
-          <a href="mailto:shauryaattreya@gmail.com" class="dock-mobile-item" role="menuitem">
-            <svg class="dock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <polyline points="3 7 12 13 21 7" />
-            </svg>
-            <span>Email</span>
-          </a>
-        </div>
-
-        <button class="dock-mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg class="dock-toggle-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="4" y="4" width="16" height="16" rx="2" />
-            <line x1="9" y1="4" x2="9" y2="20" />
-            <path d="M15 10l-2 2l2 2" />
-          </svg>
-        </button>
+    <div class="lightbox" id="lb-aether-pair" role="dialog" aria-modal="true" aria-label="Aether app pairing screen">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel lightbox-panel-phone">
+        <div class="lightbox-head"><p>Pair the badge, no account</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><span class="iphone"><span class="iphone-screen"><img src="assets/aether_assets/app-pairing.webp" alt="Aether app pairing screen: Meet Aether, Air you can act on, a disconnected badge, a Pair badge button, and a Private by design note saying there is no account and no cloud history" loading="lazy"></span><span class="iphone-island" aria-hidden="true"></span></span></div>
+        <div class="lightbox-foot"><span>Companion PWA</span><a href="assets/aether_assets/app-pairing.webp" target="_blank" rel="noopener">Open full size</a></div>
       </div>
-    </nav>
+    </div>
 
-    <script src="particle-sheet.js"></script>
-    <script src="floating-dock.js"></script>
-    <script src="glass.js"></script>
+    <div class="lightbox" id="lb-aether-now" role="dialog" aria-modal="true" aria-label="Aether app Now screen">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel lightbox-panel-phone">
+        <div class="lightbox-head"><p>Live reading and shift dose</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><span class="iphone"><span class="iphone-screen"><img src="assets/aether_assets/app-now.webp" alt="Aether app Now screen in demo mode with sample data: PM2.5 of 78 µg/m³ in the Moderate band, advice to limit exposure, shift dose at 64% of a 192 µg·h/m³ reference budget, and 138 µg/m³ expected in the next two hours" loading="lazy"></span><span class="iphone-island" aria-hidden="true"></span></span></div>
+        <div class="lightbox-foot"><span>Companion PWA, demo mode with sample data</span><a href="assets/aether_assets/app-now.webp" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-aether-forecast" role="dialog" aria-modal="true" aria-label="Aether app Forecast screen">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel lightbox-panel-phone">
+        <div class="lightbox-head"><p>Mask hours and 72-hour outlook</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><span class="iphone"><span class="iphone-screen"><img src="assets/aether_assets/app-forecast.webp" alt="Aether app Forecast screen in demo mode with sample forecast data: mask-hour tiles for now, +1 h and +6 h, and a 72-hour outlook chart for Delhi-NCR with a shaded error band" loading="lazy"></span><span class="iphone-island" aria-hidden="true"></span></span></div>
+        <div class="lightbox-foot"><span>Companion PWA, demo mode with sample forecast data</span><a href="assets/aether_assets/app-forecast.webp" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-rsna-2" role="dialog" aria-modal="true" aria-label="Cached series slices, aspect-fitted">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Cached series slices, full field of view, aspect-fitted</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/rsna_assets/2.png" alt="Jupyter notebook output of 8 knee MRI sagittal slices aspect-fitted" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Multi-slice knee MRI series, slices 0 to 14</span><a href="assets/rsna_assets/2.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-rsna-4" role="dialog" aria-modal="true" aria-label="Overfit gate curves">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Overfit training gate: BCE loss, accuracy and macro AUC</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/rsna_assets/4.png" alt="Jupyter notebook plots of loss convergence, binary accuracy, and macro AUC progression" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Curves reaching loss ≤ 0.05, accuracy 100% and macro AUC ≥ 0.99</span><a href="assets/rsna_assets/4.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-rsna-1" role="dialog" aria-modal="true" aria-label="Study cache inspection and gate criteria">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Study cache inspection and gate specifications</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/rsna_assets/1.png" alt="Jupyter notebook cell inspecting tensor shapes and setting overfit gate requirements" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Tensor cache dimensions, hit-rate checks and gate setup</span><a href="assets/rsna_assets/1.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-rsna-3" role="dialog" aria-modal="true" aria-label="160-epoch memorization run">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>160-epoch memorization gate progress</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/rsna_assets/3.png" alt="Jupyter notebook training logs from epoch 1 to epoch 160 showing convergence" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Loss falling and macro AUC rising to 0.9874</span><a href="assets/rsna_assets/3.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-rsna-5" role="dialog" aria-modal="true" aria-label="Gold fine-tuning loss and held-out macro AUC">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Gold fine-tuning loss and held-out macro AUC</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/rsna_assets/5.png" alt="Plots of gold fine-tuning loss and held-out gold macro AUC across epochs" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Training BCE loss and held-out gold macro AUC over 11 fine-tuning epochs</span><a href="assets/rsna_assets/5.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-phys-engine" role="dialog" aria-modal="true" aria-label="Four-stroke engine and live PV diagram">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Interactive four-stroke crank-slider engine with a live PV diagram</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_072958.png" alt="Interactive 3D crank-slider four-stroke engine simulation with live PV diagram" loading="lazy"></div>
+        <div class="lightbox-foot"><span>3D engine at 240 RPM with a real-time pressure–volume cycle</span><a href="assets/physiverse_assets/Screenshot_20260908_072958.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-phys-quantum" role="dialog" aria-modal="true" aria-label="Wave packet tunnelling">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Wave packet barrier tunnelling, 3D waterfall and transmission</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_073625.png" alt="Quantum wave packet tunneling with 3D waterfall history and transmission curves" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Time-dependent wave packet with a rotating 3D waterfall history</span><a href="assets/physiverse_assets/Screenshot_20260908_073625.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-phys-fluids" role="dialog" aria-modal="true" aria-label="Kármán vortex street">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Kármán vortex street velocity field</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_073651.png" alt="Fluid dynamics simulation showing Kármán vortex street velocity field" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Velocity field and vortices shedding behind an obstacle</span><a href="assets/physiverse_assets/Screenshot_20260908_073651.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lb-phys-lab" role="dialog" aria-modal="true" aria-label="Physiverse simulation library">
+      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
+      <div class="lightbox-panel">
+        <div class="lightbox-head"><p>Physiverse Lab: the simulation catalogue</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
+        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_072941.png" alt="Physiverse Lab interactive simulation library across 8 subject areas" loading="lazy"></div>
+        <div class="lightbox-foot"><span>Mechanics, fluids, quantum, thermodynamics and more</span><a href="assets/physiverse_assets/Screenshot_20260908_072941.png" target="_blank" rel="noopener">Open full size</a></div>
+      </div>
+    </div>
+
+    <script src="js/motion.js" defer></script>
+    <script src="js/fluid.js" defer></script>
+    <script src="js/fringes.js" defer></script>
+    <script src="js/orbits.js" defer></script>
+    <script src="js/graph.js" defer></script>
   </body>
 </html>
