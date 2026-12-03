@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f6f5ef" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d1113" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta
       name="description"
       content="Shaurya Attreya explores physics, machine learning, scientific computing, and tools for learning."
@@ -53,7 +53,7 @@
 
       <section class="section" id="research" aria-labelledby="research-title">
         <div class="section-heading">
-          <p class="section-kicker">2026—present</p>
+          <p class="section-kicker">2026 · Completed</p>
           <h2 id="research-title">CrackTwin-Trust</h2>
         </div>
 
@@ -64,7 +64,7 @@
           <p>
             Engineers use camera measurements to follow fatigue cracks in metal.
             A model can automate that work, but a confident, wrong prediction is
-            dangerous. I’m studying how image models, fracture-mechanics fits,
+            dangerous. I studied how image models, fracture-mechanics fits,
             and an independent crack-length sensor can check one another—and when
             the system should stop and ask for review.
           </p>
@@ -85,12 +85,12 @@
           </dl>
 
           <p>
-            The current 64-pixel model reached these results without training on
+            The 64-pixel model reached these results without training on
             the external DLR experiment. A disagreement check between the image
             model and the physics estimate also identified the one prediction
             outside the 2&nbsp;mm target. These are development results, not a final
-            claim: the last benchmark split remains sealed while I freeze the
-            method and prepare a second independent test.
+            claim: the method is frozen, and the last benchmark split stays sealed
+            for a second, independent test.
           </p>
 
           <details>
@@ -100,8 +100,8 @@
               crack position directly. It performed poorly: the inverse problem
               did not contain enough information in each small measurement window.
               That failure changed the research question. Instead of forcing one
-              model to solve every case, I now compare several estimators, measure
-              what information is actually present, and reject unsafe predictions.
+              model to solve every case, I compared several estimators, measured
+              what information was actually present, and rejected unsafe predictions.
             </p>
             <p>
               A second surprise came from damaged inputs. On clean benchmark data,
@@ -910,6 +910,69 @@
         </div>
       </section>
 
+      <section class="section" id="interests" aria-labelledby="interests-title">
+        <div class="section-heading">
+          <p class="section-kicker">What I want to work on next</p>
+          <h2 id="interests-title">Research interests</h2>
+        </div>
+
+        <div class="two-column">
+          <article>
+            <h3>Physics-informed surrogates</h3>
+            <p>
+              Neural surrogates that build conservation laws into their training,
+              and the honest question of when that helps. CrackTwin taught me that
+              a physics loss cannot recover information the data never contained.
+            </p>
+          </article>
+          <article>
+            <h3>CFD benchmarking</h3>
+            <p>
+              Solving 2D incompressible Navier–Stokes problems across Reynolds
+              numbers to see where PINNs converge, where they stall, and why their
+              gradients misbehave.
+            </p>
+          </article>
+          <article>
+            <h3>Damage and microstructure</h3>
+            <p>
+              Machine learning for damage mechanics, anisotropic material models,
+              and how stress moves through a material's microstructure.
+            </p>
+          </article>
+          <article>
+            <h3>Automated research workflows</h3>
+            <p>
+              AI pipelines that pull results from technical papers, curate data,
+              and draft scientific code, with checks a researcher can trust.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="recognition" aria-labelledby="recognition-title">
+        <div class="section-heading">
+          <p class="section-kicker">Recognition</p>
+          <h2 id="recognition-title">Awards</h2>
+        </div>
+
+        <div class="two-column">
+          <article>
+            <h3>vivo Ignite 2026</h3>
+            <p>
+              Achiever 30, Edition 4. My Aether Smart Badge idea was selected.
+            </p>
+          </article>
+          <article>
+            <h3>Chess</h3>
+            <p>
+              Represented Kurukshetra at zonal/district and state level in the
+              2024–25 session.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section class="section short-section" id="background" aria-labelledby="background-title">
         <div class="section-heading">
           <p class="section-kicker">Background</p>
@@ -1100,13 +1163,6 @@
 
     <script src="particle-sheet.js"></script>
     <script src="floating-dock.js"></script>
-    <script>
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && window.location.hash.startsWith("#modal-")) {
-          var targetId = window.location.hash.indexOf("rsna") !== -1 ? "project-rsna" : "project-physiverse";
-          window.location.hash = targetId;
-        }
-      });
-    </script>
+    <script src="glass.js"></script>
   </body>
 </html>

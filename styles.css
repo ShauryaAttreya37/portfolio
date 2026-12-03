@@ -1,17 +1,90 @@
+/* ==========================================================================
+   Liquid Glass theme
+   Translucent material over soft ambient light, Apple-style type scale.
+   Glass is reserved for the dock, cards, and interactive pills.
+   ========================================================================== */
+
 :root {
   color-scheme: light dark;
-  --background: #f6f5ef;
-  --surface: #fffefa;
-  --text: #202420;
-  --muted: #666c65;
-  --faint: #6b716a;
-  --line: #d9ddd4;
-  --link: #17666a;
-  --link-hover: #a3481e;
-  --wash: #e5f1ee;
-  --focus: #d65f29;
-  --measure: 50rem;
+
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.09);
+  --fill: rgba(0, 0, 0, 0.035);
+  --fill-strong: rgba(0, 0, 0, 0.07);
+  --accent: #0066cc;
+  --accent-strong: #0071e3;
+  --accent-fill: rgba(0, 113, 227, 0.12);
+  --focus: #0071e3;
+  --stat-gradient: linear-gradient(120deg, #0066cc 10%, #7a3fd1 90%);
+
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-lowlight: rgba(0, 0, 0, 0.04);
+  --glass-sheen: rgba(255, 255, 255, 0.6);
+  --glass-blur: blur(28px) saturate(180%);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 40px -12px rgba(20, 30, 70, 0.18);
+  --glass-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 22px 56px -14px rgba(20, 30, 70, 0.26);
+
+  --orb-1: rgba(0, 122, 255, 0.3);
+  --orb-2: rgba(175, 82, 222, 0.24);
+  --orb-3: rgba(255, 149, 0, 0.2);
+  --orb-4: rgba(48, 176, 199, 0.22);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue",
+    Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius-card: 28px;
+  --radius-tile: 18px;
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --measure: 62rem;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: rgba(255, 255, 255, 0.1);
+    --fill: rgba(255, 255, 255, 0.06);
+    --fill-strong: rgba(255, 255, 255, 0.12);
+    --accent: #2997ff;
+    --accent-fill: rgba(41, 151, 255, 0.18);
+    --focus: #2997ff;
+    --stat-gradient: linear-gradient(120deg, #2997ff 10%, #bf5af2 90%);
+
+    --glass-bg: rgba(30, 30, 34, 0.55);
+    --glass-bg-strong: rgba(30, 30, 34, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.16);
+    --glass-lowlight: rgba(0, 0, 0, 0.3);
+    --glass-sheen: rgba(255, 255, 255, 0.09);
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 48px -12px rgba(0, 0, 0, 0.7);
+    --glass-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+
+    --orb-1: rgba(10, 132, 255, 0.32);
+    --orb-2: rgba(191, 90, 242, 0.26);
+    --orb-3: rgba(255, 159, 10, 0.15);
+    --orb-4: rgba(100, 210, 255, 0.18);
+  }
+}
+
+/* Without backdrop blur, glass must turn opaque to keep text readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
 * {
   box-sizing: border-box;
@@ -23,80 +96,47 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background: var(--bg);
   color: var(--text);
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+/* Ambient light the glass refracts. Fixed, so cards pick up shifting
+   colour as they scroll over it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 42vmax at 6% 4%, var(--orb-1), transparent 70%),
+    radial-gradient(circle 38vmax at 96% 22%, var(--orb-2), transparent 70%),
+    radial-gradient(circle 44vmax at 82% 98%, var(--orb-3), transparent 70%),
+    radial-gradient(circle 36vmax at 8% 82%, var(--orb-4), transparent 70%);
+}
+
 a {
-  color: var(--link);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.18em;
+  color: var(--accent);
+  text-decoration: none;
 }
 
 a:hover {
-  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 a:focus-visible,
-summary:focus-visible {
-  border-radius: 0.15rem;
+summary:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--focus);
-  outline-offset: 4px;
-}
-
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 10;
-  padding: 0.55rem 0.8rem;
-  background: var(--text);
-  color: var(--background);
-  transform: translateY(-180%);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-main,
-footer {
-  width: min(calc(100% - 2.5rem), var(--measure));
-  margin-inline: auto;
-}
-
-main {
-  padding-bottom: 1rem;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 10rem;
-  gap: 3.2rem;
-  align-items: start;
-  padding: 5.5rem 0 4.6rem;
-}
-
-.eyebrow,
-.section-kicker,
-.project-meta,
-.tools,
-.footer-note {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-.eyebrow,
-.section-kicker {
-  margin: 0 0 0.45rem;
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 650;
-  letter-spacing: 0.105em;
-  text-transform: uppercase;
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
 h1,
@@ -112,174 +152,353 @@ h1,
 h2,
 h3 {
   color: var(--text);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.17;
-}
-
-h1 {
-  margin-bottom: 0.65rem;
-  font-size: clamp(2.55rem, 8vw, 4.45rem);
-  letter-spacing: -0.055em;
-}
-
-h2 {
-  margin-bottom: 0;
-  font-size: clamp(1.7rem, 5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.22rem;
+  margin-bottom: 0.55rem;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
 }
 
 p {
-  margin-bottom: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+code {
+  padding: 0.08em 0.4em;
+  border-radius: 6px;
+  background: var(--fill-strong);
+  font-size: 0.88em;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main,
+footer {
+  width: min(calc(100% - 2.5rem), var(--measure));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Glass material
+   The blur lives on ::before so cards never become a containing block for
+   the position: fixed lightboxes nested inside them.
+   ========================================================================== */
+
+.feature,
+.project,
+.two-column > article,
+.skill-groups {
+  position: relative;
+  padding: clamp(1.4rem, 3.2vw, 2.4rem);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow);
+  transition: box-shadow 0.35s var(--ease-out);
+}
+
+.feature::before,
+.project::before,
+.two-column > article::before,
+.skill-groups::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: inherit;
+  background:
+    radial-gradient(circle 420px at var(--mx, 12%) var(--my, -10%), var(--glass-sheen), transparent 70%),
+    var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-lowlight);
+  pointer-events: none;
+}
+
+/* Lift content above the glass layer. :where() keeps specificity at zero so
+   component rules (e.g. the fixed lightbox) still win. */
+:where(.feature, .project, .two-column > article, .skill-groups) > * {
+  position: relative;
+}
+
+.feature:hover,
+.project:hover,
+.two-column > article:hover {
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3rem;
+  align-items: center;
+  padding: clamp(5rem, 14vh, 8.5rem) 0 clamp(3rem, 8vh, 5rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(3rem, 9vw, 5.6rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 
 .lede {
-  max-width: 35rem;
-  margin-bottom: 1.35rem;
-  color: var(--text);
-  font-size: clamp(1.3rem, 3vw, 1.65rem);
-  line-height: 1.4;
+  max-width: 34rem;
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.hero-copy > p:not(.eyebrow):not(.lede):not(.contact-links) {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.15rem;
 }
 
 .contact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.2rem;
-  margin: 1.65rem 0 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.88rem;
+  gap: 0.6rem;
+  margin: 2rem 0 0;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.05rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 550;
+  transition: transform 0.3s var(--ease-spring), background-color 0.2s ease;
+}
+
+.contact-links a:first-child {
+  border-color: transparent;
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.contact-links a:hover {
+  text-decoration: none;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.contact-links a:active {
+  transform: scale(0.97);
 }
 
 .contact-links a[href^="http"]::after,
 .project h3 a::after {
-  content: " ↗";
-  display: inline-block;
-  font-size: 0.78em;
-  text-decoration: none;
+  content: "↗";
+  margin-left: 0.3em;
+  font-size: 0.8em;
+  opacity: 0.7;
 }
 
 .hero-mark {
-  margin: 0.4rem 0 0;
+  width: clamp(7rem, 17vw, 11.5rem);
 }
 
 .hero-mark img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
+  border-radius: 23%;
   background: #070b19;
+  box-shadow:
+    0 0 0 1px var(--glass-border),
+    0 24px 60px -18px rgba(20, 30, 90, 0.55);
 }
 
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
 .section {
-  display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  gap: 2rem;
-  padding: 3.7rem 0 4rem;
-  border-top: 1px solid var(--line);
+  padding-top: clamp(3.5rem, 8vw, 6rem);
   scroll-margin-top: 1.5rem;
 }
 
 .section-heading {
-  align-self: start;
+  margin-bottom: 1.6rem;
+}
+
+.section-kicker {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .section-heading h2 {
-  font-size: 1.15rem;
-  line-height: 1.3;
+  margin-bottom: 0;
+  font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+  letter-spacing: -0.038em;
+}
+
+.feature > p,
+.project > p,
+.short-section > p {
+  max-width: 68ch;
 }
 
 .feature-question {
-  margin-bottom: 1.25rem;
-  font-size: clamp(1.4rem, 4vw, 1.85rem);
-  line-height: 1.35;
-}
-
-.results {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  margin: 2rem 0;
-  border-block: 1px solid var(--line);
-}
-
-.results div {
-  padding: 1.1rem 1.15rem 1rem;
-  border-left: 1px solid var(--line);
-}
-
-.results div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.results dt {
-  color: var(--link);
-  font-size: 1.42rem;
-  font-variant-numeric: tabular-nums;
+  margin-bottom: 1.2rem;
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
-.results dd {
-  margin: 0.25rem 0 0;
+/* Stat tiles */
+.results,
+.project-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+.results div,
+.project-results div {
+  padding: 1rem 1.15rem 0.95rem;
+  border-radius: var(--radius-tile);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.results dt,
+.project-results dt {
+  color: var(--accent);
+  font-size: clamp(1.4rem, 3.2vw, 1.95rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .results dt,
+  .project-results dt {
+    background: var(--stat-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.results dd,
+.project-results dd {
+  margin: 0.3rem 0 0;
   color: var(--muted);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.35;
 }
 
 details {
-  margin: 1.8rem 0 1.4rem;
-  border-block: 1px solid var(--line);
-}
-
-summary {
-  padding: 0.85rem 0;
-  color: var(--link);
-  cursor: pointer;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.86rem;
-  font-weight: 650;
-}
-
-details[open] summary {
-  margin-bottom: 0.7rem;
+  margin: 1.6rem 0 1.2rem;
+  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-.tools {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.01em;
+summary {
+  padding: 0.9rem 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
+
+details[open] summary {
+  margin-bottom: 0.4rem;
+}
+
+.feature > .tools,
+.project > .tools {
+  max-width: none;
+}
+
+details + .tools {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.tools {
+  margin: 1.4rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
 
 .project-list {
   display: grid;
-  gap: 2.45rem;
+  gap: 1.25rem;
 }
 
 .project {
-  position: relative;
-}
-
-.project + .project {
-  padding-top: 2.45rem;
-  border-top: 1px dotted var(--line);
+  scroll-margin-top: 1.5rem;
 }
 
 .project-meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.55rem;
-  color: var(--faint);
-  font-size: 0.67rem;
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.7rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.project h3 {
+  font-size: clamp(1.45rem, 3vw, 1.75rem);
+  letter-spacing: -0.03em;
 }
 
 .project h3 a {
@@ -287,66 +506,41 @@ details[open] summary {
 }
 
 .project-action {
-  margin: 1.25rem 0 1.4rem;
+  margin: 1.3rem 0 1.4rem;
 }
 
+/* Tinted, prominent button: the glassProminent analogue. */
 .project-button {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  min-height: 2.8rem;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--link);
-  background: var(--wash);
-  color: var(--link);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 650;
-  line-height: 1.3;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: var(--accent-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px -8px rgba(0, 113, 227, 0.6);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.2s ease;
 }
 
 .project-button:hover {
-  background: var(--link);
-  color: var(--background);
+  text-decoration: none;
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 28px -8px rgba(0, 113, 227, 0.7);
 }
 
-.project-results {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 1.4rem 0 1.35rem;
-  border-block: 1px solid var(--line);
+.project-button:active {
+  transform: scale(0.97);
 }
 
-.project-results div {
-  padding: 0.8rem 0.9rem 0.75rem;
-  border-left: 1px solid var(--line);
-}
-
-.project-results div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.project-results dt {
-  color: var(--link);
-  font-size: 1.08rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.25;
-}
-
-.project-results dd {
-  margin: 0.2rem 0 0;
-  color: var(--muted);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.65rem;
-  line-height: 1.35;
-}
+/* ==========================================================================
+   Glimpses (screenshots) and lightboxes
+   ========================================================================== */
 
 .project-glimpses {
-  margin: 1.65rem 0 1.55rem;
+  margin: 1.7rem 0 1.5rem;
 }
 
 .glimpse-heading {
@@ -354,24 +548,21 @@ details[open] summary {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.85rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.8rem;
 }
 
-.glimpse-kicker {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+.glimpse-kicker,
+.glimpse-tag {
+  color: var(--muted);
   font-size: 0.7rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--muted);
 }
 
 .glimpse-hint {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.68rem;
-  color: var(--faint);
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .glimpse-grid {
@@ -383,23 +574,18 @@ details[open] summary {
 .glimpse-card {
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  text-decoration: none;
-  color: inherit;
   overflow: hidden;
-  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  border-radius: var(--radius-tile);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: inherit;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.25s ease;
 }
 
 .glimpse-card:hover {
-  border-color: var(--link);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.glimpse-card:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  text-decoration: none;
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--line), 0 16px 36px -14px rgba(0, 0, 0, 0.35);
 }
 
 .glimpse-card-wide {
@@ -408,12 +594,12 @@ details[open] summary {
 
 .glimpse-thumb {
   position: relative;
-  background: #080c10;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #080c10;
 }
 
 .glimpse-thumb-wide {
@@ -425,88 +611,77 @@ details[open] summary {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.5s var(--ease-out);
 }
 
 .glimpse-card:hover .glimpse-thumb img {
-  transform: scale(1.02);
+  transform: scale(1.035);
 }
 
 .glimpse-zoom-badge {
   position: absolute;
-  right: 0.45rem;
-  bottom: 0.45rem;
-  padding: 0.15rem 0.45rem;
-  background: rgba(10, 14, 16, 0.82);
-  color: #f6f5ef;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.65rem;
-  font-weight: 550;
-  letter-spacing: 0.03em;
-  border-radius: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  opacity: 0.85;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
   pointer-events: none;
-  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s ease;
 }
 
 .glimpse-card:hover .glimpse-zoom-badge {
-  opacity: 1;
-  background: var(--link);
-  color: #fff;
-  border-color: transparent;
+  background: var(--accent-strong);
 }
 
 .glimpse-caption {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 0.6rem 0.75rem 0.65rem;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  padding: 0.7rem 0.9rem 0.8rem;
 }
 
-.glimpse-tag {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.62rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.glimpse-caption strong {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  font-size: 0.82rem;
+.glimpse-caption strong,
+.phone-caption strong {
+  color: var(--text);
+  font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--text);
 }
 
-/* Lightbox Modal */
 .glimpse-modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 9999;
-  padding: 1.5rem;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 14, 16, 0.86);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
 }
 
 .glimpse-modal:target {
   display: flex;
+  animation: modal-in 0.35s var(--ease-out);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .glimpse-modal-backdrop {
   position: absolute;
   inset: 0;
   cursor: zoom-out;
-  text-decoration: none;
 }
 
 .glimpse-modal-box {
@@ -516,20 +691,30 @@ details[open] summary {
   flex-direction: column;
   width: min(96vw, 1500px);
   max-height: 94vh;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
   overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 30px 80px rgba(0, 0, 0, 0.45);
+  animation: modal-box-in 0.45s var(--ease-spring);
 }
 
-.glimpse-modal-top {
+@keyframes modal-box-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.glimpse-modal-top,
+.glimpse-modal-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.65rem 1rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  gap: 1rem;
+  padding: 0.7rem 0.8rem 0.7rem 1.2rem;
 }
 
 .glimpse-modal-title {
@@ -540,74 +725,67 @@ details[open] summary {
 }
 
 .glimpse-modal-title strong {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
   overflow: hidden;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .glimpse-modal-close {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  margin-left: 0.5rem;
-  border-radius: 3px;
-  color: var(--muted);
-  font-size: 1.4rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--fill-strong);
+  color: var(--text);
+  font-size: 1.3rem;
   line-height: 1;
-  text-decoration: none;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: transform 0.25s var(--ease-spring);
 }
 
 .glimpse-modal-close:hover {
-  color: var(--text);
-  background: var(--wash);
+  text-decoration: none;
+  transform: scale(1.1);
 }
 
 .glimpse-modal-view {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  background: #06090d;
-  padding: 0.75rem;
   max-height: calc(94vh - 7.5rem);
+  margin: 0 0.6rem;
+  padding: 0.75rem;
+  overflow: auto;
+  border-radius: 16px;
+  background: #06090d;
 }
 
 .glimpse-modal-view img {
   display: block;
-  max-width: 100%;
-  max-height: calc(94vh - 9rem);
   width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 9rem);
   object-fit: contain;
 }
 
 .glimpse-modal-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.55rem 1rem;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.75rem;
+  padding: 0.65rem 1.2rem;
   color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .glimpse-modal-bar a {
-  font-weight: 550;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-/* App screens shown inside an iPhone frame. Proportions follow a 393 × 852
-   screen with an 11 px bezel, so every size below is a percentage of that. */
+/* App screens in an iPhone frame. Proportions follow a 393 × 852 screen with
+   an 11 px bezel, so every size below is a percentage of that. */
 .phone-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -619,14 +797,12 @@ details[open] summary {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.8rem;
   color: inherit;
-  text-decoration: none;
 }
 
-.phone-card:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
+.phone-card:hover {
+  text-decoration: none;
 }
 
 .iphone {
@@ -639,11 +815,10 @@ details[open] summary {
   box-shadow:
     0 0 0 1px #4a4d53,
     0 0 0 2.5px #1c1e22,
-    0 18px 36px -14px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease;
+    0 22px 40px -16px rgba(0, 0, 0, 0.55);
+  transition: transform 0.4s var(--ease-spring);
 }
 
-/* Action and volume buttons on the left, side button on the right. */
 .iphone::before,
 .iphone::after {
   content: "";
@@ -669,8 +844,8 @@ details[open] summary {
 .iphone-screen {
   margin: 2.65%;
   aspect-ratio: 393 / 852;
-  border-radius: 13.2% / 6.1%;
   overflow: hidden;
+  border-radius: 13.2% / 6.1%;
   background: #101d2b;
 }
 
@@ -689,13 +864,13 @@ details[open] summary {
   left: 50%;
   width: 30.4%;
   aspect-ratio: 126 / 37;
-  transform: translateX(-50%);
   border-radius: 999px;
   background: radial-gradient(circle at 80% 50%, #1b2436 0 8%, #000 11%);
+  transform: translateX(-50%);
 }
 
 .phone-card:hover .iphone {
-  transform: translateY(-3px);
+  transform: translateY(-5px);
 }
 
 .phone-caption {
@@ -704,14 +879,6 @@ details[open] summary {
   align-items: center;
   gap: 0.15rem;
   text-align: center;
-}
-
-.phone-caption strong {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text);
 }
 
 .glimpse-modal-box-phone {
@@ -724,28 +891,31 @@ details[open] summary {
   margin: 0.5rem;
 }
 
+/* ==========================================================================
+   Skills, cards, footer
+   ========================================================================== */
+
 .skill-groups {
   margin: 0;
-  border-top: 1px solid var(--line);
+  padding-block: 0.6rem;
 }
 
 .skill-group {
   display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
+  grid-template-columns: 10rem minmax(0, 1fr);
   gap: 1.25rem;
   padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
+}
+
+.skill-group + .skill-group {
+  border-top: 1px solid var(--line);
 }
 
 .skill-group dt {
-  padding-top: 0.3rem;
+  padding-top: 0.35rem;
   color: var(--muted);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.09em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .skill-group dd {
@@ -756,31 +926,34 @@ details[open] summary {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  padding: 0;
   margin: 0;
+  padding: 0;
   list-style: none;
 }
 
 .skill-list li {
-  padding: 0.22rem 0.62rem;
-  border: 1px solid var(--line);
+  padding: 0.28rem 0.8rem;
   border-radius: 999px;
-  background: var(--surface);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.8rem;
+  background: var(--fill-strong);
+  font-size: 0.85rem;
+  font-weight: 500;
   line-height: 1.45;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .skill-list li:hover {
-  border-color: var(--link);
-  background: var(--wash);
+  background: var(--accent-fill);
+  color: var(--accent);
 }
 
 .two-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem;
+  gap: 1.25rem;
+}
+
+.two-column h3 {
+  font-size: 1.2rem;
 }
 
 .two-column p,
@@ -788,18 +961,23 @@ details[open] summary {
   margin-bottom: 0;
 }
 
-/* ==========================================================================
-   Interactive 3D Particle Sheet
-   ========================================================================== */
+.two-column p {
+  color: var(--muted);
+}
+
+.short-section > p {
+  font-size: 1.15rem;
+  color: var(--muted);
+}
 
 .particle-sheet-section {
   position: relative;
   width: 100%;
   height: clamp(380px, 46vw, 540px);
-  background: #090c0e;
+  margin-top: 3rem;
   overflow: hidden;
-  border-top: 1px solid var(--line);
-  margin-top: 2rem;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
 }
 
 .particle-sheet-canvas {
@@ -820,54 +998,60 @@ details[open] summary {
   left: 0;
   width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--line);
   pointer-events: none;
 }
 
 footer {
-  padding: 3.5rem 0 6.5rem;
-  border-top: 1px solid var(--line);
+  padding: 3rem 0 8rem;
+  text-align: center;
 }
 
 footer p {
-  max-width: 37rem;
+  max-width: 34rem;
+  margin-inline: auto;
+  font-size: 1.15rem;
 }
 
 .footer-note {
-  margin: 2.3rem 0 0;
-  color: var(--faint);
-  font-size: 0.7rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.78rem !important;
 }
 
 /* ==========================================================================
-   Aceternity-style Floating Dock Navigation
+   Floating dock
    ========================================================================== */
 
 .floating-dock {
   position: fixed;
   bottom: 1.5rem;
   left: 50%;
-  transform: translateX(-50%);
   z-index: 1000;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
-/* --- Desktop Floating Dock (macOS Magnification Physics) --- */
+.floating-dock-desktop,
+.dock-mobile-toggle,
+.dock-mobile-menu {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-lowlight),
+    var(--glass-shadow-hover);
+}
+
 .floating-dock-desktop {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  height: 3.85rem;
-  padding: 0 0.85rem;
-  background: rgba(255, 254, 250, 0.84);
-  border: 1px solid rgba(217, 221, 212, 0.9);
-  border-radius: 9999px;
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  box-shadow:
-    0 12px 32px -4px rgba(0, 0, 0, 0.08),
-    0 4px 12px -2px rgba(0, 0, 0, 0.04),
-    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  gap: 0.35rem;
+  height: 3.9rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
   pointer-events: auto;
   user-select: none;
 }
@@ -875,111 +1059,77 @@ footer p {
 .dock-item {
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(235, 237, 232, 0.75);
   color: var(--text);
-  text-decoration: none;
-  border: 1px solid rgba(0, 0, 0, 0.05);
   cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .dock-item:hover {
-  background: rgba(220, 226, 217, 0.95);
-  color: var(--link);
-  border-color: rgba(23, 102, 106, 0.25);
+  background: var(--fill-strong);
+  text-decoration: none;
 }
 
-.dock-item:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+.dock-item.is-active {
+  background: var(--accent-fill);
+  color: var(--accent);
 }
 
 .dock-icon {
   display: block;
+  flex-shrink: 0;
   width: 20px;
   height: 20px;
-  flex-shrink: 0;
   pointer-events: none;
-  transition: transform 0.15s ease;
 }
 
-/* Tooltip Badge */
 .dock-tooltip {
   position: absolute;
   bottom: calc(100% + 12px);
   left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  padding: 0.24rem 0.55rem;
-  background: #181d19;
-  color: #f6f5ef;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.68rem;
+  z-index: 10;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(28, 28, 32, 0.7);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  color: #fff;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   white-space: nowrap;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 10;
-}
-
-.dock-tooltip::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 4px 4px 0 4px;
-  border-style: solid;
-  border-color: #181d19 transparent transparent transparent;
+  transform: translateX(-50%) translateY(4px) scale(0.9);
+  transition: opacity 0.18s ease, transform 0.3s var(--ease-spring);
 }
 
 .dock-item:hover .dock-tooltip,
 .dock-item:focus-visible .dock-tooltip {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
-/* Active Indicator Dot */
 .dock-dot {
-  position: absolute;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 3.5px;
-  height: 3.5px;
-  border-radius: 50%;
-  background: var(--link);
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  display: none;
 }
 
-.dock-item.is-active .dock-dot {
-  opacity: 1;
-}
-
-/* Dock Divider */
 .dock-divider {
+  flex-shrink: 0;
   width: 1px;
   height: 1.5rem;
+  margin: 0 0.2rem;
   background: var(--line);
-  margin: 0 0.15rem;
-  flex-shrink: 0;
 }
 
-/* --- Mobile Floating Dock (Aceternity Mobile) --- */
 .floating-dock-mobile {
-  display: none;
   position: relative;
+  display: none;
   pointer-events: auto;
 }
 
@@ -987,31 +1137,20 @@ footer p {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.1rem;
-  height: 3.1rem;
+  width: 3.25rem;
+  height: 3.25rem;
   border-radius: 50%;
-  background: rgba(255, 254, 250, 0.94);
   color: var(--text);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.3s var(--ease-spring);
 }
 
-.dock-mobile-toggle:hover {
-  background: var(--surface);
-  border-color: var(--link);
-}
-
-.dock-mobile-toggle:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+.dock-mobile-toggle:active {
+  transform: scale(0.92);
 }
 
 .dock-mobile-toggle svg {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s var(--ease-spring);
 }
 
 .floating-dock-mobile.is-open .dock-mobile-toggle svg {
@@ -1020,72 +1159,92 @@ footer p {
 
 .dock-mobile-menu {
   position: absolute;
+  right: 0;
   bottom: calc(100% + 0.85rem);
-  left: 50%;
-  transform: translateX(-50%) translateY(12px) scale(0.95);
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  min-width: 12.5rem;
-  padding: 0.6rem;
-  background: rgba(255, 254, 250, 0.95);
-  border: 1px solid var(--line);
-  border-radius: 1.1rem;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  gap: 0.2rem;
+  min-width: 13rem;
+  padding: 0.5rem;
+  border-radius: 22px;
   opacity: 0;
-  pointer-events: none;
   visibility: hidden;
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.92);
+  transform-origin: bottom right;
+  transition: opacity 0.2s ease, transform 0.35s var(--ease-spring), visibility 0.2s;
 }
 
 .floating-dock-mobile.is-open .dock-mobile-menu {
   opacity: 1;
-  pointer-events: auto;
   visibility: visible;
-  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
 }
 
 .dock-mobile-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 14px;
   color: var(--text);
-  text-decoration: none;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 550;
-  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .dock-mobile-item:hover,
 .dock-mobile-item:focus-visible {
-  background: var(--wash);
-  color: var(--link);
+  background: var(--fill-strong);
+  text-decoration: none;
+}
+
+.dock-mobile-item.is-active {
+  background: var(--accent-fill);
+  color: var(--accent);
 }
 
 .dock-mobile-item .dock-icon {
   width: 18px;
   height: 18px;
-  color: var(--muted);
-}
-
-.dock-mobile-item:hover .dock-icon {
-  color: var(--link);
-}
-
-.dock-mobile-item.is-active {
-  background: var(--wash);
-  color: var(--link);
 }
 
 .dock-mobile-divider {
   height: 1px;
+  margin: 0.25rem 0.6rem;
   background: var(--line);
-  margin: 0.25rem 0.5rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 700px) {
+  main,
+  footer {
+    width: min(calc(100% - 2rem), var(--measure));
+  }
+
+  :root {
+    --radius-card: 24px;
+  }
+
+  .hero {
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .glimpse-modal {
+    padding: 0.75rem;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1098,59 +1257,10 @@ footer p {
   }
 
   .floating-dock {
+    right: 1.25rem;
     bottom: 1.25rem;
     left: auto;
-    right: 1.25rem;
     transform: none;
-  }
-
-  .dock-mobile-menu {
-    left: auto;
-    right: 0;
-    transform: translateY(12px) scale(0.95);
-  }
-
-  .floating-dock-mobile.is-open .dock-mobile-menu {
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (max-width: 700px) {
-  main,
-  footer {
-    width: min(calc(100% - 2rem), var(--measure));
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1fr) 6.5rem;
-    gap: 1.5rem;
-    padding: 4rem 0 3.5rem;
-  }
-
-  .hero-mark {
-    margin-top: 0.1rem;
-  }
-
-  .section {
-    grid-template-columns: 1fr;
-    gap: 1.8rem;
-    padding: 3.2rem 0 3.5rem;
-  }
-
-  .section-heading h2 {
-    font-size: 1.45rem;
-  }
-
-  .two-column {
-    gap: 2rem;
-  }
-
-  .glimpse-modal {
-    padding: 0.75rem;
-  }
-
-  .glimpse-modal-view {
-    padding: 0.4rem;
   }
 }
 
@@ -1159,65 +1269,36 @@ footer p {
     font-size: 1rem;
   }
 
-  .skill-group {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-
-  .nav-links {
-    gap: 0.8rem;
-  }
-
   .hero {
     display: flex;
     flex-direction: column-reverse;
-    gap: 1.65rem;
+    align-items: flex-start;
   }
 
   .hero-mark {
     width: 5.5rem;
   }
 
-  .results {
+  .results,
+  .project-results {
     grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 
   .results div,
-  .results div:first-child {
+  .project-results div {
     display: grid;
     grid-template-columns: 7.5rem 1fr;
     align-items: baseline;
-    padding: 0.9rem 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
+    padding: 0.75rem 1rem;
   }
 
-  .results div:first-child {
-    border-top: 0;
+  .results dt,
+  .project-results dt {
+    font-size: 1.3rem;
   }
 
-  .results dd {
-    margin-top: 0;
-  }
-
-  .project-results {
-    grid-template-columns: 1fr;
-  }
-
-  .project-results div,
-  .project-results div:first-child {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    align-items: baseline;
-    padding: 0.75rem 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
-
-  .project-results div:first-child {
-    border-top: 0;
-  }
-
+  .results dd,
   .project-results dd {
     margin-top: 0;
   }
@@ -1236,11 +1317,11 @@ footer p {
 
   .phone-gallery {
     grid-template-columns: none;
-    grid-auto-flow: column;
     grid-auto-columns: 62%;
+    grid-auto-flow: column;
+    padding-bottom: 0.9rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 0.9rem;
   }
 
   .phone-card {
@@ -1249,10 +1330,6 @@ footer p {
 
   .glimpse-modal {
     padding: 0.35rem;
-  }
-
-  .glimpse-modal-top {
-    padding: 0.5rem 0.75rem;
   }
 
   .glimpse-modal-title {
@@ -1264,69 +1341,21 @@ footer p {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.35rem;
-    padding: 0.5rem 0.75rem;
-  }
-
-  .two-column {
-    grid-template-columns: 1fr;
   }
 }
 
-@media (prefers-color-scheme: dark) {
+/* ==========================================================================
+   Accessibility preferences and print
+   ========================================================================== */
+
+@media (prefers-reduced-transparency: reduce) {
   :root {
-    --background: #0d1113;
-    --surface: #121719;
-    --text: #e7ebe6;
-    --muted: #aab3ab;
-    --faint: #818c84;
-    --line: #2a3432;
-    --link: #76d1ce;
-    --link-hover: #f1a06f;
-    --wash: #142826;
-    --focus: #ff9a64;
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
   }
 
-  .floating-dock-desktop {
-    background: rgba(18, 23, 25, 0.84);
-    border-color: rgba(42, 52, 50, 0.9);
-    box-shadow:
-      0 16px 36px -4px rgba(0, 0, 0, 0.6),
-      0 4px 16px -2px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-  }
-
-  .dock-item {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.06);
-  }
-
-  .dock-item:hover {
-    background: rgba(255, 255, 255, 0.16);
-    color: var(--link);
-    border-color: rgba(118, 209, 206, 0.3);
-  }
-
-  .dock-tooltip {
-    background: #e7ebe6;
-    color: #0d1113;
-    border-color: rgba(0, 0, 0, 0.15);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  }
-
-  .dock-tooltip::after {
-    border-color: #e7ebe6 transparent transparent transparent;
-  }
-
-  .dock-mobile-toggle {
-    background: rgba(18, 23, 25, 0.92);
-    border-color: var(--line);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  }
-
-  .dock-mobile-menu {
-    background: rgba(18, 23, 25, 0.95);
-    border-color: var(--line);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  body::before {
+    display: none;
   }
 }
 
@@ -1335,54 +1364,58 @@ footer p {
     scroll-behavior: auto;
   }
 
-  .dock-item,
-  .dock-icon,
-  .dock-tooltip,
-  .dock-mobile-toggle svg,
-  .dock-mobile-menu,
-  .project-button,
-  .iphone {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
 
 @media print {
   :root {
-    --background: #fff;
+    --bg: #fff;
     --text: #111;
     --muted: #444;
-    --faint: #666;
     --line: #bbb;
-    --link: #111;
+    --accent: #111;
+    --glass-shadow: none;
   }
 
   body {
     font-size: 10.5pt;
   }
 
+  body::before,
+  .feature::before,
+  .project::before,
+  .two-column > article::before,
+  .skill-groups::before,
   .skip-link,
   .glimpse-modal,
+  .glimpse-zoom-badge,
+  .glimpse-hint,
   .particle-sheet-section,
   .floating-dock {
     display: none !important;
   }
 
-  .glimpse-zoom-badge,
-  .glimpse-hint {
-    display: none !important;
+  .feature,
+  .project,
+  .two-column > article,
+  .skill-groups {
+    border: 1px solid #bbb;
+    box-shadow: none;
+    break-inside: avoid;
   }
 
-  .hero,
-  .section,
-  footer {
-    break-inside: avoid;
+  .results dt,
+  .project-results dt {
+    background: none;
+    color: #111;
   }
 
   .hero {
     padding-top: 1rem;
-  }
-
-  a {
-    text-decoration: none;
   }
 }

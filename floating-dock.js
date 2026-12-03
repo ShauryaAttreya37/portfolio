@@ -188,7 +188,9 @@
   // ==========================================
   // Active Section Spy (Desktop & Mobile)
   // ==========================================
-  var sectionIds = ['top', 'research', 'projects', 'skills', 'about'];
+  // Sections without their own dock icon light up the closest one.
+  var DOCK_TARGET = { interests: 'about', recognition: 'about', background: 'about' };
+  var sectionIds = ['top', 'research', 'projects', 'skills', 'about', 'interests', 'recognition', 'background'];
   var sectionElements = sectionIds
     .map(function (id) {
       return document.getElementById(id);
@@ -200,8 +202,7 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            var currentId = entry.target.id;
-            var targetHash = currentId === 'top' ? '#top' : '#' + currentId;
+            var targetHash = '#' + (DOCK_TARGET[entry.target.id] || entry.target.id);
 
             // Highlight corresponding link
             var allDockLinks = document.querySelectorAll(

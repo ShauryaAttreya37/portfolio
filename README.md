@@ -18,6 +18,7 @@ Then open <http://localhost:8000>.
 - `styles.css` — responsive light/dark styling, modal lightboxes, and print layout
 - `particle-sheet.js` — interactive 3D particle terrain canvas simulation
 - `floating-dock.js` — Aceternity-style floating dock with macOS magnification physics
+- `glass.js` — Liquid Glass pointer sheen on cards and Escape-to-close for lightboxes
 - `assets/sa-logo.webp` — optimized site mark
 - `assets/favicon.svg` — site icon
 - `assets/rsna_assets/` — RSNA project screenshots and Jupyter notebook results
