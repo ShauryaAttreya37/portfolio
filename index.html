@@ -15,7 +15,18 @@
     <title>Shaurya Attreya</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+      document.documentElement.classList.add('js');
+      // Motion plays unless the system asks for reduced motion; a choice made
+      // with the hero's play/pause button overrides both, and is remembered.
+      (function () {
+        var choice = null;
+        try { choice = localStorage.getItem('motion'); } catch (e) {}
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var on = choice ? choice === 'on' : !reduce;
+        document.documentElement.setAttribute('data-motion', on ? 'on' : 'off');
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -53,6 +64,10 @@
           </p>
         </div>
         <p class="hero-caption" data-hero-content>Live lattice Boltzmann flow around the letters. Move across it to stir.</p>
+        <button class="motion-toggle" type="button" data-motion-toggle>
+          <span class="motion-icon" aria-hidden="true"></span>
+          <span class="motion-label">Pause animations</span>
+        </button>
       </section>
 
       <section class="statement theme-light" aria-label="Introduction">
@@ -397,16 +412,20 @@
           </header>
 
           <figure class="product-shot wrap-wide" data-scale-in>
-            <a href="#lb-aether-badge" class="product-link" aria-label="Enlarge: assembled Aether badge prototype">
+            <a href="#lb-aether-badge" class="product-link glass" data-glass aria-label="Enlarge: assembled Aether badge prototype">
               <img
+                class="glass-sharp"
                 src="assets/aether_assets/badge-prototype.webp"
                 alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale"
                 width="1600"
                 height="900"
                 loading="lazy"
               >
+              <img class="glass-haze" src="assets/aether_assets/badge-prototype.webp" alt="" width="1600" height="900" loading="lazy">
+              <canvas class="glass-canvas" aria-hidden="true"></canvas>
+              <span class="glass-sheen" aria-hidden="true"></span>
             </a>
-            <figcaption>The first assembled badge, with a caliper for scale.</figcaption>
+            <figcaption>The first assembled badge, behind a haze. Move across it, or drag a finger, to clear the air.</figcaption>
           </figure>
 
           <div class="wrap">
@@ -1190,5 +1209,6 @@
     <script src="js/orbits.js" defer></script>
     <script src="js/graph.js" defer></script>
     <script src="js/varpro.js" defer></script>
+    <script src="js/glass.js" defer></script>
   </body>
 </html>

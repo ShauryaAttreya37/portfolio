@@ -30,7 +30,8 @@
   var Y_C = [Y_W1 / 2, (Y_W0 + Y_W1) / 2, (Y_W0 + Y_W1) / 2, Y_W1 / 2];
   var Y_D = [Y_W1, Y_W0, Y_W1];
 
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Set in <head>: the system setting, overridden by the hero's play/pause button.
+  var prefersReducedMotion = document.documentElement.getAttribute('data-motion') === 'off';
 
   function acceleration(x, y) {
     var r2 = x * x + y * y;

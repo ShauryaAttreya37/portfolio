@@ -54,7 +54,8 @@
   var STILL_WARMUP_STEPS = 1500;
   var STILL_TRACE_STEPS = 60;
 
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Set in <head>: the system setting, overridden by the hero's play/pause button.
+  var prefersReducedMotion = document.documentElement.getAttribute('data-motion') === 'off';
 
   function equilibrium(out, offset, stride, rho, ux, uy) {
     var usq = 1.5 * (ux * ux + uy * uy);
@@ -494,20 +495,35 @@
 
     /* ----- Input ----- */
 
-    host.addEventListener('pointermove', function (event) {
+    function stirAt(clientX, clientY) {
       if (!nx) return;
       var rect = canvas.getBoundingClientRect();
-      var x = (event.clientX - rect.left) / cell;
-      var y = (event.clientY - rect.top) / cell;
+      var x = (clientX - rect.left) / cell;
+      var y = (clientY - rect.top) / cell;
       if (lastPointer) {
         var vx = Math.max(-0.16, Math.min(0.16, (x - lastPointer.x) * 0.05));
         var vy = Math.max(-0.16, Math.min(0.16, (y - lastPointer.y) * 0.05));
         stir = { x: x, y: y, vx: vx, vy: vy, strength: 1 };
       }
       lastPointer = { x: x, y: y };
+    }
+
+    host.addEventListener('pointermove', function (event) {
+      if (event.pointerType !== 'touch') stirAt(event.clientX, event.clientY);
     }, { passive: true });
 
     host.addEventListener('pointerleave', function () {
+      lastPointer = null;
+    });
+
+    // Touch keeps reporting while the page scrolls, so a finger drawn across
+    // the flow stirs it even as the visitor scrolls past.
+    host.addEventListener('touchmove', function (event) {
+      var touch = event.touches[0];
+      if (touch) stirAt(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+    host.addEventListener('touchend', function () {
       lastPointer = null;
     });
 

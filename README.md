@@ -23,6 +23,7 @@ Then open <http://localhost:8000>.
 - `js/orbits.js` — one Kepler orbit integrated with Euler, RK4 and Yoshida, with energy error
 - `js/graph.js` — draggable spring-and-charge knowledge-graph sketch
 - `js/varpro.js` — WilliamsVarPro illustration: profiled Williams-series residual map and damped Gauss–Newton refinement
+- `js/glass.js` — liquid-glass haze over the Aether badge photo; the pointer or a finger wipes a fluid trail that shows the sharp photo
 - `assets/sa-logo.webp` — optimized site mark
 - `assets/favicon.svg` — site icon
 - `assets/rsna_assets/` — RSNA project screenshots and Jupyter notebook results

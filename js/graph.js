@@ -24,7 +24,8 @@
   var GRAB_RADIUS = 24;
 
   var MODALITIES = ['Tables', 'Text', 'Images', 'Audio', 'Video'];
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Set in <head>: the system setting, overridden by the hero's play/pause button.
+  var prefersReducedMotion = document.documentElement.getAttribute('data-motion') === 'off';
 
   // Small seeded generator so the graph looks the same on every visit.
   var seed = 11;

@@ -5,7 +5,8 @@
 (function () {
   'use strict';
 
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Set in <head>: the system setting, overridden by the hero's play/pause button.
+  var prefersReducedMotion = document.documentElement.getAttribute('data-motion') === 'off';
   var scrollTasks = [];
 
   function clamp01(value) {
@@ -271,6 +272,27 @@
     });
   }
 
+  /* ---------- Play / pause for every animation ---------- */
+  // Reduced motion is decided once in <head>; a click flips the stored choice
+  // and reloads, so every simulation starts cleanly in the new mode.
+  function initMotionToggle() {
+    var toggle = document.querySelector('[data-motion-toggle]');
+    if (!toggle) return;
+    var label = toggle.querySelector('.motion-label');
+    var playing = !prefersReducedMotion;
+    toggle.classList.toggle('is-paused', !playing);
+    label.textContent = playing ? 'Pause animations' : 'Play animations';
+    toggle.addEventListener('click', function () {
+      try {
+        localStorage.setItem('motion', playing ? 'off' : 'on');
+      } catch (e) {
+        return;
+      }
+      window.location.reload();
+    });
+  }
+
+  initMotionToggle();
   initNav();
   initReveal();
   initStatement();

@@ -37,7 +37,8 @@
   var MAX_ITERATIONS = 30;
   var STEP_MS = 140;
 
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Set in <head>: the system setting, overridden by the hero's play/pause button.
+  var prefersReducedMotion = document.documentElement.getAttribute('data-motion') === 'off';
 
   /* ---------- Synthetic measurement ---------- */
 
