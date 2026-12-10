@@ -1449,8 +1449,162 @@ html.sheet-open {
   font-variant-numeric: tabular-nums;
 }
 
+/* Physiverse chaos fan: a full-bleed stage pinned while scrolling scrubs time. */
+.chaos {
+  height: 420vh;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.chaos-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+
+.chaos-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chaos-lines {
+  position: absolute;
+  top: calc(var(--nav-h) + 5vh);
+  right: 0;
+  left: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.chaos-lines li {
+  position: absolute;
+  left: 50%;
+  width: min(15em, 100vw - 2 * var(--gutter));
+  font-size: clamp(32px, 5.2vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.06;
+  text-align: center;
+  text-shadow: 0 2px 28px #000, 0 0 8px #000;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translate(-50%, 18px);
+  transition: opacity 0.6s ease, transform 0.9s var(--ease-out);
+}
+
+.chaos-lines li.is-active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* The pendulums' own spectrum, from the first to the last. */
+.chaos-punch {
+  background: linear-gradient(90deg, #64d2ff, #5e5ce6 28%, #bf5af2 48%, #ff375f 68%, #ff9f0a 84%, #ffd60a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chaos-lines li:has(.chaos-punch) {
+  text-shadow: none;
+}
+
+.chaos-readout {
+  position: absolute;
+  right: 0;
+  bottom: clamp(24px, 5vh, 48px);
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 48px);
+  text-align: center;
+}
+
+.chaos-readout div {
+  min-width: 8.5em;
+}
+
+.chaos-readout dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chaos-readout dd {
+  font-size: clamp(15px, 1.7vw, 19px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chaos-note {
+  max-width: 40em;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Still version (no JavaScript, or motion paused): the words above one frame. */
+html:not(.js) .chaos,
+.chaos.is-still {
+  height: auto;
+}
+
+html:not(.js) .chaos-stage,
+.chaos.is-still .chaos-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding-block: 48px 32px;
+}
+
+html:not(.js) .chaos-lines,
+.chaos.is-still .chaos-lines {
+  position: static;
+}
+
+html:not(.js) .chaos-lines li,
+.chaos.is-still .chaos-lines li {
+  position: static;
+  margin: 0 auto 0.3em;
+  font-size: clamp(24px, 3.4vw, 40px);
+  opacity: 1;
+  transform: none;
+}
+
+.chaos.is-still .chaos-canvas {
+  position: relative;
+  height: min(70vh, 640px);
+}
+
+html:not(.js) .chaos-canvas,
+html:not(.js) .chaos-readout {
+  display: none;
+}
+
+.chaos.is-still .chaos-readout {
+  position: static;
+}
+
+@media (max-width: 640px) {
+  .chaos {
+    height: 360vh;
+  }
+
+  .chaos-readout div {
+    min-width: 0;
+  }
+}
+
 /* ==========================================================================
-   Tiles, toolkit, contact, footer
+   Tiles, toolkit, contact
    ========================================================================== */
 
 .tiles {
@@ -1577,12 +1731,56 @@ html.sheet-open {
   color: var(--muted);
 }
 
+/* Contact bookends the page: the hero's live flow returns, now streaming around
+   the headline's letters (js/fluid.js traces them as solid obstacles). The
+   headline is never transformed, so the traced letters stay aligned with it. */
 .contact {
-  padding-block: clamp(112px, 16vw, 200px);
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
   text-align: center;
+  touch-action: pan-y;
 }
 
-.contact .headline,
+.contact-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-content {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(96px, 12vw, 160px) var(--gutter);
+}
+
+/* Soft vignette under the subtitle and buttons, as in the hero. */
+.contact-content::before {
+  content: "";
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  z-index: -1;
+  width: min(980px, 100%);
+  height: 40%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.contact-title {
+  margin-bottom: 0.3em;
+  color: #f5f5f7;
+  font-size: clamp(48px, 9vw, 128px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
 .contact .sub {
   margin-inline: auto;
 }
@@ -1595,13 +1793,6 @@ html.sheet-open {
   gap: 16px 32px;
   margin-top: 40px;
   font-size: 17px;
-}
-
-.footer {
-  padding-block: 20px 28px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.33;
 }
 
 /* ==========================================================================
@@ -1924,8 +2115,19 @@ html.sheet-open {
   .flow-figure,
   .orbit-demo,
   .tile-visual,
-  .strip {
+  .strip,
+  .chaos,
+  .chaos-note,
+  .contact-flow {
     display: none !important;
+  }
+
+  .contact {
+    min-height: 0;
+  }
+
+  .contact-title {
+    color: #000;
   }
 
   .theme-dark,

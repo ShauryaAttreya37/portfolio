@@ -14,7 +14,7 @@
     <meta property="og:image" content="assets/sa-logo.webp">
     <title>Shaurya Attreya</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261210f">
     <script>
       document.documentElement.classList.add('js');
       // Motion plays unless the system asks for reduced motion; a choice made
@@ -688,6 +688,34 @@
             </dl>
           </div>
 
+          <div class="chaos" data-chaos>
+            <div class="chaos-stage">
+              <canvas
+                class="chaos-canvas"
+                role="img"
+                aria-label="Four hundred double pendulums released a billionth of a radian apart. As you scroll they swing together as one, then spread into a fan of colour."
+              ></canvas>
+              <ol class="chaos-lines">
+                <li data-chaos-line>Four hundred pendulums.</li>
+                <li data-chaos-line>Each released a billionth of a radian from the next.</li>
+                <li data-chaos-line>Same equations. Same solver. Same time step.</li>
+                <li data-chaos-line><span class="chaos-punch">Then, chaos.</span></li>
+              </ol>
+              <dl class="chaos-readout">
+                <div><dt>Time</dt><dd data-chaos-time>0.0 s</dd></div>
+                <div><dt>Spread</dt><dd data-chaos-spread>1.2 × 10⁻⁷ rad</dd></div>
+                <div><dt>Energy error</dt><dd data-chaos-energy>0.0000%</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="wrap">
+            <p class="chaos-note">
+              Double pendulums computed live in your browser with RK4, one of the solvers in Physiverse.
+              Scrolling moves time forward; scroll back to rewind it.
+            </p>
+          </div>
+
           <div class="orbit-demo wrap" data-orbits>
             <div class="orbit-intro">
               <h3 class="minor-head">Why the solver matters.</h3>
@@ -711,25 +739,6 @@
                 <figcaption><strong>Yoshida, symplectic</strong><span data-readout>Energy error 0%</span></figcaption>
               </figure>
             </div>
-          </div>
-
-          <div class="strip" aria-label="Physiverse simulation screenshots">
-            <a class="shot" href="#lb-phys-engine">
-              <img src="assets/physiverse_assets/Screenshot_20260908_072958.png" alt="Interactive 3D crank-slider four-stroke engine simulation with live PV diagram" width="1920" height="885" loading="lazy">
-              <span>Four-stroke engine with a live PV diagram</span>
-            </a>
-            <a class="shot" href="#lb-phys-quantum">
-              <img src="assets/physiverse_assets/Screenshot_20260908_073625.png" alt="Quantum wave packet tunneling with 3D waterfall history and transmission curves" width="1920" height="883" loading="lazy">
-              <span>Wave packet tunnelling through a barrier</span>
-            </a>
-            <a class="shot" href="#lb-phys-fluids">
-              <img src="assets/physiverse_assets/Screenshot_20260908_073651.png" alt="Fluid dynamics simulation showing Kármán vortex street velocity field" width="1920" height="882" loading="lazy">
-              <span>Kármán vortex street velocity field</span>
-            </a>
-            <a class="shot" href="#lb-phys-lab">
-              <img src="assets/physiverse_assets/Screenshot_20260908_072941.png" alt="Physiverse Lab interactive simulation library across 8 subject areas" width="1637" height="948" loading="lazy">
-              <span>The simulation library</span>
-            </a>
           </div>
 
           <div class="wrap">
@@ -1066,8 +1075,9 @@
 
       <!-- Contact -->
       <section class="contact theme-dark" id="contact" aria-labelledby="contact-title">
-        <div class="wrap" data-reveal>
-          <h2 class="headline" id="contact-title">Let’s talk physics.</h2>
+        <canvas class="contact-flow" data-fluid="text" data-fluid-target="#contact-title" aria-hidden="true"></canvas>
+        <div class="contact-content">
+          <h2 class="contact-title" id="contact-title"><span data-word>Let’s</span> <span data-word>talk</span><br> <span data-word>physics.</span></h2>
           <p class="sub">If you’d like to talk about physics, research or something you’re building, send me a note.</p>
           <p class="contact-actions">
             <a class="button" href="mailto:shauryaattreya@gmail.com">Email me</a>
@@ -1078,12 +1088,6 @@
         </div>
       </section>
     </main>
-
-    <footer class="footer theme-mist">
-      <div class="wrap">
-        <p>Plain HTML, CSS and JavaScript. Every simulation on this page runs live in your browser. No framework, no tracking.</p>
-      </div>
-    </footer>
 
     <!-- Lightboxes. Kept outside the sections so transforms never trap them. -->
     <div class="lightbox" id="lb-aether-badge" role="dialog" aria-modal="true" aria-label="Assembled Aether badge prototype">
@@ -1167,46 +1171,11 @@
       </div>
     </div>
 
-    <div class="lightbox" id="lb-phys-engine" role="dialog" aria-modal="true" aria-label="Four-stroke engine and live PV diagram">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Interactive four-stroke crank-slider engine with a live PV diagram</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_072958.png" alt="Interactive 3D crank-slider four-stroke engine simulation with live PV diagram" loading="lazy"></div>
-        <div class="lightbox-foot"><span>3D engine at 240 RPM with a real-time pressure–volume cycle</span><a href="assets/physiverse_assets/Screenshot_20260908_072958.png" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-phys-quantum" role="dialog" aria-modal="true" aria-label="Wave packet tunnelling">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Wave packet barrier tunnelling, 3D waterfall and transmission</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_073625.png" alt="Quantum wave packet tunneling with 3D waterfall history and transmission curves" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Time-dependent wave packet with a rotating 3D waterfall history</span><a href="assets/physiverse_assets/Screenshot_20260908_073625.png" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-phys-fluids" role="dialog" aria-modal="true" aria-label="Kármán vortex street">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Kármán vortex street velocity field</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_073651.png" alt="Fluid dynamics simulation showing Kármán vortex street velocity field" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Velocity field and vortices shedding behind an obstacle</span><a href="assets/physiverse_assets/Screenshot_20260908_073651.png" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-phys-lab" role="dialog" aria-modal="true" aria-label="Physiverse simulation library">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Physiverse Lab: the simulation catalogue</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/physiverse_assets/Screenshot_20260908_072941.png" alt="Physiverse Lab interactive simulation library across 8 subject areas" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Mechanics, fluids, quantum, thermodynamics and more</span><a href="assets/physiverse_assets/Screenshot_20260908_072941.png" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
     <script src="js/motion.js" defer></script>
-    <script src="js/fluid.js" defer></script>
+    <script src="js/fluid.js?v=20261210" defer></script>
     <script src="js/fringes.js" defer></script>
     <script src="js/orbits.js" defer></script>
+    <script src="js/chaos.js?v=20261210b" defer></script>
     <script src="js/graph.js" defer></script>
     <script src="js/varpro.js" defer></script>
     <script src="js/glass.js" defer></script>
