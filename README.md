@@ -27,6 +27,8 @@ Then open <http://localhost:8000>.
 - `js/glass.js` — liquid-glass haze over the Aether badge photo; the pointer or a finger wipes a fluid trail that shows the sharp photo
 - `assets/sa-logo.webp` — optimized site mark
 - `assets/favicon.svg` — site icon
+- `assets/og-image.jpg` — 1200×630 social share preview
+- `robots.txt`, `sitemap.xml` — crawler rules and sitemap for www.shauryaattreya.com
 - `assets/rsna_assets/` — RSNA project screenshots and Jupyter notebook results
 - `assets/physiverse_assets/` — Physiverse screenshots (no longer shown on the page)
 - `assets/aether_assets/` — Aether badge prototype photo and companion app screens
