@@ -40,6 +40,12 @@
   var IDLE_AFTER_MS = 2500;
   var WANDER_RATE = 0.00042; // radians per ms
   var REST_FRAMES = 240; // with motion paused, stop drawing this long after input
+  // Screens up to about 100 Hz advance every frame. Faster ones (120 Hz and up)
+  // call requestAnimationFrame more often, so they are held to 60 updates a
+  // second: the motion keeps its designed pace and a 60 Hz screen's CPU cost.
+  var TICK_MS = 1000 / 60;
+  var FAST_FRAME_MS = 9.5;
+  var TICK_SLACK_MS = 3; // absorbs frame jitter on a high-refresh screen
 
   var w = 0;
   var h = 0;
@@ -169,8 +175,28 @@
     }
   }
 
+  var tickDebt = 0;
+  var previousFrame = 0;
+
+  function isTickDue(now) {
+    var interval = previousFrame ? now - previousFrame : TICK_MS;
+    previousFrame = now;
+    if (interval >= FAST_FRAME_MS) {
+      tickDebt = 0;
+      return true;
+    }
+    tickDebt += interval;
+    if (tickDebt < TICK_MS - TICK_SLACK_MS) return false;
+    tickDebt = Math.min(TICK_MS, tickDebt - TICK_MS);
+    return true;
+  }
+
   function frame(now) {
     if (!running) return;
+    if (!isTickDue(now)) {
+      frameId = requestAnimationFrame(frame);
+      return;
+    }
     var idle = now - lastInput > IDLE_AFTER_MS;
     if (idle) {
       if (prefersReducedMotion) {
@@ -190,6 +216,7 @@
   function start() {
     if (running || !visible || !ready) return;
     running = true;
+    previousFrame = 0;
     frameId = requestAnimationFrame(frame);
   }
 

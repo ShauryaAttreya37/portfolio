@@ -22,6 +22,12 @@
   var DAMPING = 0.82;
   var SLEEP_ENERGY = 0.015;
   var GRAB_RADIUS = 24;
+  // Screens up to about 100 Hz advance every frame. Faster ones (120 Hz and up)
+  // call requestAnimationFrame more often, so they are held to 60 updates a
+  // second: the motion keeps its designed pace and a 60 Hz screen's CPU cost.
+  var TICK_MS = 1000 / 60;
+  var FAST_FRAME_MS = 9.5;
+  var TICK_SLACK_MS = 3; // absorbs frame jitter on a high-refresh screen
 
   var MODALITIES = ['Tables', 'Text', 'Images', 'Audio', 'Video'];
   // Set in <head>: the system setting, overridden by the hero's play/pause button.
@@ -168,8 +174,28 @@
     });
   }
 
-  function frame() {
+  var tickDebt = 0;
+  var previousFrame = 0;
+
+  function isTickDue(now) {
+    var interval = previousFrame ? now - previousFrame : TICK_MS;
+    previousFrame = now;
+    if (interval >= FAST_FRAME_MS) {
+      tickDebt = 0;
+      return true;
+    }
+    tickDebt += interval;
+    if (tickDebt < TICK_MS - TICK_SLACK_MS) return false;
+    tickDebt = Math.min(TICK_MS, tickDebt - TICK_MS);
+    return true;
+  }
+
+  function frame(now) {
     if (!running) return;
+    if (!isTickDue(now)) {
+      frameId = requestAnimationFrame(frame);
+      return;
+    }
     tick();
     var energy = tick();
     draw();
@@ -183,6 +209,7 @@
   function wake() {
     if (running || !visible) return;
     running = true;
+    previousFrame = 0;
     frameId = requestAnimationFrame(frame);
   }
 

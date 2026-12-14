@@ -23,6 +23,12 @@
   var VIEW_CENTER_X = -0.6;
   var VIEW_SPAN = 3.6;
   var STATIC_STEPS = 900;
+  // Screens up to about 100 Hz advance every frame. Faster ones (120 Hz and up)
+  // call requestAnimationFrame more often, so they are held to 60 updates a
+  // second: the motion keeps its designed pace and a 60 Hz screen's CPU cost.
+  var TICK_MS = 1000 / 60;
+  var FAST_FRAME_MS = 9.5;
+  var TICK_SLACK_MS = 3; // absorbs frame jitter on a high-refresh screen
 
   var CBRT2 = Math.cbrt(2);
   var Y_W1 = 1 / (2 - CBRT2);
@@ -202,8 +208,28 @@
   var running = false;
   var frameId = 0;
 
-  function frame() {
+  var tickDebt = 0;
+  var previousFrame = 0;
+
+  function isTickDue(now) {
+    var interval = previousFrame ? now - previousFrame : TICK_MS;
+    previousFrame = now;
+    if (interval >= FAST_FRAME_MS) {
+      tickDebt = 0;
+      return true;
+    }
+    tickDebt += interval;
+    if (tickDebt < TICK_MS - TICK_SLACK_MS) return false;
+    tickDebt = Math.min(TICK_MS, tickDebt - TICK_MS);
+    return true;
+  }
+
+  function frame(now) {
     if (!running) return;
+    if (!isTickDue(now)) {
+      frameId = requestAnimationFrame(frame);
+      return;
+    }
     panels.forEach(function (panel) {
       if (panel.escapedFrames >= 0 && ++panel.escapedFrames > ESCAPED_PAUSE_FRAMES) resetPanel(panel);
       for (var s = 0; s < STEPS_PER_FRAME; s++) advance(panel);
@@ -215,6 +241,7 @@
   function start() {
     if (running || prefersReducedMotion) return;
     running = true;
+    previousFrame = 0;
     frameId = requestAnimationFrame(frame);
   }
 

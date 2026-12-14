@@ -49,10 +49,17 @@
   var OFFSCREEN_WARMUP_STEPS = LOW_POWER ? 1800 : 6000;
   var WARMUP_SLICE_MS = LOW_POWER ? 4 : 8;
   var WARMUP_PAUSE_MS = LOW_POWER ? 60 : 24;
+  var WARMUP_IDLE_TIMEOUT_MS = 500; // still warm up, slowly, on a page that is never idle
   var MAX_DPR = LOW_POWER ? 1.5 : 2;
   var LOW_POWER_CELLS = 8000;
   var STILL_WARMUP_STEPS = 1500;
   var STILL_TRACE_STEPS = 60;
+  // Screens up to about 100 Hz advance every frame. Faster ones (120 Hz and up)
+  // call requestAnimationFrame more often, so they are held to 60 updates a
+  // second: the flow keeps its designed pace and a 60 Hz screen's CPU cost.
+  var TICK_MS = 1000 / 60;
+  var FAST_FRAME_MS = 9.5;
+  var TICK_SLACK_MS = 3; // absorbs frame jitter on a high-refresh screen
 
   // Set in <head>: the system setting, overridden by the hero's play/pause button.
   var prefersReducedMotion = document.documentElement.getAttribute('data-motion') === 'off';
@@ -106,6 +113,8 @@
     var stepsPerFrame = 2;
     var boostFrames = 0;
     var warmupLeft = 0;
+    var tickDebt = 0;
+    var previousFrame = 0;
 
     /* ----- Geometry ----- */
 
@@ -217,22 +226,23 @@
 
     /* ----- Physics ----- */
 
+    // Moments, optional stirring and BGK relaxation, unrolled over the nine
+    // directions (EX = [0, 1, 0, -1, 0, 1, -1, -1, 1], EY = [0, 0, 1, 0, -1, 1, 1, -1, -1]).
     function collide() {
       var s = stir;
       var r2 = STIR_RADIUS * STIR_RADIUS;
+      var cells = f; // locals: typed arrays read through the closure are slower
+      var wall = solid;
+      var velX = ux;
+      var velY = uy;
+      var n2 = 2 * n, n3 = 3 * n, n4 = 4 * n, n5 = 5 * n, n6 = 6 * n, n7 = 7 * n, n8 = 8 * n;
       for (var k = 0; k < n; k++) {
-        if (solid[k]) continue;
-        var rho = 0;
-        var mx = 0;
-        var my = 0;
-        for (var i = 0; i < 9; i++) {
-          var fi = f[i * n + k];
-          rho += fi;
-          mx += fi * EX[i];
-          my += fi * EY[i];
-        }
-        var u = mx / rho;
-        var v = my / rho;
+        if (wall[k]) continue;
+        var f0 = cells[k], f1 = cells[n + k], f2 = cells[n2 + k], f3 = cells[n3 + k], f4 = cells[n4 + k];
+        var f5 = cells[n5 + k], f6 = cells[n6 + k], f7 = cells[n7 + k], f8 = cells[n8 + k];
+        var rho = f0 + f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8;
+        var u = (f1 - f3 + f5 - f6 - f7 + f8) / rho;
+        var v = (f2 - f4 + f5 + f6 - f7 - f8) / rho;
 
         if (s) {
           var dx = (k % nx) - s.x;
@@ -252,45 +262,61 @@
           v *= scale;
           speedSq = MAX_SPEED_SQ;
         }
-        ux[k] = u;
-        uy[k] = v;
+        velX[k] = u;
+        velY[k] = v;
 
-        var usq = 1.5 * speedSq;
-        for (var j = 0; j < 9; j++) {
-          var eu = 3 * (EX[j] * u + EY[j] * v);
-          var feq = WEIGHT[j] * rho * (1 + eu + 0.5 * eu * eu - usq);
-          var idx = j * n + k;
-          f[idx] += OMEGA * (feq - f[idx]);
-        }
+        // feq = w ρ (1 + e·u·3 + (e·u·3)² / 2 − 1.5 |u|²)
+        var base = 1 - 1.5 * speedSq;
+        var axial = rho / 9;
+        var diagonal = rho / 36;
+        var a = 3 * u;
+        var b = 3 * v;
+        var c = a + b;
+        var d = a - b;
+        cells[k] = f0 + OMEGA * ((4 / 9) * rho * base - f0);
+        cells[n + k] = f1 + OMEGA * (axial * (base + a + 0.5 * a * a) - f1);
+        cells[n2 + k] = f2 + OMEGA * (axial * (base + b + 0.5 * b * b) - f2);
+        cells[n3 + k] = f3 + OMEGA * (axial * (base - a + 0.5 * a * a) - f3);
+        cells[n4 + k] = f4 + OMEGA * (axial * (base - b + 0.5 * b * b) - f4);
+        cells[n5 + k] = f5 + OMEGA * (diagonal * (base + c + 0.5 * c * c) - f5);
+        cells[n6 + k] = f6 + OMEGA * (diagonal * (base - d + 0.5 * d * d) - f6);
+        cells[n7 + k] = f7 + OMEGA * (diagonal * (base - c + 0.5 * c * c) - f7);
+        cells[n8 + k] = f8 + OMEGA * (diagonal * (base + d + 0.5 * d * d) - f8);
       }
     }
 
-    // Pull-scheme streaming with half-way bounce-back on solid cells.
+    // Pull-scheme streaming with half-way bounce-back on solid cells, one
+    // direction at a time so reads and writes run along memory. The first and
+    // last columns take the inflow and the zero-gradient outflow.
     function stream() {
-      for (var y = 0; y < ny; y++) {
-        for (var x = 0; x < nx; x++) {
-          var k = y * nx + x;
-          if (solid[k]) continue;
-          for (var i = 0; i < 9; i++) {
-            var sx = x - EX[i];
-            var sy = y - EY[i];
-            if (sy < 0) sy = ny - 1;
-            else if (sy >= ny) sy = 0;
-            var out = i * n + k;
-            if (sx < 0) {
-              g[out] = inflow[i];
-            } else if (sx >= nx) {
-              g[out] = f[out];
-            } else {
-              var source = sy * nx + sx;
-              g[out] = solid[source] ? f[OPPOSITE[i] * n + k] : f[i * n + source];
-            }
+      var from = f; // locals: typed arrays read through the closure are slower
+      var to = g;
+      var wall = solid;
+      for (var i = 0; i < 9; i++) {
+        var ex = EX[i];
+        var ey = EY[i];
+        var plane = i * n;
+        var bounce = OPPOSITE[i] * n;
+        var entering = inflow[i];
+        var xFrom = ex > 0 ? 1 : 0;
+        var xTo = ex < 0 ? nx - 1 : nx;
+        for (var y = 0; y < ny; y++) {
+          var sy = y - ey;
+          if (sy < 0) sy = ny - 1;
+          else if (sy >= ny) sy = 0;
+          var row = y * nx;
+          var shift = (sy - y) * nx - ex; // source cell = k + shift
+          if (ex > 0 && !wall[row]) to[plane + row] = entering;
+          if (ex < 0 && !wall[row + nx - 1]) to[plane + row + nx - 1] = from[plane + row + nx - 1];
+          for (var k = row + xFrom, end = row + xTo; k < end; k++) {
+            if (wall[k]) continue;
+            var source = k + shift;
+            to[plane + k] = wall[source] ? from[bounce + k] : from[plane + source];
           }
         }
       }
-      var swap = f;
-      f = g;
-      g = swap;
+      f = to;
+      g = from;
     }
 
     function step() {
@@ -381,6 +407,10 @@
 
     // Redraw every trail from its history: 3 tints × 3 age bands = 9 strokes.
     // Clearing and redrawing avoids the grey residue of fade-by-erasing.
+    // Each band of a trail is one continuous polyline. Strokes are 1 device
+    // pixel wide: GPUs draw such hairlines cheaply, while a wider translucent
+    // stroke over the whole canvas is very slow on high-density screens. There
+    // a second hairline, offset down, restores the 1 CSS pixel weight.
     function drawTrails() {
       var px = cell * dpr;
       var paths = [];
@@ -393,20 +423,24 @@
         var oldest = (trailHead[i] - count + TRAIL_POINTS) % TRAIL_POINTS;
         var prevX = trails[(base + oldest) * 2] * px;
         var prevY = trails[(base + oldest) * 2 + 1] * px;
+        var band = -1;
         for (var j = 1; j < count; j++) {
           var slot = (base + ((oldest + j) % TRAIL_POINTS)) * 2;
           var x = trails[slot] * px;
           var y = trails[slot + 1] * px;
           var age = Math.min(2, ((j * 3) / count) | 0);
           var path = paths[tint[i] * 3 + age];
-          path.moveTo(prevX, prevY);
+          if (age !== band) {
+            path.moveTo(prevX, prevY);
+            band = age;
+          }
           path.lineTo(x, y);
           prevX = x;
           prevY = y;
         }
         // Join the trail to the particle's current position.
         var headPath = paths[tint[i] * 3 + 2];
-        headPath.moveTo(prevX, prevY);
+        if (band !== 2) headPath.moveTo(prevX, prevY);
         headPath.lineTo(particles[i * 3] * px, particles[i * 3 + 1] * px);
       }
 
@@ -420,12 +454,18 @@
         ctx.strokeStyle = '#424245';
         ctx.stroke();
       }
-      ctx.lineWidth = dpr;
+      ctx.lineWidth = 1;
       ctx.lineCap = 'round';
+      var offset = dpr - 1;
       for (var t = 0; t < 3; t++) {
         for (var a = 0; a < 3; a++) {
           ctx.strokeStyle = 'rgba(' + TINTS[t] + ', ' + (TINT_ALPHA[t] * AGE_ALPHA[a]).toFixed(3) + ')';
           ctx.stroke(paths[t * 3 + a]);
+          if (offset > 0.25) {
+            ctx.setTransform(1, 0, 0, 1, 0, offset);
+            ctx.stroke(paths[t * 3 + a]);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+          }
         }
       }
     }
@@ -438,8 +478,25 @@
 
     /* ----- Loop ----- */
 
-    function frame() {
+    function isTickDue(now) {
+      var interval = previousFrame ? now - previousFrame : TICK_MS;
+      previousFrame = now;
+      if (interval >= FAST_FRAME_MS) {
+        tickDebt = 0;
+        return true;
+      }
+      tickDebt += interval;
+      if (tickDebt < TICK_MS - TICK_SLACK_MS) return false;
+      tickDebt = Math.min(TICK_MS, tickDebt - TICK_MS);
+      return true;
+    }
+
+    function frame(now) {
       if (!running) return;
+      if (!isTickDue(now)) {
+        frameId = requestAnimationFrame(frame);
+        return;
+      }
       var budget = boostFrames > 0 ? BOOST_STEPS_PER_FRAME : stepsPerFrame;
       var started = performance.now();
       for (var s = 0; s < budget; s++) step();
@@ -466,6 +523,7 @@
     function start() {
       if (running || prefersReducedMotion) return;
       running = true;
+      previousFrame = 0;
       frameId = requestAnimationFrame(frame);
     }
 
@@ -482,15 +540,25 @@
     }
 
     // Develop the flow in small slices while it is still off-screen, so a
-    // canvas further down the page shows a mature wake when it arrives.
-    function warmOffscreen() {
+    // canvas further down the page shows a mature wake when it arrives. Where
+    // the browser reports idle time, slices run only then, so they never
+    // delay a frame of the flow that is on screen.
+    function warmOffscreen(deadline) {
       if (warmupLeft <= 0 || running) return;
+      var slice = deadline && !deadline.didTimeout
+        ? Math.min(WARMUP_SLICE_MS, deadline.timeRemaining())
+        : WARMUP_SLICE_MS;
       var started = performance.now();
-      while (warmupLeft > 0 && performance.now() - started < WARMUP_SLICE_MS) {
+      while (warmupLeft > 0 && performance.now() - started < slice) {
         step();
         warmupLeft--;
       }
-      if (warmupLeft > 0) setTimeout(warmOffscreen, WARMUP_PAUSE_MS);
+      if (warmupLeft > 0) scheduleWarmup();
+    }
+
+    function scheduleWarmup() {
+      if (window.requestIdleCallback) requestIdleCallback(warmOffscreen, { timeout: WARMUP_IDLE_TIMEOUT_MS });
+      else setTimeout(warmOffscreen, WARMUP_PAUSE_MS);
     }
 
     /* ----- Input ----- */

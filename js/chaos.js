@@ -28,6 +28,12 @@
   var SETTLE_FRAMES = 24; // frames to keep drawing after time stops, so trails fade out
   var TRAIL_FADE = 'rgba(0, 0, 0, 0.24)';
   var LINE_ALPHA = 0.32;
+  // Screens up to about 100 Hz advance every frame. Faster ones (120 Hz and up)
+  // call requestAnimationFrame more often, so they are held to 60 updates a
+  // second: the motion keeps its designed pace and a 60 Hz screen's CPU cost.
+  var TICK_MS = 1000 / 60;
+  var FAST_FRAME_MS = 9.5;
+  var TICK_SLACK_MS = 3; // absorbs frame jitter on a high-refresh screen
 
   var canvas = root.querySelector('canvas');
   var ctx = canvas.getContext('2d');
@@ -277,10 +283,30 @@
   var smoothStep = 0; // eased position in time, in fractional steps
   var lastFrameTime = 0;
 
+  var tickDebt = 0;
+  var previousFrame = 0;
+
+  function isTickDue(now) {
+    var interval = previousFrame ? now - previousFrame : TICK_MS;
+    previousFrame = now;
+    if (interval >= FAST_FRAME_MS) {
+      tickDebt = 0;
+      return true;
+    }
+    tickDebt += interval;
+    if (tickDebt < TICK_MS - TICK_SLACK_MS) return false;
+    tickDebt = Math.min(TICK_MS, tickDebt - TICK_MS);
+    return true;
+  }
+
   // Scroll arrives in jumps (a wheel notch is ~100 px), so time eases toward the
   // scroll position instead of leaping to it: the swing stays fluid at any scroll speed.
   function frame(now) {
     if (!running) return;
+    if (!isTickDue(now)) {
+      frameId = requestAnimationFrame(frame);
+      return;
+    }
     var elapsed = lastFrameTime ? Math.min(0.1, (now - lastFrameTime) / 1000) : 1 / 60;
     lastFrameTime = now;
     var p = progress();
@@ -312,6 +338,7 @@
     running = true;
     settle = SETTLE_FRAMES;
     lastFrameTime = 0;
+    previousFrame = 0;
     frameId = requestAnimationFrame(frame);
   }
 
