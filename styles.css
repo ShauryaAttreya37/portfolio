@@ -1211,59 +1211,6 @@ html.sheet-open {
   width: 100%;
 }
 
-/* Liquid glass: the badge sits behind frosted, slightly milky glass. The
-   canvas paints the sharp photo back wherever the pointer has wiped. */
-.glass {
-  position: relative;
-  isolation: isolate;
-}
-
-.glass-haze,
-.glass-canvas,
-.glass-sheen {
-  display: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.glass.is-ready .glass-haze,
-.glass.is-ready .glass-canvas,
-.glass.is-ready .glass-sheen {
-  display: block;
-}
-
-.glass-haze {
-  filter: blur(18px) saturate(1.3) brightness(1.08);
-  transform: scale(1.08); /* hides the blur's soft, transparent edges */
-}
-
-.glass.is-ready::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.34), rgba(245, 245, 247, 0.16) 55%, rgba(255, 255, 255, 0.26));
-  pointer-events: none;
-}
-
-.glass-canvas {
-  z-index: 1;
-}
-
-/* Specular rim and a highlight that follows the pointer, as on iOS glass. */
-.glass-sheen {
-  z-index: 2;
-  border-radius: inherit;
-  background: radial-gradient(520px circle at var(--gx, 28%) var(--gy, 0%), rgba(255, 255, 255, 0.22), transparent 46%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-    inset 0 -40px 60px -50px rgba(255, 255, 255, 0.5);
-}
-
 .product-shot figcaption,
 .flow-figure figcaption {
   margin-top: 14px;

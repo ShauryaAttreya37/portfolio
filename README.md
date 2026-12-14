@@ -24,7 +24,6 @@ Then open <http://localhost:8000>.
 - `js/chaos.js` — Physiverse chaos fan: 400 double pendulums a billionth of a radian apart, RK4, time scrubbed by scroll
 - `js/graph.js` — draggable spring-and-charge knowledge-graph sketch
 - `js/varpro.js` — WilliamsVarPro illustration: profiled Williams-series residual map and damped Gauss–Newton refinement
-- `js/glass.js` — liquid-glass haze over the Aether badge photo; the pointer or a finger wipes a fluid trail that shows the sharp photo
 - `assets/sa-logo.webp` — optimized site mark
 - `assets/favicon.svg` — site icon
 - `assets/og-image.jpg` — 1200×630 social share preview
