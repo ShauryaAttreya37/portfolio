@@ -1,7 +1,8 @@
 # Shaurya Attreya — portfolio
 
-A framework-free personal website in semantic HTML, CSS and vanilla JavaScript,
-laid out like an Apple product page, with live physics simulations as the visuals.
+A framework-free personal website in semantic HTML, CSS and vanilla JavaScript, styled as a dark,
+Apple Pro-style product page. Every figure is a live physics simulation that glows on a black stage,
+with pinned scroll scenes, word reveals and pointer-lit tiles driven by a small scroll engine.
 
 ## Preview locally
 
@@ -15,23 +16,21 @@ Then open <http://localhost:8000>.
 
 ## Files
 
-- `index.html` — content, page structure, galleries and lightboxes
-- `styles.css` — black, white and mist chapters, responsive layout, lightboxes and print
-- `js/motion.js` — navigation, scroll-lit statement, heading reveals, counters and lightbox behaviour
-- `js/fluid.js` — live D2Q9 lattice Boltzmann flow: around the hero name, past a cylinder, and around the contact headline
-- `js/fringes.js` — CrackTwin scroll story with analytic photoelastic crack-tip fringes
-- `js/orbits.js` — one Kepler orbit integrated with Euler, RK4 and Yoshida, with energy error
-- `js/chaos.js` — Physiverse chaos fan: 400 double pendulums a billionth of a radian apart, RK4, time scrubbed by scroll
-- `js/graph.js` — draggable spring-and-charge knowledge-graph sketch
-- `js/varpro.js` — WilliamsVarPro illustration: profiled Williams-series residual map and damped Gauss–Newton refinement
-- `assets/sa-logo.webp` — optimized site mark
-- `assets/favicon.svg` — site icon
-- `assets/og-image.jpg` — 1200×630 social share preview
-- `robots.txt`, `sitemap.xml` — crawler rules and sitemap for www.shauryaattreya.com
-- `assets/rsna_assets/` — RSNA project screenshots and Jupyter notebook results
-- `assets/physiverse_assets/` — Physiverse screenshots (no longer shown on the page)
-- `assets/aether_assets/` — Aether badge prototype photo and companion app screens
+- `index.html`: content and page structure
+- `styles.css`: the dark and light fields, type, layout, figures and print
+- `assets/fonts/`: self-hosted Mona Sans variable font, with its OFL licence
+- `js/palette.js`: the Michel-Lévy colour sequence, computed from CIE colour-matching functions; the only source of fringe colour
+- `js/motion.js`: navigation, and the pause control that stops every simulation and animation
+- `js/cinema.js`: scroll and pointer effects (pinned scenes, word reveals, scroll-lit words, spotlight, tilt, magnetic buttons) exposed to CSS as custom properties
+- `js/fluid.js`: live D2Q9 lattice Boltzmann flow, drawn as isochromatic vorticity bands: around the hero name and past a cylinder
+- `js/fringes.js`: CrackTwin scroll story with analytic photoelastic crack-tip fringes
+- `js/chaos.js`: Physiverse chaos fan: 400 double pendulums a billionth of a radian apart, RK4, time scrubbed by scroll
+- `js/orbits.js`: one Kepler orbit integrated with Euler, RK4 and Yoshida on one canvas, with energy error
+- `js/varpro.js`: WilliamsVarPro illustration: profiled Williams-series residual map and damped Gauss–Newton refinement
+- `assets/og-image.jpg`: 1200×630 social share preview, rendered from the crack-tip fringe field
+- `robots.txt`, `sitemap.xml`: crawler rules and sitemap for www.shauryaattreya.com
+- `assets/rsna_assets/`, `assets/physiverse_assets/`, `assets/aether_assets/`: project images
 
-The page has no build step, external dependencies, analytics, cookies, or external font requests.
+The page has no build step, external dependencies, analytics, cookies, or external font requests. Every simulation pauses off screen and under reduced motion.
 # portfolio
 # portfolio

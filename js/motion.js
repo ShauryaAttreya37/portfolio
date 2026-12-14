@@ -1,33 +1,22 @@
 /**
- * Page motion and UX: navigation, heading reveals, the scroll-lit statement,
- * counting figures, the hero fade, the product-shot scale-in, and lightboxes.
+ * Page behaviour: the section navigation and the play/pause control for every
+ * simulation.
+ *
+ * Motion state lives on <html data-motion="on|off">. The inline script in
+ * <head> sets it before first paint (the visitor's stored choice, else the
+ * system's reduced-motion setting). This file flips it live, without a reload,
+ * and announces every change as a `motionchange` CustomEvent on `document`
+ * (detail: { motion: 'on' | 'off' }), which each simulation listens for.
  */
 (function () {
   'use strict';
 
-  // Set in <head>: the system setting, overridden by the hero's play/pause button.
-  var prefersReducedMotion = document.documentElement.getAttribute('data-motion') === 'off';
-  var scrollTasks = [];
+  var root = document.documentElement;
+  var STORAGE_KEY = 'motion';
+  var STORAGE_BLOCKED_NOTE = 'Your browser blocked saving this choice, so it applies to this visit only.';
 
-  function clamp01(value) {
-    return Math.min(1, Math.max(0, value));
-  }
-
-  // One rAF-throttled scroll loop drives every scroll-linked effect.
-  function runScrollTasks() {
-    var viewportHeight = window.innerHeight;
-    for (var i = 0; i < scrollTasks.length; i++) {
-      scrollTasks[i](viewportHeight);
-    }
-  }
-
-  var scrollFrame = 0;
-  function onScroll() {
-    if (scrollFrame) return;
-    scrollFrame = requestAnimationFrame(function () {
-      scrollFrame = 0;
-      runScrollTasks();
-    });
+  function motionOn() {
+    return root.getAttribute('data-motion') !== 'off';
   }
 
   /* ---------- Navigation ---------- */
@@ -39,28 +28,32 @@
 
     function setOpen(open) {
       nav.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
+      if (toggle) toggle.setAttribute('aria-expanded', String(open));
     }
 
-    toggle.addEventListener('click', function () {
-      setOpen(!nav.classList.contains('is-open'));
-    });
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        setOpen(!nav.classList.contains('is-open'));
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    }
     links.forEach(function (link) {
       link.addEventListener('click', function () {
         setOpen(false);
       });
     });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
 
+    // Mark the section in view as the current location.
     if (!('IntersectionObserver' in window)) return;
     var linkFor = {};
     links.forEach(function (link) {
-      var target = document.querySelector(link.getAttribute('href'));
+      var href = link.getAttribute('href');
+      var target = href && href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null;
       if (target) linkFor[target.id] = link;
     });
     var observer = new IntersectionObserver(function (entries) {
@@ -70,7 +63,7 @@
           link.removeAttribute('aria-current');
         });
         var active = linkFor[entry.target.id];
-        if (active) active.setAttribute('aria-current', 'true');
+        if (active) active.setAttribute('aria-current', 'location');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(linkFor).forEach(function (id) {
@@ -78,231 +71,89 @@
     });
   }
 
-  /* ---------- Chapter heading reveals ---------- */
-  function initReveal() {
-    var blocks = document.querySelectorAll('[data-reveal]');
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      blocks.forEach(function (block) {
-        block.classList.add('is-in');
-      });
-      return;
-    }
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.2 });
-    blocks.forEach(function (block) {
-      observer.observe(block);
-    });
-  }
+  /* ---------- Play / pause for every simulation ---------- */
 
-  /* ---------- Statement: words light up as it scrolls through ---------- */
-  function initStatement() {
-    var statement = document.querySelector('[data-words]');
-    if (!statement || prefersReducedMotion) return;
-
-    var words = statement.textContent.trim().split(/\s+/);
-    statement.textContent = '';
-    var spans = words.map(function (word, index) {
-      var span = document.createElement('span');
-      span.className = 'w';
-      span.textContent = word;
-      statement.appendChild(span);
-      if (index < words.length - 1) statement.appendChild(document.createTextNode(' '));
-      return span;
-    });
-
-    var DIM = 0.16;
-    scrollTasks.push(function (viewportHeight) {
-      var rect = statement.getBoundingClientRect();
-      var start = viewportHeight * 0.85;
-      var end = viewportHeight * 0.35 - rect.height;
-      var progress = clamp01((start - rect.top) / (start - end));
-      var lit = progress * spans.length;
-      for (var i = 0; i < spans.length; i++) {
-        var amount = clamp01(lit - i);
-        spans[i].style.opacity = (DIM + (1 - DIM) * amount).toFixed(3);
-      }
-    });
-  }
-
-  /* ---------- Figures that count up once, when first seen ---------- */
-  function initCounters() {
-    var counters = document.querySelectorAll('[data-count]');
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
-
-    var DURATION_MS = 1400;
-
-    function format(value, decimals) {
-      return value.toLocaleString('en-US', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
+  function setMotion(on) {
+    root.setAttribute('data-motion', on ? 'on' : 'off');
+    // CSS keyed to [data-motion="off"] stops new animations; finish any that
+    // are mid-flight so nothing keeps moving after the switch.
+    if (!on && document.getAnimations) {
+      document.getAnimations().forEach(function (animation) {
+        try {
+          animation.finish();
+        } catch (e) {
+          animation.cancel(); // an infinite animation cannot finish
+        }
       });
     }
+    document.dispatchEvent(new CustomEvent('motionchange', { detail: { motion: on ? 'on' : 'off' } }));
+  }
 
-    function animate(el) {
-      var target = parseFloat(el.getAttribute('data-count'));
-      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-      var startTime = performance.now();
-      function tick(now) {
-        var t = clamp01((now - startTime) / DURATION_MS);
-        var eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = format(target * eased, decimals);
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
+  function storeChoice(on) {
+    try {
+      localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off');
+      return true;
+    } catch (e) {
+      return false;
     }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        animate(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (counter) {
-      observer.observe(counter);
-    });
   }
 
-  /* ---------- Hero copy fades as the flow scrolls away ---------- */
-  function initHeroFade() {
-    var parts = document.querySelectorAll('[data-hero-content]');
-    if (!parts.length || prefersReducedMotion) return;
-    scrollTasks.push(function (viewportHeight) {
-      var fade = 1 - clamp01(window.scrollY / (viewportHeight * 0.6));
-      for (var i = 0; i < parts.length; i++) {
-        parts[i].style.opacity = fade.toFixed(3);
-      }
-    });
-  }
-
-  /* ---------- Product shot grows to full size as it arrives ---------- */
-  function initScaleIn() {
-    var items = document.querySelectorAll('[data-scale-in]');
-    if (!items.length || prefersReducedMotion) return;
-    var MIN_SCALE = 0.86;
-    scrollTasks.push(function (viewportHeight) {
-      for (var i = 0; i < items.length; i++) {
-        var rect = items[i].getBoundingClientRect();
-        var progress = clamp01((viewportHeight - rect.top) / (viewportHeight * 0.75));
-        items[i].style.setProperty('--scale', (MIN_SCALE + (1 - MIN_SCALE) * progress).toFixed(4));
-      }
-    });
-  }
-
-  /* ---------- Lightboxes: close without jumping, Escape to close ---------- */
-  function initLightboxes() {
-    var CLOSE_HASH = '#close';
-
-    function isLightboxHash(hash) {
-      return hash.indexOf('#lb-') === 0;
+  function hasStoredChoice() {
+    try {
+      return localStorage.getItem(STORAGE_KEY) !== null;
+    } catch (e) {
+      return false;
     }
-
-    function cleanUrl() {
-      if (window.location.hash === CLOSE_HASH && window.history.replaceState) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    }
-
-    window.addEventListener('hashchange', function () {
-      if (isLightboxHash(window.location.hash)) {
-        var box = document.getElementById(window.location.hash.slice(1));
-        var close = box ? box.querySelector('.lightbox-close') : null;
-        if (close) close.focus({ preventScroll: true });
-      } else {
-        cleanUrl();
-      }
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && isLightboxHash(window.location.hash)) {
-        window.location.hash = CLOSE_HASH;
-      }
-    });
-
-    cleanUrl();
   }
 
-  /* ---------- Detail sheets ---------- */
-  // A "+" link opens a <dialog> sheet with a chapter's full detail. The
-  // browser traps focus, handles Escape and restores focus on close; this adds
-  // the close button, backdrop clicks and a scroll lock on the page behind.
-  function initSheets() {
-    var root = document.documentElement;
-    var openers = Array.prototype.slice.call(document.querySelectorAll('[data-sheet-open]'));
-
-    openers.forEach(function (opener) {
-      var sheet = document.getElementById(opener.getAttribute('data-sheet-open'));
-      if (!sheet) return;
-      // Without <dialog> support the sheet's content simply shows inline.
-      if (typeof sheet.showModal !== 'function') {
-        opener.hidden = true;
-        return;
-      }
-      opener.addEventListener('click', function () {
-        sheet.showModal();
-        root.classList.add('sheet-open');
-        var panel = sheet.querySelector('.sheet-panel');
-        if (panel) panel.scrollTop = 0;
-      });
-      // Safari doesn't focus a clicked button, so return focus explicitly.
-      sheet.addEventListener('close', function () {
-        opener.focus({ preventScroll: true });
-      });
-    });
-
-    Array.prototype.forEach.call(document.querySelectorAll('dialog.sheet'), function (sheet) {
-      sheet.addEventListener('close', function () {
-        root.classList.remove('sheet-open');
-      });
-      // The panel fills the dialog, so a click on the dialog itself is the backdrop.
-      sheet.addEventListener('click', function (event) {
-        if (event.target === sheet) sheet.close();
-      });
-      var closeButton = sheet.querySelector('[data-sheet-close]');
-      if (closeButton) {
-        closeButton.addEventListener('click', function () {
-          sheet.close();
-        });
-      }
-    });
-  }
-
-  /* ---------- Play / pause for every animation ---------- */
-  // Reduced motion is decided once in <head>; a click flips the stored choice
-  // and reloads, so every simulation starts cleanly in the new mode.
   function initMotionToggle() {
-    var toggle = document.querySelector('[data-motion-toggle]');
-    if (!toggle) return;
-    var label = toggle.querySelector('.motion-label');
-    var playing = !prefersReducedMotion;
-    toggle.classList.toggle('is-paused', !playing);
-    label.textContent = playing ? 'Pause animations' : 'Play animations';
-    toggle.addEventListener('click', function () {
-      try {
-        localStorage.setItem('motion', playing ? 'off' : 'on');
-      } catch (e) {
-        return;
-      }
-      window.location.reload();
+    var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-motion-toggle]'));
+    var status = document.querySelector('[data-motion-status]');
+
+    function render() {
+      var on = motionOn();
+      toggles.forEach(function (toggle) {
+        toggle.classList.toggle('is-paused', !on);
+        var label = toggle.querySelector('.motion-label') || toggle;
+        label.textContent = on ? 'Pause the simulations' : 'Play the simulations';
+      });
+    }
+
+    // Saving can fail (storage blocked, some private modes). The switch still
+    // applies; the visitor is told it won't be remembered.
+    function reportStorage(saved) {
+      var note = saved ? '' : STORAGE_BLOCKED_NOTE;
+      if (status) status.textContent = note;
+      toggles.forEach(function (toggle) {
+        if (note) toggle.setAttribute('title', note);
+        else toggle.removeAttribute('title');
+      });
+    }
+
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        var on = !motionOn();
+        setMotion(on);
+        render();
+        reportStorage(storeChoice(on));
+      });
     });
+
+    // Follow a change to the system setting, unless the visitor chose here.
+    if (window.matchMedia) {
+      var query = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var onChange = function () {
+        if (hasStoredChoice()) return;
+        setMotion(!query.matches);
+        render();
+      };
+      if (query.addEventListener) query.addEventListener('change', onChange);
+      else if (query.addListener) query.addListener(onChange);
+    }
+
+    render();
   }
 
-  initMotionToggle();
   initNav();
-  initReveal();
-  initStatement();
-  initCounters();
-  initHeroFade();
-  initScaleIn();
-  initLightboxes();
-  initSheets();
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  runScrollTasks();
+  initMotionToggle();
 })();

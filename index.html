@@ -6,24 +6,25 @@
     <meta name="theme-color" content="#000000">
     <meta
       name="description"
-      content="Shaurya Attreya builds where physics meets machine learning: sub-pixel crack-tip localisation, GPU fluid simulation, air-quality sensing and open-source Julia."
+      content="Shaurya Attreya locates crack tips to a tenth of a pixel with fracture mechanics, writes lattice Boltzmann fluid solvers and fixes bugs in open-source Julia packages."
     >
     <meta name="author" content="Shaurya Attreya">
     <link rel="canonical" href="https://www.shauryaattreya.com/">
     <meta property="og:site_name" content="Shaurya Attreya">
-    <meta property="og:title" content="Shaurya Attreya — Physics and Machine Learning">
-    <meta property="og:description" content="Sub-pixel crack-tip localisation, GPU fluid simulation, air-quality sensing and open-source Julia.">
+    <meta property="og:title" content="Shaurya Attreya: crack tips, fluids and physics-informed machine learning">
+    <meta property="og:description" content="Shaurya Attreya locates crack tips to a tenth of a pixel with fracture mechanics, writes lattice Boltzmann fluid solvers and fixes bugs in open-source Julia packages.">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://www.shauryaattreya.com/">
     <meta property="og:image" content="https://www.shauryaattreya.com/assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Shaurya Attreya, physics and machine learning">
+    <meta property="og:image:alt" content="Shaurya Attreya: crack tips, fluids and physics-informed machine learning">
     <meta property="profile:first_name" content="Shaurya">
     <meta property="profile:last_name" content="Attreya">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Shaurya Attreya — Physics and Machine Learning Portfolio</title>
+    <title>Shaurya Attreya: crack tips, fluids and physics-informed machine learning</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -35,7 +36,7 @@
             "url": "https://www.shauryaattreya.com/",
             "image": "https://www.shauryaattreya.com/assets/og-image.jpg",
             "email": "mailto:shauryaattreya@gmail.com",
-            "description": "Works where physics meets machine learning: fracture mechanics, fluid simulation, air-quality sensing and open-source Julia.",
+            "description": "Locates crack tips with fracture mechanics, writes lattice Boltzmann fluid solvers and contributes to open-source Julia packages.",
             "knowsAbout": [
               "Physics-informed machine learning",
               "Fracture mechanics",
@@ -62,11 +63,11 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261210f">
+    <link rel="stylesheet" href="styles.css?v=20261214pro2">
     <script>
       document.documentElement.classList.add('js');
       // Motion plays unless the system asks for reduced motion; a choice made
-      // with the hero's play/pause button overrides both, and is remembered.
+      // with the pause button overrides both, and is remembered.
       (function () {
         var choice = null;
         try { choice = localStorage.getItem('motion'); } catch (e) {}
@@ -82,193 +83,166 @@
     <header class="nav" data-nav>
       <div class="nav-inner">
         <a class="nav-title" href="#top">Shaurya Attreya</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
-          Menu
-        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>Menu</button>
         <nav aria-label="Sections">
           <ul class="nav-links" id="nav-links">
             <li><a href="#research">Research</a></li>
-            <li><a href="#projects">Work</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#physiverse">Physiverse</a></li>
             <li><a href="#open-source">Open source</a></li>
-            <li><a href="#skills">Toolkit</a></li>
-            <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
+        <button class="motion-toggle" type="button" data-motion-toggle>
+          <span class="motion-label">Pause the simulations</span>
+        </button>
+        <span class="visually-hidden" data-motion-status role="status"></span>
       </div>
     </header>
 
     <main id="main" tabindex="-1">
       <!-- Hero: live lattice Boltzmann flow, with the name as the obstacle -->
-      <section class="hero theme-dark" id="top" aria-labelledby="hero-name">
-        <canvas class="hero-flow" data-fluid="text" data-fluid-target="#hero-name" aria-hidden="true"></canvas>
-        <div class="hero-content" data-hero-content>
-          <p class="hero-eyebrow">Physics and machine learning</p>
-          <h1 class="hero-name" id="hero-name"><span data-word>Shaurya</span> <span data-word>Attreya</span></h1>
-          <p class="hero-sub">I build where physics meets machine learning.</p>
-          <p class="hero-actions">
-            <a class="button" href="#research">See the research</a>
-            <a class="more" href="mailto:shauryaattreya@gmail.com">Get in touch</a>
+      <section class="hero" id="top" aria-labelledby="hero-name" data-scene="pin">
+        <div class="hero-stage">
+          <canvas class="hero-flow" id="hero-flow" data-fluid="text" data-fluid-target="#hero-name" aria-hidden="true"></canvas>
+          <div class="hero-copy">
+            <p class="hero-kicker">Crack tips, fluids and physics-informed machine learning</p>
+            <h1 class="hero-name" id="hero-name">Shaurya Attreya</h1>
+            <p class="hero-sub">I like problems where equations and data have to agree.</p>
+            <p class="hero-actions">
+              <a class="btn btn-primary" href="#research">See the research</a>
+              <a class="btn btn-ghost" href="mailto:shauryaattreya@gmail.com">Email me</a>
+            </p>
+          </div>
+          <div class="hero-foot">
+            <p class="hero-paper">
+              Paper under review at <cite>Theoretical and Applied Fracture Mechanics</cite>
+            </p>
+            <figure class="hero-fig">
+              <figcaption>
+                Live lattice Boltzmann flow (D2Q9) around my name, computed on your device. Move the
+                pointer through it to stir.
+              </figcaption>
+              <dl class="telemetry" aria-label="Live solver readout">
+                <div><dt>Grid</dt><dd><output data-telemetry="grid" for="hero-flow">–</output></dd></div>
+                <div><dt>Mach</dt><dd>0.16</dd></div>
+                <div><dt>Step</dt><dd><output data-telemetry="step" for="hero-flow">0</output></dd></div>
+                <div><dt>Million lattice updates/s</dt><dd><output data-telemetry="mlups" for="hero-flow">–</output></dd></div>
+              </dl>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statement: words light up as you scroll -->
+      <section class="statement" aria-label="Introduction" data-scene="pin">
+        <div class="statement-stage">
+          <p class="statement-text" data-words>
+            I’ve located crack tips with fracture mechanics, simulated fluids on GPUs, fixed bugs in
+            open-source Julia packages, and built a physics lab that runs in a browser tab.
           </p>
         </div>
-        <p class="hero-caption" data-hero-content>Live lattice Boltzmann flow around the letters. Move across it to stir.</p>
-        <button class="motion-toggle" type="button" data-motion-toggle>
-          <span class="motion-icon" aria-hidden="true"></span>
-          <span class="motion-label">Pause animations</span>
-        </button>
       </section>
 
-      <section class="statement theme-light" aria-label="Introduction">
-        <p class="statement-text wrap" data-words>
-          I like problems where equations and data have to agree. I’ve located crack tips to a
-          fraction of a pixel with fracture mechanics, simulated fluids on GPUs, fixed bugs in
-          open-source Julia packages, and built a physics lab that runs in a browser tab.
-        </p>
-      </section>
-
-      <!-- Research: WilliamsVarPro -->
-      <section class="chapter theme-mist" id="research" aria-labelledby="varpro-title">
-        <header class="chapter-head wrap" data-reveal>
-          <p class="eyebrow eyebrow-varpro">WilliamsVarPro</p>
-          <h2 class="headline" id="varpro-title">Sub-pixel crack tips, with or without labels.</h2>
-          <p class="sub">
-            Physics sharpens a network’s guess of where a crack tip sits to a fraction of a pixel,
-            even for a network that never saw a single tip label.
-          </p>
-          <p class="chapter-links">
-            <a class="more" href="https://doi.org/10.5281/zenodo.24737971">Code, protocol, results and weights on Zenodo</a>
+      <!-- WilliamsVarPro -->
+      <section class="chapter" id="research" aria-labelledby="varpro-title">
+        <header class="chapter-head">
+          <p class="eyebrow">WilliamsVarPro</p>
+          <h2 id="varpro-title" data-reveal="words">Crack tips to a tenth of a pixel.</h2>
+          <p class="lead" data-reveal>
+            Digital image correlation measures how the metal around a crack moves. A neural network
+            guesses where the tip is. <strong>I refine that guess with fracture mechanics:</strong> at each
+            candidate tip position the Williams-series coefficients are solved by least squares, so only
+            the tip position is left to search. Damped Gauss–Newton walks the guess to the minimum.
           </p>
         </header>
 
-        <div class="varpro wrap">
-          <figure class="varpro-figure">
+        <figure class="showcase fig-varpro" data-reveal data-spotlight>
+          <div class="varpro-stage">
             <canvas
               data-varpro
               role="img"
               aria-label="Contour map of the profiled Williams-series residual over candidate crack-tip positions, with a refinement path from a first guess to the minimum"
             ></canvas>
-            <figcaption>
-              <span class="varpro-readout" data-varpro-readout>Computing the residual landscape…</span>
-              Click the map to drop a first guess, and watch the physics walk it to the minimum.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="wrap">
-          <dl class="specs" aria-label="WilliamsVarPro headline results on sealed finite-element fields">
-            <div>
-              <dt>0.10–0.13</dt>
-              <dd>Median tip error in pixels, on 28 px fields</dd>
-            </div>
-            <div>
-              <dt>0.5–0.6%</dt>
-              <dd>Stress-intensity error after refinement, down from 1.3–6.5%</dd>
-            </div>
-            <div>
-              <dt><span data-count="0.879" data-decimals="3">0.879</span></dt>
-              <dd>AUROC of the trust signal at spotting bad estimates</dd>
-            </div>
-          </dl>
-          <p class="sheet-cta">
-            <button class="plus-link" type="button" data-sheet-open="sheet-varpro" aria-haspopup="dialog">The full method and results</button>
-          </p>
-        </div>
-
-        <dialog class="sheet theme-light" id="sheet-varpro" aria-labelledby="sheet-varpro-title">
-          <div class="sheet-panel">
-            <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-            <p class="eyebrow eyebrow-varpro">WilliamsVarPro</p>
-            <h2 class="sheet-title" id="sheet-varpro-title">Sub-pixel crack tips, with or without labels.</h2>
-            <p class="sheet-lead">
-              Williams-series refinement and label-free crack-tip localisation in digital image
-              correlation fields. Manuscript under review at <i>Theoretical and Applied Fracture Mechanics</i>.
-            </p>
-            <p class="sheet-note">
-              About the map: the profiled Williams-series residual for a synthetic mode I field, over candidate
-              tip positions. The coefficients are solved by least squares at every point (variable projection),
-              so only the tip position is left to search. Damped Gauss–Newton walks a first guess to the minimum.
-            </p>
-            <dl class="specs specs-pairs" aria-label="WilliamsVarPro results on sealed finite-element fields">
-              <div>
-                <dt>0.100–0.130</dt>
-                <dd>Median tip error in px on 28 px fields, ten networks after refinement</dd>
-              </div>
-              <div>
-                <dt>0.257–0.270</dt>
-                <dd>Median tip error in px on 64 px fields</dd>
-              </div>
-              <div>
-                <dt>0.5–0.6%</dt>
-                <dd>Median K<sub>I</sub> error after refinement, down from 1.3–6.5%</dd>
-              </div>
-              <div>
-                <dt>0.879</dt>
-                <dd>AUROC of the trust signal at ranking bad estimates on FEM</dd>
-              </div>
-            </dl>
-            <div class="sheet-grid">
-              <div>
-                <h3 class="minor-head">Refine with the physics</h3>
-                <p>
-                  Network tip estimates are refined by damped Gauss–Newton minimisation of a profiled
-                  Williams-series residual. On sealed finite-element fields with a known tip, ten mask-trained
-                  networks matched the physics-only fit, and median K<sub>I</sub> errors fell from 1.3–6.5% to
-                  0.5–0.6% (post hoc).
-                </p>
-              </div>
-              <div>
-                <h3 class="minor-head">No labels needed</h3>
-                <p>
-                  A U-Net trained with no tip annotations, using a contrastive ratio of Williams and
-                  smooth-model residuals, reached 0.113 and 0.284&nbsp;px after the same refinement: within
-                  0.007&nbsp;px of the physics-only fit.
-                </p>
-              </div>
-              <div>
-                <h3 class="minor-head">Trust, reported honestly</h3>
-                <p>
-                  A sandwich-covariance trust signal ranks bad estimates (AUROC 0.879 on FEM; 0.849 and 0.822
-                  against real labels), but it is not calibrated: its intervals are 1.3–2.5 times too narrow on
-                  real labels. On real 64&nbsp;px data the refinement moved tips away from the stored labels, so
-                  its benefit is claimed on FEM only.
-                </p>
-              </div>
-              <div>
-                <h3 class="minor-head">A protocol that can’t be tuned to</h3>
-                <p>
-                  Every evaluation ran under a version-controlled protocol with sealed holdouts and
-                  grid-specific freezes. I wrote the finite-element solver for the reference fields (SIFKit:
-                  P2 elements, interaction integral) and released it with the code under the MIT licence.
-                </p>
-              </div>
-              <div>
-                <h3 class="minor-head">Two flaws in a public dataset</h3>
-                <p>
-                  In CrackMNIST v2.0.0, the tip masks sit one pixel row across the crack from the
-                  Williams-residual minimum at 28 and 64&nbsp;px, and vertically flipped samples keep the sign
-                  of the normal displacement. I reported both to the dataset authors.
-                </p>
-              </div>
-            </div>
-            <p class="stack">Built with Python, PyTorch, NumPy and SciPy, variable projection, Gauss–Newton, the finite element method, and Julia with Makie.</p>
+            <p class="prompt">Tap or click anywhere on the map, or focus it and use the arrow keys and Enter, to drop a first guess and watch the physics walk it to the minimum.</p>
+            <p class="varpro-readout" data-varpro-readout>Computing the residual landscape…</p>
           </div>
-        </dialog>
+          <figcaption class="caption">
+            Profiled Williams-series residual over candidate tip positions, for a synthetic mode I
+            displacement field: 5 Williams terms, 12 × 12 measurement points, small added noise. The
+            glowing valley is the low residual. The path is damped Gauss–Newton refinement from your guess.
+          </figcaption>
+        </figure>
+
+        <p class="stats-caption" data-reveal>On sealed finite-element fields with a known tip</p>
+        <ul class="stats" aria-label="Results on sealed finite-element fields">
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num is-signature">0.10–0.13<span> px</span></p>
+            <p>Median tip error on 28 px fields, across ten networks after refinement.</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">0.257–0.270<span> px</span></p>
+            <p>Median tip error on 64 px fields.</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">0.5–0.6<span>%</span></p>
+            <p>Median <i>K</i><sub>I</sub> error after refinement, down from 1.3–6.5% (post hoc).</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">0.113 / 0.284<span> px</span></p>
+            <p>A network trained with no tip labels, after refinement: within 0.007 px of the physics-only fit.</p>
+          </li>
+        </ul>
+
+        <div class="bento bento-3">
+          <article class="tile tile-text" data-reveal data-spotlight>
+            <h3>What it doesn’t do</h3>
+            <p>
+              The trust signal ranks bad estimates (AUROC 0.879 on finite-element fields; 0.849 and 0.822
+              against real labels), but it isn’t calibrated: its intervals are 1.3–2.5 times too narrow on
+              real labels. On real 64 px data the refinement moved tips away from the stored labels, so I
+              claim its benefit on finite-element data only.
+            </p>
+          </article>
+          <article class="tile tile-text" data-reveal data-spotlight>
+            <h3>Two flaws in a public dataset</h3>
+            <p>
+              In CrackMNIST v2.0.0, the tip masks sit one pixel row across the crack from the
+              Williams-residual minimum at 28 and 64 px, and vertically flipped samples keep the sign of
+              the normal displacement. I reported both to the dataset’s authors.
+            </p>
+          </article>
+          <article class="tile tile-text" data-reveal data-spotlight>
+            <h3>How it was tested</h3>
+            <p>
+              Every evaluation ran under a version-controlled protocol with sealed holdouts and
+              grid-specific freezes. I wrote the finite-element solver for the reference fields, SIFKit
+              (P2 elements, interaction integral).
+            </p>
+          </article>
+        </div>
+
+        <footer class="chapter-foot" data-reveal>
+          <p class="citation">
+            Attreya, S. <cite>Williams-series refinement and label-free crack-tip localisation in digital
+            image correlation fields.</cite> Under review at <cite>Theoretical and Applied Fracture
+            Mechanics</cite>, 2026.
+          </p>
+          <p class="actions">
+            <a class="btn btn-primary" href="https://doi.org/10.5281/zenodo.24737971">Get the code, protocol and results on Zenodo</a>
+          </p>
+          <p class="built">Built with Python, PyTorch, NumPy and SciPy; variable projection and Gauss–Newton; the finite element method; Julia with Makie.</p>
+        </footer>
       </section>
 
-      <!-- Research: CrackTwin-Trust -->
-      <section class="chapter theme-dark" id="cracktwin" aria-labelledby="research-title">
-        <header class="chapter-head wrap" data-reveal>
-          <p class="eyebrow eyebrow-fringe">CrackTwin-Trust</p>
-          <h2 class="headline" id="research-title">A crack-tip estimator that knows when not to trust itself.</h2>
-          <p class="sub">
-            When a camera-based crack model is confidently wrong, an independent sensor catches it.
-          </p>
-          <p class="chapter-links">
-            <a class="more" href="https://doi.org/10.5281/zenodo.23830827">Read the preprint</a>
-          </p>
+      <!-- CrackTwin-Trust: scroll story -->
+      <section class="chapter chapter-cracktwin" id="cracktwin" aria-labelledby="cracktwin-title">
+        <header class="chapter-head head-left">
+          <p class="eyebrow">CrackTwin-Trust</p>
+          <h2 id="cracktwin-title" data-reveal="words">When the image model is confidently wrong, a second sensor catches it.</h2>
         </header>
 
-        <div class="story wrap-wide" data-story>
+        <div class="story" data-story>
           <div class="story-stage">
             <figure class="fringe-figure">
               <div class="fringe-frame">
@@ -282,11 +256,11 @@
                 <svg class="fringe-overlay" viewBox="0 0 360 270" data-phase="0" aria-hidden="true">
                   <path class="ov ov-dim" data-ov="dim" fill-rule="evenodd" d="M-2000-2000H2000V2000H-2000Z M0 0V80H80V0Z" />
                   <g class="ov ov-window" data-ov="window">
-                    <rect class="window-frame" width="80" height="80" rx="5" />
-                    <g class="pill" transform="translate(0 -19)"><rect height="14" rx="7" /><text x="7" y="10">Measurement window</text></g>
+                    <rect class="window-frame" width="80" height="80" />
+                    <g class="pill" transform="translate(0 -19)"><rect height="14" /><text x="7" y="10">Measurement window</text></g>
                   </g>
                   <g class="ov ov-occlusion" data-ov="occlusion">
-                    <rect class="occluder" width="84" height="66" rx="8" />
+                    <rect class="occluder" width="84" height="66" />
                     <text class="occluder-label" x="42" y="36" text-anchor="middle">Occluded</text>
                   </g>
                   <g class="ov ov-gauge" data-ov="gauge">
@@ -295,43 +269,44 @@
                   </g>
                   <g class="ov ov-sensor" data-ov="sensor">
                     <path class="sensor-tick" d="M0 0V16" />
-                    <g class="pill" transform="translate(7 3)"><rect height="14" rx="7" /><text x="7" y="10">Crack-length sensor</text></g>
+                    <g class="pill" transform="translate(7 3)"><rect height="14" /><text x="7" y="10">Crack-length sensor</text></g>
                   </g>
                   <g class="ov ov-physics" data-ov="physics">
                     <path class="physics-mark" d="M-7 0H7M0-7V7" />
-                    <g class="pill" data-pill-anchor="end" transform="translate(-10 9)"><rect height="14" rx="7" /><text x="7" y="10">Physics fit</text></g>
+                    <g class="pill" data-pill-anchor="end" transform="translate(-10 9)"><rect height="14" /><text x="7" y="10">Physics fit</text></g>
                   </g>
                   <g class="ov ov-image" data-ov="image">
                     <circle class="image-mark" r="6.5" />
                     <circle class="image-dot" r="1.5" />
-                    <g class="pill pill-blue" transform="translate(10 -23)"><rect height="14" rx="7" /><text x="7" y="10">Image model</text></g>
+                    <g class="pill pill-blue" transform="translate(10 -23)"><rect height="14" /><text x="7" y="10">Image model</text></g>
                   </g>
                   <g class="ov ov-agree" data-ov="agree">
-                    <g class="pill pill-verdict pill-green" data-pill-anchor="middle"><rect height="16" rx="8" /><text x="8" y="11">Estimates agree</text></g>
+                    <g class="pill pill-verdict pill-green" data-pill-anchor="middle"><rect height="16" /><text x="8" y="11">Estimates agree</text></g>
                   </g>
                   <g class="ov ov-flag" data-ov="flag">
-                    <g class="pill pill-verdict pill-red" data-pill-anchor="middle"><rect height="16" rx="8" /><text x="8" y="11">Disagreement: flagged for review</text></g>
+                    <g class="pill pill-verdict pill-red" data-pill-anchor="middle"><rect height="16" /><text x="8" y="11">Disagreement: flagged for review</text></g>
                   </g>
                 </svg>
               </div>
               <div class="story-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              <figcaption>
-                Illustration: analytic mode I isochromatic fringes around a crack tip (Irwin’s
-                two-parameter model), as a circular polariscope would show them. Not experimental data.
+              <figcaption class="caption">
+                Illustration, not experimental data: analytic mode I isochromatic fringes around a growing
+                crack tip (Irwin’s two-parameter model), as a circular polariscope would show them. The
+                markers show where each estimator puts the tip.
               </figcaption>
             </figure>
           </div>
 
           <ol class="story-steps">
             <li data-step>
-              <h3>Follow the crack.</h3>
+              <h3>Follow the crack</h3>
               <p>
-                Engineers use camera measurements to follow fatigue cracks in metal. A model can
-                automate that work, but a confident, wrong prediction is dangerous.
+                Engineers use camera measurements to follow fatigue cracks in metal. A model can automate
+                that work, but a confident, wrong prediction is dangerous.
               </p>
             </li>
             <li data-step>
-              <h3>Physics alone wasn’t enough.</h3>
+              <h3>Physics alone wasn’t enough</h3>
               <p>
                 I began by trying to make a physics-informed neural network recover crack position
                 directly. It performed poorly: each small measurement window didn’t contain enough
@@ -339,888 +314,476 @@
               </p>
             </li>
             <li data-step>
-              <h3>Let independent estimates check each other.</h3>
+              <h3>Let the estimates check each other</h3>
               <p>
                 Instead of forcing one model to solve every case, I compared image models,
-                fracture-mechanics fits and an independent crack-length sensor, measured what
-                information was actually present, and rejected unsafe predictions.
+                fracture-mechanics fits and an independent crack-length sensor, measured what information
+                was present, and rejected unsafe predictions.
               </p>
             </li>
             <li data-step>
-              <h3>Flag the disagreement.</h3>
+              <h3>Flag the disagreement</h3>
               <p>
-                On clean data the image model was almost perfect. Under structured occlusion it could
-                fail confidently, while neural confidence and scalar physics residuals were both close
-                to chance. Disagreement with an independent sensor was the signal that worked.
+                On clean data the image model was almost perfect. Under structured occlusion it could fail
+                confidently, while neural confidence and scalar physics residuals were both close to chance.
+                Disagreement with an independent sensor was the signal that worked.
               </p>
             </li>
           </ol>
         </div>
 
-        <div class="wrap">
-          <dl class="specs" aria-label="Selected development results">
-            <div>
-              <dt><span data-count="0.801" data-decimals="3">0.801</span> mm</dt>
-              <dd>Median crack-tip error</dd>
-            </div>
-            <div>
-              <dt><span data-count="333">333</span> of 334</dt>
-              <dd>Predictions within the 2 mm target</dd>
-            </div>
-            <div>
-              <dt><span data-count="1">1</span> of 1</dt>
-              <dd>Misses caught by the disagreement check</dd>
-            </div>
-          </dl>
-          <p class="sheet-cta">
-            <button class="plus-link" type="button" data-sheet-open="sheet-cracktwin" aria-haspopup="dialog">More on the results</button>
+        <ul class="stats stats-2" aria-label="Results on the external DLR experiment">
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num is-signature">333<span> of 334</span></p>
+            <p>Predictions inside the 2 mm target on the external DLR experiment (167 acquisitions), which the 64-pixel image model never trained on. The disagreement check flagged the one that wasn’t.</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">0.801<span> mm</span></p>
+            <p>Median crack-tip error on the same experiment.</p>
+          </li>
+        </ul>
+
+        <footer class="chapter-foot" data-reveal>
+          <p class="aside-line">
+            These are development results, not a final claim: the method is frozen, and the last benchmark
+            split stays sealed for a second, independent test.
           </p>
-        </div>
-
-        <dialog class="sheet theme-dark" id="sheet-cracktwin" aria-labelledby="sheet-cracktwin-title">
-          <div class="sheet-panel">
-            <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-            <p class="eyebrow eyebrow-fringe">CrackTwin-Trust</p>
-            <h2 class="sheet-title" id="sheet-cracktwin-title">A crack-tip estimator that knows when not to trust itself.</h2>
-            <p class="sheet-lead">
-              Sensor-consistent crack-tip trust and uncertainty estimation from digital image correlation.
-              Completed in 2026, with a preprint on Zenodo.
-            </p>
-            <dl class="specs specs-pairs" aria-label="All development results">
-              <div>
-                <dt>0.801 mm</dt>
-                <dd>Median crack-tip error</dd>
-              </div>
-              <div>
-                <dt>333 of 334</dt>
-                <dd>Predictions within the 2 mm target</dd>
-              </div>
-              <div>
-                <dt>167</dt>
-                <dd>External acquisitions from a DLR experiment the model never trained on</dd>
-              </div>
-              <div>
-                <dt>1 of 1</dt>
-                <dd>Misses caught by the disagreement check</dd>
-              </div>
-            </dl>
-            <p class="body-text">
-              The 64-pixel image model reached these results without training on the external DLR
-              experiment, and the disagreement check identified the one prediction outside the 2&nbsp;mm
-              target. These are development results, not a final claim: the method is frozen, and the
-              last benchmark split stays sealed for a second, independent test.
-            </p>
-            <p class="sheet-links"><a class="more" href="https://doi.org/10.5281/zenodo.23830827">Read the preprint</a></p>
-            <p class="stack">Built with Python, PyTorch, fracture mechanics and digital image correlation.</p>
-          </div>
-        </dialog>
+          <p class="citation">
+            Attreya, S. <cite>When sensor consistency helps and harms transferred crack-tip localization.</cite>
+            Preprint, Zenodo, 2026.
+          </p>
+          <p class="actions"><a class="btn btn-primary" href="https://doi.org/10.5281/zenodo.23830827">Read the preprint</a></p>
+          <p class="built">Built with Python, PyTorch, fracture mechanics and digital image correlation.</p>
+        </footer>
       </section>
 
-      <!-- Publications and research outputs -->
-      <section class="chapter theme-light" id="papers" aria-labelledby="papers-title">
-        <header class="chapter-head wrap" data-reveal>
-          <h2 class="headline" id="papers-title">Papers and research outputs.</h2>
+      <!-- Aether -->
+      <section class="chapter chapter-aether" id="projects" aria-labelledby="aether-title">
+        <header class="chapter-head">
+          <p class="eyebrow">Aether</p>
+          <h2 id="aether-title" data-reveal="words">A wearable PM2.5 dose meter.</h2>
+          <p class="lead" data-reveal>
+            An SPS30 particle sensor, a BME280 and an ESP32-C3 sit in a 3D-printed case. The badge tracks
+            an <strong>outdoor worker’s running PM2.5 dose for the shift.</strong> Its screen shows the
+            air-quality band, live PM2.5, that dose, temperature and humidity, and it buzzes when the dose
+            climbs. A phone app adds a 72-hour pollution forecast.
+          </p>
         </header>
-        <ol class="papers wrap">
-          <li class="paper">
-            <p class="paper-status">Under review, 2026</p>
-            <h3 class="paper-title">Williams-series refinement and label-free crack-tip localisation in digital image correlation fields</h3>
-            <p class="paper-venue">Attreya, S. Submitted to <i>Theoretical and Applied Fracture Mechanics</i>.</p>
-          </li>
-          <li class="paper">
-            <p class="paper-status">Code and data, 2026</p>
-            <h3 class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.24737971">WilliamsVarPro: code, evaluation protocol, per-row results and network weights</a>
-            </h3>
-            <p class="paper-venue">Attreya, S. Zenodo. doi.org/10.5281/zenodo.24737971</p>
-          </li>
-          <li class="paper">
-            <p class="paper-status">Preprint, 2026</p>
-            <h3 class="paper-title">
-              <a href="https://doi.org/10.5281/zenodo.23830827">When sensor consistency helps and harms transferred crack-tip localization</a>
-            </h3>
-            <p class="paper-venue">Attreya, S. Zenodo. doi.org/10.5281/zenodo.23830827</p>
-          </li>
-        </ol>
-      </section>
 
-      <div id="projects">
-        <!-- Aether Smart Badge -->
-        <section class="chapter theme-mist" id="aether" aria-labelledby="aether-title">
-          <header class="chapter-head wrap" data-reveal>
-            <p class="eyebrow eyebrow-aether">Aether Smart Badge</p>
-            <h2 class="headline" id="aether-title">Air you can act on.</h2>
-            <p class="sub">
-              A wearable that measures the air an outdoor worker actually breathes, and buzzes when
-              the shift’s dose climbs.
-            </p>
-            <p class="chapter-links">
-              <a class="more" href="https://shauryaattreya37.github.io/aether-showcase/">Explore Aether</a>
-            </p>
-          </header>
-
-          <figure class="product-shot wrap-wide" data-scale-in>
-            <a href="#lb-aether-badge" class="product-link" aria-label="Enlarge: assembled Aether badge prototype">
+        <div class="reveal-media" data-scene="pin">
+          <figure class="reveal-media-stage">
+            <div class="reveal-media-frame">
               <img
                 src="assets/aether_assets/badge-prototype.webp"
                 alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale"
                 width="1600"
                 height="900"
                 loading="lazy"
+                decoding="async"
               >
-            </a>
-            <figcaption>The first assembled badge, with a caliper for scale.</figcaption>
-          </figure>
-
-          <div class="wrap">
-            <dl class="specs" aria-label="Aether development metrics">
-              <div>
-                <dt>₹<span data-count="4433">4,433</span></dt>
-                <dd>Core badge parts</dd>
-              </div>
-              <div>
-                <dt><span data-count="142">142</span> of 142</dt>
-                <dd>Companion app tests passing</dd>
-              </div>
-              <div>
-                <dt><span data-count="51.14" data-decimals="2">51.14</span></dt>
-                <dd>Forecast MAE at +24 hours, in µg/m³</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="phones wrap-wide" aria-label="Aether companion app screens">
-            <a href="#lb-aether-pair" class="phone-card" aria-label="Enlarge: Aether app pairing screen">
-              <span class="iphone">
-                <span class="iphone-screen">
-                  <img src="assets/aether_assets/app-pairing.webp" alt="Aether app pairing screen: Meet Aether, Air you can act on, a disconnected badge, a Pair badge button, and a Private by design note saying there is no account and no cloud history" width="393" height="852" loading="lazy">
-                </span>
-                <span class="iphone-island" aria-hidden="true"></span>
-              </span>
-              <span class="phone-caption">Pair the badge. No account, no cloud history.</span>
-            </a>
-            <a href="#lb-aether-now" class="phone-card" aria-label="Enlarge: Aether app Now screen">
-              <span class="iphone">
-                <span class="iphone-screen">
-                  <img src="assets/aether_assets/app-now.webp" alt="Aether app Now screen in demo mode with sample data: PM2.5 of 78 µg/m³ in the Moderate band, advice to limit exposure, shift dose at 64% of a 192 µg·h/m³ reference budget, and 138 µg/m³ expected in the next two hours" width="393" height="852" loading="lazy">
-                </span>
-                <span class="iphone-island" aria-hidden="true"></span>
-              </span>
-              <span class="phone-caption">Live reading and shift dose.</span>
-            </a>
-            <a href="#lb-aether-forecast" class="phone-card" aria-label="Enlarge: Aether app Forecast screen">
-              <span class="iphone">
-                <span class="iphone-screen">
-                  <img src="assets/aether_assets/app-forecast.webp" alt="Aether app Forecast screen in demo mode with sample forecast data: mask-hour tiles for now, +1 h and +6 h, and a 72-hour outlook chart for Delhi-NCR with a shaded error band" width="393" height="852" loading="lazy">
-                </span>
-                <span class="iphone-island" aria-hidden="true"></span>
-              </span>
-              <span class="phone-caption">Mask hours and a 72-hour outlook.</span>
-            </a>
-          </div>
-          <p class="wrap note">A phone adds a 72-hour pollution forecast. App screens are shown in demo mode with sample data.</p>
-
-          <div class="wrap">
-            <p class="award-line">Selected for vivo Ignite 2026: Achiever 30, Edition 4.</p>
-            <p class="sheet-cta">
-              <button class="plus-link" type="button" data-sheet-open="sheet-aether" aria-haspopup="dialog">How Aether works</button>
-            </p>
-          </div>
-
-          <dialog class="sheet theme-light" id="sheet-aether" aria-labelledby="sheet-aether-title">
-            <div class="sheet-panel">
-            <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-            <p class="eyebrow eyebrow-aether">Aether Smart Badge</p>
-            <h2 class="sheet-title" id="sheet-aether-title">Air you can act on.</h2>
-            <p class="sheet-lead">
-              A wearable PM2.5 monitor for outdoor workers. It measures the air a person actually
-              breathes, keeps a running dose for the shift, and warns the wearer with a haptic buzz.
-              A phone adds a 72-hour pollution forecast.
-            </p>
-            <p class="body-text body-lead">
-              An ESP32-C3, an SPS30 particle sensor and a BME280 sit in a 3D-printed enclosure. The
-              badge’s own display shows the air-quality band, live PM2.5, running shift dose,
-              temperature and humidity, with no phone required.
-            </p>
-          <div class="sheet-grid">
-            <div>
-              <h3 class="minor-head">The forecast</h3>
-              <p>
-                The system covers data ingestion and gridding, a Fourier Neural Operator model, a FastAPI
-                forecast server, the companion PWA and the ESP32-C3 firmware. I froze the evaluation rules
-                (splits, metrics, baselines, failure criteria) before training, and an overfit sanity gate
-                converged to a loss of 0.000969 before any full run.
-              </p>
-              <p>
-                The deployable gradient-boosted model clears the +24-hour gate on an untouched test winter
-                (51.14 MAE and 84.62&nbsp;µg/m³ RMSE, against persistence at 51.86 and 99.46) and is the
-                forecast the demo uses.
-              </p>
-              <p>
-                The retrained residual Fourier Neural Operator, with 24-step rollouts, is a partial
-                success: it beats persistence and climatology at +6, +48 and +72 hours, but not at +24
-                (61.82 MAE against persistence at 58.15). The next model change is a trained
-                origin-observation channel.
-              </p>
             </div>
-            <div>
-              <h3 class="minor-head">Still open</h3>
-              <p>
-                The sensor hasn’t been calibrated against a reference monitor yet, so dose is a
-                relative measure for now. The forecast in the demo is a labelled historical hindcast,
-                not live data, and no badge has run a full shift on a worker. Calibration and a small
-                field pilot come next.
-              </p>
-              <p>
-                The companion app is an installable PWA, also packaged for Android, and its FastAPI
-                server passes its 15 API tests. Bluetooth and serial transport between badge and app,
-                and ONNX export of the model, are scoped follow-up work.
-              </p>
-              <p>
-                It is private by design: no accounts and no server-side location storage, and every
-                statistic the app shows cites a dated source.
-              </p>
-            </div>
-          </div>
-            <p class="stack">Built with ESP32-C3, C++, Bluetooth Low Energy, Python, FastAPI, a PWA, CadQuery and 3D printing.</p>
-            </div>
-          </dialog>
-        </section>
-
-        <!-- High-Performance LBM on GPU -->
-        <section class="chapter theme-dark" id="lbm" aria-labelledby="lbm-title">
-          <header class="chapter-head wrap" data-reveal>
-            <p class="eyebrow eyebrow-flow">High-Performance LBM on GPU</p>
-            <h2 class="headline" id="lbm-title">Fluids at GPU speed.</h2>
-            <p class="sub">
-              A lattice Boltzmann fluid solver for 2D and 3D flow, written in Python and CUDA C++.
-            </p>
-            <p class="chapter-links">
-              <a class="more" href="https://shauryaattreya37.github.io/High-Performance-LBM-On-GPU-//">See the physics, GPU optimisations and validation</a>
-            </p>
-          </header>
-
-          <figure class="flow-figure wrap-wide">
-            <canvas class="flow-canvas" data-fluid="cylinder" aria-hidden="true"></canvas>
-            <figcaption>
-              Flow past a cylinder at a Reynolds number of about <span data-fluid-re>100</span>, computed
-              live in your browser with the same D2Q9 method as the flow at the top of the page. Vortices
-              shed from alternate sides and form a Kármán street. The real solver runs on CUDA.
+            <figcaption class="caption">
+              The first assembled badge, beside a caliper for scale. On screen: PM2.5 45 µg/m³, shift dose
+              112.6 µg·h/m³, 31 °C, 62% relative humidity.
             </figcaption>
           </figure>
-
-          <div class="wrap">
-            <p class="stack">Built with Python, CUDA C++ and the lattice Boltzmann method.</p>
-          </div>
-        </section>
-
-        <!-- RSNA -->
-        <section class="chapter theme-light" id="rsna" aria-labelledby="rsna-title">
-          <header class="chapter-head wrap" data-reveal>
-            <p class="eyebrow">RSNA Knee MRI Abnormality Detection</p>
-            <h2 class="headline" id="rsna-title">Twelve knee conditions. 58 expert labels.</h2>
-            <p class="sub">
-              Only 58 of 4,407 knee MRI studies had expert labels, so the radiology reports taught the
-              model the rest.
-            </p>
-            <p class="chapter-links">
-              <a class="more" href="https://shauryaattreya37.github.io/rsna-knee-mri/">Explore the RSNA project</a>
-            </p>
-          </header>
-
-          <div class="wrap">
-            <dl class="specs" aria-label="RSNA development metrics">
-              <div>
-                <dt><span data-count="0.7835" data-decimals="4">0.7835</span></dt>
-                <dd>Pooled out-of-fold macro AUC</dd>
-              </div>
-              <div>
-                <dt>+<span data-count="0.0973" data-decimals="4">0.0973</span></dt>
-                <dd>AUC gained over the first version</dd>
-              </div>
-              <div>
-                <dt><span data-count="819078">819,078</span></dt>
-                <dd>Training DICOMs audited</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="strip" aria-label="RSNA notebook and model screenshots">
-            <a class="shot" href="#lb-rsna-2">
-              <img src="assets/rsna_assets/2.webp" alt="Jupyter notebook output of 8 knee MRI sagittal slices aspect-fitted" width="1919" height="921" loading="lazy">
-              <span>Cached series slices, aspect-fitted</span>
-            </a>
-            <a class="shot" href="#lb-rsna-4">
-              <img src="assets/rsna_assets/4.webp" alt="Jupyter notebook plots of loss convergence, binary accuracy, and macro AUC progression" width="1920" height="919" loading="lazy">
-              <span>Overfit gate: loss, accuracy and macro AUC</span>
-            </a>
-            <a class="shot" href="#lb-rsna-1">
-              <img src="assets/rsna_assets/1.webp" alt="Jupyter notebook cell inspecting tensor shapes and setting overfit gate requirements" width="1920" height="911" loading="lazy">
-              <span>Study cache inspection and gate criteria</span>
-            </a>
-            <a class="shot" href="#lb-rsna-3">
-              <img src="assets/rsna_assets/3.webp" alt="Jupyter notebook training logs from epoch 1 to epoch 160 showing convergence" width="1921" height="920" loading="lazy">
-              <span>160-epoch memorization run</span>
-            </a>
-            <a class="shot" href="#lb-rsna-5">
-              <img src="assets/rsna_assets/5.webp" alt="Plots of gold fine-tuning loss and held-out gold macro AUC across epochs" width="1275" height="392" loading="lazy">
-              <span>Gold fine-tuning loss and held-out macro AUC</span>
-            </a>
-          </div>
-
-          <div class="wrap">
-            <p class="sheet-cta">
-              <button class="plus-link" type="button" data-sheet-open="sheet-rsna" aria-haspopup="dialog">How it was trained and validated</button>
-            </p>
-          </div>
-
-          <dialog class="sheet theme-light" id="sheet-rsna" aria-labelledby="sheet-rsna-title">
-            <div class="sheet-panel">
-              <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-              <p class="eyebrow">RSNA Knee MRI Abnormality Detection</p>
-              <h2 class="sheet-title" id="sheet-rsna-title">Twelve knee conditions. 58 expert labels.</h2>
-              <p class="sheet-lead">
-                A system that predicts twelve knee abnormalities from multi-series MRI. Of 4,407 studies,
-                only 58 had expert labels, so I turned multilingual radiology reports into soft labels
-                for the other 4,349 and trained a 2.5D vision transformer (DINOv2) across sagittal, coronal
-                and axial views.
-              </p>
-              <p class="body-text">
-                With the imaging architecture held fixed, a stronger three-source report-label ensemble
-                improved every validation fold. Its label AUC was 0.8956 on the common 57-study expert
-                subset, while five-fold mean imaging AUC rose from 0.7239 to 0.8125. The 0.7835 figure is
-                the strict pooled out-of-fold result across all 58 expert-labelled studies.
-              </p>
-              <p class="body-text">
-                Validation uses a leakage-safe, study-level five-fold cross-validation protocol across
-                heterogeneous scanners and protocols. A competition leaderboard result is still pending,
-                and this is a research system, not a clinical diagnostic tool.
-              </p>
-              <p class="stack">Built with PyTorch, DINOv2, DICOM tooling, weak supervision and five-fold validation.</p>
-            </div>
-          </dialog>
-        </section>
-
-        <!-- Physiverse -->
-        <section class="chapter theme-dark" id="physiverse" aria-labelledby="physiverse-title">
-          <header class="chapter-head wrap" data-reveal>
-            <p class="eyebrow">Physiverse</p>
-            <h2 class="headline" id="physiverse-title">A physics lab in a browser tab.</h2>
-            <p class="sub">
-              Forty interactive simulations, from engines to quantum tunnelling, that you change and
-              watch respond.
-            </p>
-            <p class="chapter-links">
-              <a class="more" href="https://www.physiverse.org/">Open Physiverse</a>
-            </p>
-          </header>
-
-          <div class="wrap">
-            <dl class="specs" aria-label="Physiverse platform metrics">
-              <div>
-                <dt><span data-count="40">40</span></dt>
-                <dd>Interactive simulations</dd>
-              </div>
-              <div>
-                <dt><span data-count="8">8</span></dt>
-                <dd>Subject areas</dd>
-              </div>
-              <div>
-                <dt><span data-count="3">3</span></dt>
-                <dd>Numerical solvers: RK4, adaptive RK45 and Yoshida</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="chaos" data-chaos>
-            <div class="chaos-stage">
-              <canvas
-                class="chaos-canvas"
-                role="img"
-                aria-label="Four hundred double pendulums released a billionth of a radian apart. As you scroll they swing together as one, then spread into a fan of colour."
-              ></canvas>
-              <ol class="chaos-lines">
-                <li data-chaos-line>Four hundred pendulums.</li>
-                <li data-chaos-line>Each released a billionth of a radian from the next.</li>
-                <li data-chaos-line>Same equations. Same solver. Same time step.</li>
-                <li data-chaos-line><span class="chaos-punch">Then, chaos.</span></li>
-              </ol>
-              <dl class="chaos-readout">
-                <div><dt>Time</dt><dd data-chaos-time>0.0 s</dd></div>
-                <div><dt>Spread</dt><dd data-chaos-spread>1.2 × 10⁻⁷ rad</dd></div>
-                <div><dt>Energy error</dt><dd data-chaos-energy>0.0000%</dd></div>
-              </dl>
-            </div>
-          </div>
-
-          <div class="wrap">
-            <p class="chaos-note">
-              Double pendulums computed live in your browser with RK4, one of the solvers in Physiverse.
-              Scrolling moves time forward; scroll back to rewind it.
-            </p>
-          </div>
-
-          <div class="orbit-demo wrap" data-orbits>
-            <div class="orbit-intro">
-              <h3 class="minor-head">Why the solver matters.</h3>
-              <p>
-                The same orbit, with the same time step, integrated three ways. The dashed ellipse is
-                the exact path. Explicit Euler is here for contrast; the other two are methods Physiverse uses.
-              </p>
-              <button class="pill-button" type="button" data-orbit-restart>Restart orbits</button>
-            </div>
-            <div class="orbits">
-              <figure class="orbit" data-orbit="euler">
-                <canvas aria-hidden="true"></canvas>
-                <figcaption><strong>Explicit Euler</strong><span data-readout>Energy error 0%</span></figcaption>
-              </figure>
-              <figure class="orbit" data-orbit="rk4">
-                <canvas aria-hidden="true"></canvas>
-                <figcaption><strong>Runge–Kutta 4</strong><span data-readout>Energy error 0%</span></figcaption>
-              </figure>
-              <figure class="orbit" data-orbit="yoshida">
-                <canvas aria-hidden="true"></canvas>
-                <figcaption><strong>Yoshida, symplectic</strong><span data-readout>Energy error 0%</span></figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="wrap">
-            <p class="sheet-cta">
-              <button class="plus-link" type="button" data-sheet-open="sheet-physiverse" aria-haspopup="dialog">What’s inside Physiverse</button>
-            </p>
-          </div>
-
-          <dialog class="sheet theme-dark" id="sheet-physiverse" aria-labelledby="sheet-physiverse-title">
-            <div class="sheet-panel">
-              <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-              <p class="eyebrow">Physiverse</p>
-              <h2 class="sheet-title" id="sheet-physiverse-title">A physics lab in a browser tab.</h2>
-              <p class="sheet-lead">
-                Forty interactive simulations across mechanics, fluids, electromagnetism, optics,
-                thermodynamics, waves, quantum mechanics and introductory machine learning, with live
-                measurements, graphs, guided experiments and data export.
-              </p>
-              <p class="body-text">
-                It runs on a visual-first simulation engine built for real-time numerical computation in the
-                browser. Its UI modules map the mathematics onto moving models, with live parameter sweeps
-                and state-space views, so the theory and the experiment sit side by side.
-              </p>
-              <p class="sheet-links"><a class="more" href="https://www.physiverse.org/">Open Physiverse</a></p>
-              <p class="stack">Built with JavaScript, Canvas and WebGL, RK4, adaptive RK45 and Yoshida integration.</p>
-            </div>
-          </dialog>
-        </section>
-
-        <!-- More work -->
-        <section class="chapter theme-mist" id="more" aria-labelledby="more-title">
-          <header class="chapter-head wrap-wide" data-reveal>
-            <h2 class="headline" id="more-title">More work.</h2>
-          </header>
-          <div class="tiles wrap-wide">
-            <article class="tile tile-feature">
-              <div class="tile-copy">
-                <p class="tile-meta">Internship, July 2026 to present</p>
-                <h3 class="tile-title"><a href="https://github.com/OpenGraphAI/opengraph-ai">OpenGraph AI</a></h3>
-                <p class="tile-lead">
-                  Knowledge graphs from tables, text, images, audio and video, built for AI agents to query.
-                  I designed and built its website, end to end.
-                </p>
-                <p class="chapter-links">
-                  <a class="more" href="https://opengraphai.io">Visit opengraphai.io</a>
-                </p>
-                <p class="sheet-cta">
-                  <button class="plus-link" type="button" data-sheet-open="sheet-opengraph" aria-haspopup="dialog">What I worked on</button>
-                </p>
-              </div>
-              <figure class="tile-visual">
-                <canvas data-graph aria-hidden="true"></canvas>
-                <figcaption>Drag a node. The layout is a spring and charge simulation.</figcaption>
-              </figure>
-            </article>
-            <article class="tile tile-row">
-              <div>
-                <p class="tile-meta">Ongoing</p>
-                <h3 class="tile-title">AI-driven multi-physics simulation platform</h3>
-              </div>
-              <div>
-                <p class="tile-lead">PINNs for structural mechanics, without a mesh.</p>
-                <p class="sheet-cta">
-                  <button class="plus-link" type="button" data-sheet-open="sheet-multiphysics" aria-haspopup="dialog">More about it</button>
-                </p>
-              </div>
-            </article>
-            <article class="tile tile-row">
-              <div>
-                <p class="tile-meta">Completed</p>
-                <h3 class="tile-title">AI assessment and marking engine for educators</h3>
-              </div>
-              <div>
-                <p class="tile-lead">Grades open-ended answers against a teacher’s rubric.</p>
-                <p class="sheet-cta">
-                  <button class="plus-link" type="button" data-sheet-open="sheet-marking" aria-haspopup="dialog">More about it</button>
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <dialog class="sheet theme-light" id="sheet-opengraph" aria-labelledby="sheet-opengraph-title">
-            <div class="sheet-panel">
-              <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-              <p class="eyebrow">Internship, July 2026 to present</p>
-              <h2 class="sheet-title" id="sheet-opengraph-title">OpenGraph AI</h2>
-              <p class="sheet-lead">Knowledge graphs from tables, text, images, audio and video, built for AI agents to query.</p>
-              <p class="body-text">
-                I’m a frontend designer and AI engineer on this open-source platform. I designed and built
-                its public website, <a href="https://opengraphai.io">opengraphai.io</a>, end to end: the story,
-                an interactive graph-exploration playground, a guided pipeline walkthrough, and product and
-                use-case pages, with Supabase-backed sign-in and graph export. Four of my pull requests are
-                merged into
-                <a href="https://github.com/OpenGraphAI/opengraph_better_frontend">opengraph_better_frontend</a>.
-              </p>
-              <p class="body-text">
-                I also contributed to the MCP tooling for <code>opengraph-image</code>, the project’s first
-                release. Its five tools (<code>build_graph</code>, <code>query_graph</code>,
-                <code>get_image_entities</code>, <code>list_images</code>, <code>graph_summary</code>) let any
-                MCP-compatible agent, such as Claude Code, Claude Desktop or Cursor, build and query an
-                image-derived knowledge graph. My merged fixes request extractions as structured output and
-                stop library imports from loading <code>.env</code> files.
-              </p>
-              <p class="sheet-links"><a class="more" href="https://github.com/OpenGraphAI/opengraph-ai">OpenGraph AI on GitHub</a></p>
-              <p class="stack">Built with React 19, TypeScript, Vite, TanStack Router, Start and Query, Tailwind CSS, shadcn/ui, Framer Motion, Supabase, Python and MCP.</p>
-            </div>
-          </dialog>
-
-          <dialog class="sheet theme-light" id="sheet-multiphysics" aria-labelledby="sheet-multiphysics-title">
-            <div class="sheet-panel">
-              <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-              <p class="eyebrow">Ongoing</p>
-              <h2 class="sheet-title" id="sheet-multiphysics-title">AI-driven multi-physics simulation platform</h2>
-              <p class="sheet-lead">PINNs for structural mechanics, without a mesh.</p>
-              <p class="body-text">
-                A GPU-accelerated scientific computing application that uses physics-informed neural
-                networks to model nonlinear structural behaviour, fracture mechanics and stress–strain
-                distributions. Boundary value problems are solved by minimising a neural network loss in
-                PyTorch and JAX, avoiding mesh generation, behind a web interface for engineering researchers.
-              </p>
-              <p class="stack">Built with Python, JAX, PyTorch and GPU acceleration.</p>
-            </div>
-          </dialog>
-
-          <dialog class="sheet theme-light" id="sheet-marking" aria-labelledby="sheet-marking-title">
-            <div class="sheet-panel">
-              <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-              <p class="eyebrow">Completed</p>
-              <h2 class="sheet-title" id="sheet-marking-title">AI assessment and marking engine for educators</h2>
-              <p class="sheet-lead">Grades open-ended answers against a teacher’s rubric.</p>
-              <p class="body-text">
-                An LLM evaluation pipeline that marks open-ended student responses against rubrics and
-                detailed marking schemes. Semantic similarity checks and deterministic validation gates
-                guard against hallucinated scores, and modular API endpoints let it plug into existing
-                school assessment and grading software.
-              </p>
-              <p class="stack">Built with Python, large language models, NLP and REST APIs.</p>
-            </div>
-          </dialog>
-        </section>
-      </div>
-
-      <!-- Open source -->
-      <section class="chapter theme-dark" id="open-source" aria-labelledby="open-source-title">
-        <header class="chapter-head wrap" data-reveal>
-          <p class="eyebrow">Open source</p>
-          <h2 class="headline" id="open-source-title">Fixes upstream, in Julia and Python.</h2>
-          <p class="sub">
-            I contribute to open-source scientific software, mostly in the Julia ecosystem, and release my
-            research code under the MIT licence.
-          </p>
-        </header>
-
-        <div class="wrap">
-          <dl class="specs" aria-label="Open-source contribution counts">
-            <div>
-              <dt><span data-count="6">6</span></dt>
-              <dd>Merged pull requests across five repositories</dd>
-            </div>
-            <div>
-              <dt><span data-count="14">14</span></dt>
-              <dd>Pull requests under review</dd>
-            </div>
-            <div>
-              <dt><span data-count="11">11</span></dt>
-              <dd>Julia packages those reviews span</dd>
-            </div>
-          </dl>
-
-          <p class="sheet-cta">
-            <button class="plus-link" type="button" data-sheet-open="sheet-open-source" aria-haspopup="dialog">See every pull request</button>
-          </p>
         </div>
 
-        <dialog class="sheet theme-dark" id="sheet-open-source" aria-labelledby="sheet-open-source-title">
-          <div class="sheet-panel">
-          <button class="sheet-close" type="button" data-sheet-close aria-label="Close"></button>
-          <p class="eyebrow">Open source</p>
-          <h2 class="sheet-title" id="sheet-open-source-title">Fixes upstream, in Julia and Python.</h2>
-          <h3 class="list-head">Merged</h3>
-          <ul class="pr-list">
-            <li>
-              <span class="pr-name"><a href="https://github.com/JuliaArrays/StaticArrays.jl/pull/1371">StaticArrays.jl #1371</a></span>
-              <span class="pr-desc">Throw <code>DimensionMismatch</code> in <code>svd(A) \ B</code> when the row counts differ.</span>
-            </li>
-            <li>
-              <span class="pr-name"><a href="https://github.com/JuliaGeometry/Meshes.jl/pull/1488">Meshes.jl #1488</a></span>
-              <span class="pr-desc">Fix union and <code>setdiff</code> of a Box or Ball with a MultiPolygon.</span>
-            </li>
-            <li>
-              <span class="pr-name"><a href="https://github.com/JuliaEarth/CoordRefSystems.jl/pull/380">CoordRefSystems.jl #380</a></span>
-              <span class="pr-desc">Fix the EqualEarth projection round trip at latitude −90°.</span>
-            </li>
-            <li>
-              <span class="pr-name"><a href="https://github.com/kahliburke/KaimonSlate.jl/pull/95">KaimonSlate.jl #95</a></span>
-              <span class="pr-desc">Replace emoji UI glyphs with Lucide SVG icons and tidy the toolbars.</span>
-            </li>
-            <li>
-              <span class="pr-name"><a href="https://github.com/OpenGraphAI/opengraph-ai/pull/127">opengraph-ai #127</a> and <a href="https://github.com/OpenGraphAI/opengraph-ai/pull/128">#128</a></span>
-              <span class="pr-desc">Structured-output extraction and import-time <code>.env</code> loading fixes, from the internship.</span>
-            </li>
-          </ul>
+        <ul class="stats" aria-label="Forecast results">
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">51.14</p>
+            <p>µg/m³ MAE at +24 hours for the gradient-boosted model, against 51.86 for persistence on an untouched test winter.</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">84.62</p>
+            <p>µg/m³ RMSE at +24 hours, against 99.46 for persistence.</p>
+          </li>
+        </ul>
 
-          <div class="columns columns-tight">
-            <div>
-              <h3 class="minor-head">Under review</h3>
-              <p>
-                14 open pull requests across 11 Julia packages, including Flux.jl (a mixed-precision training
-                guide), LinearAlgebra.jl, Symbolics.jl, KernelAbstractions.jl, StaticArrays.jl, Unitful.jl,
-                DoubleFloats.jl, CategoricalArrays.jl and oneAPI.jl.
-              </p>
-            </div>
-            <div>
-              <h3 class="minor-head">Released</h3>
-              <p>
-                SIFKit, a finite-element solver for stress-intensity factors, and the WilliamsVarPro code,
-                both under the MIT licence on
-                <a href="https://doi.org/10.5281/zenodo.24737971">Zenodo</a>. I also reported two labelling
-                inconsistencies in the CrackMNIST v2.0.0 dataset to its authors.
-              </p>
-            </div>
-          </div>
-          </div>
-        </dialog>
+        <div class="bento bento-2">
+          <article class="tile tile-text" data-reveal data-spotlight>
+            <h3>The forecast</h3>
+            <p>
+              I froze the evaluation rules (splits, metrics, baselines, failure criteria) before training.
+              The gradient-boosted model is the forecast the demo uses. The residual Fourier Neural
+              Operator beats persistence and climatology at +6, +48 and +72 hours, but not at +24 (61.82
+              against 58.15 µg/m³ MAE).
+            </p>
+            <p>No accounts and no server-side location storage. Every statistic the app shows cites a dated source.</p>
+          </article>
+          <article class="tile tile-text" data-reveal data-spotlight>
+            <h3>Still open</h3>
+            <p>
+              The sensor hasn’t been calibrated against a reference monitor, so the dose is a relative
+              measure for now. The forecast in the demo is a labelled historical hindcast, not live data,
+              and no badge has run a full shift on a worker. Calibration and a small field pilot come next.
+              Bluetooth and serial transport between badge and app, and ONNX export of the model, are
+              scoped but not built.
+            </p>
+          </article>
+        </div>
+
+        <footer class="chapter-foot" data-reveal>
+          <p class="award">Selected for vivo Ignite 2026, Achiever 30, Edition 4.</p>
+          <p class="actions"><a class="btn btn-primary" href="https://shauryaattreya37.github.io/aether-showcase/">See the Aether project site</a></p>
+          <p class="built">Built with ESP32-C3 and C++, Bluetooth Low Energy, Python and FastAPI, a PWA, CadQuery and 3D printing.</p>
+        </footer>
       </section>
 
-      <!-- Toolkit -->
-      <section class="chapter theme-light" id="skills" aria-labelledby="skills-title">
-        <header class="chapter-head wrap" data-reveal>
-          <h2 class="headline" id="skills-title">Toolkit.</h2>
+      <!-- Lattice Boltzmann on GPU -->
+      <section class="chapter chapter-lbm" id="lbm" aria-labelledby="lbm-title">
+        <header class="chapter-head head-left">
+          <p class="eyebrow">Lattice Boltzmann</p>
+          <h2 id="lbm-title" data-reveal="words">A fluid solver in CUDA C++.</h2>
+          <p class="lead" data-reveal>
+            It handles 2D and 3D flow and is written in Python and CUDA C++. The flow below runs the same
+            D2Q9 method in JavaScript on your device, so it is far slower than the real solver.
+          </p>
         </header>
-        <dl class="spec-table wrap">
-          <div class="spec-row">
-            <dt>Languages</dt>
-            <dd>Python, Julia, TypeScript, JavaScript, C and C++ (including embedded), CUDA C++</dd>
+
+        <figure class="fig-flow fig-bleed" data-reveal>
+          <canvas class="flow-canvas" id="cylinder-flow" data-fluid="cylinder" aria-hidden="true"></canvas>
+          <figcaption class="caption">
+            Flow past a cylinder at Reynolds number ≈ <output data-telemetry="re" for="cylinder-flow">100</output>,
+            computed live on your device with the D2Q9 lattice Boltzmann method. Vortices shed from
+            alternate sides and form a Kármán vortex street.
+          </figcaption>
+          <dl class="telemetry flow-readout" aria-label="Live solver readout">
+            <div><dt>Grid</dt><dd><output data-telemetry="grid" for="cylinder-flow">–</output></dd></div>
+            <div><dt>Step</dt><dd><output data-telemetry="step" for="cylinder-flow">0</output></dd></div>
+            <div><dt>Million lattice updates/s, this device</dt><dd><output data-telemetry="mlups" for="cylinder-flow">–</output></dd></div>
+          </dl>
+        </figure>
+
+
+        <footer class="chapter-foot" data-reveal>
+          <p class="actions"><a class="btn btn-primary" href="https://shauryaattreya37.github.io/High-Performance-LBM-On-GPU-//">Read about the physics and validation</a></p>
+        </footer>
+      </section>
+
+      <!-- RSNA knee MRI -->
+      <section class="chapter chapter-rsna" id="rsna" aria-labelledby="rsna-title">
+        <header class="chapter-head head-left">
+          <p class="eyebrow">Knee MRI</p>
+          <h2 id="rsna-title" data-reveal="words">58 expert labels. 4,349 radiology reports. One model.</h2>
+          <p class="lead" data-reveal>
+            The task is to predict twelve knee abnormalities from multi-series MRI. Of 4,407 studies, only
+            58 had expert labels. <strong>I turned multilingual radiology reports into soft labels for the
+            other 4,349</strong> and trained a 2.5D vision transformer (DINOv2) across sagittal, coronal and
+            axial views.
+          </p>
+        </header>
+
+        <div class="rsna-grid">
+          <figure class="showcase fig-chart" data-reveal data-spotlight>
+            <svg class="chart-landscape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="100%" role="img" aria-labelledby="rsna-fig5-title rsna-fig5-desc" font-size="17" style="display:block;width:100%;height:auto;font-variant-numeric:tabular-nums">
+            <title id="rsna-fig5-title">Macro AUC before and after the report-label ensemble</title>
+            <desc id="rsna-fig5-desc">With the imaging model held fixed, five-fold mean imaging macro AUC rose from 0.7239 before the three-source report-label ensemble to 0.8125 after it. The strict pooled out-of-fold macro AUC across all 58 expert-labelled studies is 0.7835. Chance is 0.5. The axis runs from 0.5 to 1.0.</desc>
+            <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.45">
+              <path d="M80 28V316"/>
+              <path d="M74 28H80M74 85.6H80M74 143.2H80M74 200.8H80M74 258.4H80"/>
+            </g>
+            <g fill="currentColor" text-anchor="end" opacity="0.7">
+              <text x="68" y="34">1.0</text>
+              <text x="68" y="91.6">0.9</text>
+              <text x="68" y="149.2">0.8</text>
+              <text x="68" y="206.8">0.7</text>
+              <text x="68" y="264.4">0.6</text>
+              <text x="68" y="322">0.5</text>
+            </g>
+            <text transform="translate(18 172) rotate(-90)" text-anchor="middle" fill="currentColor" opacity="0.7">Macro AUC</text>
+            <path d="M80 316H340" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+            <text x="350" y="322" fill="currentColor" opacity="0.7">0.5 chance</text>
+            <path d="M80 152.7H200M220 152.7H340" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" opacity="0.75"/>
+            <text x="350" y="158.7" fill="currentColor">0.7835 pooled out-of-fold,</text>
+            <text x="350" y="180" fill="currentColor" opacity="0.7">all 58 expert-labelled studies</text>
+            <path d="M210 180V143" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--load, currentColor)"/>
+            <g>
+              <title>Before the ensemble: 0.7239</title>
+              <circle cx="210" cy="187" r="16" fill="transparent"/>
+              <circle cx="210" cy="187" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+            </g>
+            <g>
+              <title>After the ensemble: 0.8125</title>
+              <circle cx="210" cy="136" r="16" fill="transparent"/>
+              <circle cx="210" cy="136" r="7" style="fill:var(--load, currentColor)"/>
+            </g>
+            <text x="226" y="142" fill="currentColor" font-weight="600">after 0.8125</text>
+            <text x="226" y="193" fill="currentColor">before 0.7239</text>
+            <text x="210" y="348" text-anchor="middle" fill="currentColor" opacity="0.7">Five-fold mean, imaging model</text>
+          </svg>
+          <svg class="chart-portrait" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 350" width="100%" role="img" aria-labelledby="rsna-fig5p-title rsna-fig5p-desc" font-size="14" style="display:block;width:100%;height:auto;font-variant-numeric:tabular-nums">
+            <title id="rsna-fig5p-title">Macro AUC before and after the report-label ensemble</title>
+            <desc id="rsna-fig5p-desc">With the imaging model held fixed, five-fold mean imaging macro AUC rose from 0.7239 before the three-source report-label ensemble to 0.8125 after it. The strict pooled out-of-fold macro AUC across all 58 expert-labelled studies is 0.7835. Chance is 0.5. The axis runs from 0.5 to 1.0.</desc>
+            <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.45">
+              <path d="M52 20V300"/>
+              <path d="M47 20H52M47 76H52M47 132H52M47 188H52M47 244H52"/>
+            </g>
+            <g fill="currentColor" text-anchor="end" opacity="0.7">
+              <text x="43" y="25">1.0</text>
+              <text x="43" y="81">0.9</text>
+              <text x="43" y="137">0.8</text>
+              <text x="43" y="193">0.7</text>
+              <text x="43" y="249">0.6</text>
+              <text x="43" y="305">0.5</text>
+            </g>
+            <text transform="translate(12 160) rotate(-90)" text-anchor="middle" fill="currentColor" opacity="0.7">Macro AUC</text>
+            <path d="M52 300H350" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+            <text x="350" y="293" text-anchor="end" fill="currentColor" opacity="0.7">0.5 chance</text>
+            <path d="M52 141.2H100M120 141.2H350" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5" opacity="0.75"/>
+            <path d="M346 88V136" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+            <text x="350" y="62" text-anchor="end" fill="currentColor">0.7835 pooled out-of-fold,</text>
+            <text x="350" y="80" text-anchor="end" fill="currentColor" opacity="0.7">all 58 expert-labelled studies</text>
+            <path d="M110 168V132" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--load, currentColor)"/>
+            <g>
+              <title>Before the ensemble: 0.7239</title>
+              <circle cx="110" cy="174.6" r="16" fill="transparent"/>
+              <circle cx="110" cy="174.6" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </g>
+            <g>
+              <title>After the ensemble: 0.8125</title>
+              <circle cx="110" cy="125" r="16" fill="transparent"/>
+              <circle cx="110" cy="125" r="6.5" style="fill:var(--load, currentColor)"/>
+            </g>
+            <text x="125" y="130" font-size="15" fill="currentColor" font-weight="600">after 0.8125</text>
+            <text x="125" y="180" font-size="15" fill="currentColor">before 0.7239</text>
+            <text x="52" y="330" fill="currentColor" opacity="0.7">Five-fold mean, imaging model</text>
+          </svg>
+            <figcaption class="caption">
+              Macro AUC with the imaging model held fixed, before and after the three-source report-label
+              ensemble. The report labels themselves score 0.8956 AUC on the 57-study expert subset.
+            </figcaption>
+          </figure>
+          <div class="tile stat stat-hero" data-reveal data-spotlight>
+            <p class="stat-num is-signature">0.7239 → 0.8125</p>
+            <p>Five-fold mean macro AUC, before and after the report-label ensemble. Strict pooled out-of-fold result across all 58 expert-labelled studies: 0.7835.</p>
           </div>
-          <div class="spec-row">
-            <dt>Scientific ML</dt>
-            <dd>PyTorch, JAX, scikit-learn, DeepXDE, DINOv2 and vision transformers, Fourier neural operators, physics-informed neural networks, gradient-boosted trees, LangChain, LLM agent systems</dd>
+        </div>
+
+        <footer class="chapter-foot" data-reveal>
+          <p class="aside-line">
+            Validation uses a leakage-safe, study-level five-fold cross-validation protocol across mixed
+            scanners and protocols, and I audited all 819,078 training DICOMs. The competition leaderboard
+            result is still pending. This is a research system, not a clinical diagnostic tool.
+          </p>
+          <p class="actions"><a class="btn btn-primary" href="https://shauryaattreya37.github.io/rsna-knee-mri/">Open the project page</a></p>
+        </footer>
+      </section>
+
+      <!-- Physiverse: chaos fan, then orbits -->
+      <section class="chapter chapter-physiverse" id="physiverse" aria-labelledby="physiverse-title">
+        <header class="chapter-head">
+          <p class="eyebrow">Physiverse</p>
+          <h2 id="physiverse-title" data-reveal="words">A physics lab in a browser tab.</h2>
+          <p class="lead" data-reveal>
+            Forty interactive simulations across mechanics, fluids, electromagnetism, optics,
+            thermodynamics, waves, quantum mechanics and introductory machine learning. Change a parameter
+            and the model and its graphs update with it; some show state-space views. You can follow guided
+            experiments and export the data.
+          </p>
+        </header>
+
+        <div class="chaos" data-chaos>
+          <div class="chaos-stage">
+            <canvas
+              class="chaos-canvas"
+              role="img"
+              aria-label="Four hundred double pendulums released a billionth of a radian apart. As you scroll they swing together as one, then spread apart."
+            ></canvas>
+            <ol class="chaos-lines">
+              <li data-chaos-line>Four hundred double pendulums.</li>
+              <li data-chaos-line>Each released a billionth of a radian from the next.</li>
+              <li data-chaos-line>Every one integrated with RK4 at the same time step.</li>
+              <li data-chaos-line>Sixteen seconds later, they are radians apart.</li>
+            </ol>
+            <dl class="telemetry chaos-readout" aria-label="Live solver readout">
+              <div><dt>Time</dt><dd data-chaos-time>0.0 s</dd></div>
+              <div><dt>Spread</dt><dd data-chaos-spread>1.2 × 10⁻⁷ rad</dd></div>
+              <div><dt>Max energy error</dt><dd data-chaos-energy>0.0000%</dd></div>
+              <div><dt>Pendulums</dt><dd>400</dd></div>
+              <div><dt>Δt</dt><dd>5 ms</dd></div>
+            </dl>
           </div>
-          <div class="spec-row">
-            <dt>Simulation and numerics</dt>
-            <dd>Finite element method, fracture and computational mechanics, structural analysis, CFD (2D Navier–Stokes, lattice Boltzmann), FEniCSx, variable projection, Gauss–Newton, NumPy and SciPy, numerical integrators (RK4, RK45, Yoshida), digital image correlation, DICOM, GPU computing</dd>
+        </div>
+        <p class="caption caption-center">
+          400 double pendulums, both arms started at 2.0 rad, neighbours 10⁻⁹ rad apart, integrated with
+          RK4 at Δt = 5 ms, computed live on your device. Scrolling moves time from 0 to 16 s, and
+          scrolling back rewinds it.
+        </p>
+
+        <figure class="showcase orbit-demo" data-orbits data-reveal>
+          <div class="orbit-intro">
+            <h3>One orbit, one time step, three integrators.</h3>
+            <p>
+              The dashed ellipse is the exact Kepler orbit. Explicit Euler, here for contrast, gains energy
+              and leaves the frame. RK4 and Yoshida, a symplectic method, are the two Physiverse uses.
+            </p>
+            <dl class="telemetry orbit-readout" aria-label="Live energy error per integrator">
+              <div data-orbit="euler"><dt>Euler</dt><dd><output data-readout for="orbit-canvas">–</output></dd></div>
+              <div data-orbit="rk4"><dt>RK4</dt><dd><output data-readout for="orbit-canvas">–</output></dd></div>
+              <div data-orbit="yoshida"><dt>Yoshida</dt><dd><output data-readout for="orbit-canvas">–</output></dd></div>
+            </dl>
+            <button class="btn btn-ghost btn-small" type="button" data-orbit-restart>Restart the orbits</button>
+            <p class="hint">With the figure focused, <kbd>Space</kbd> pauses and <kbd>R</kbd> restarts.</p>
           </div>
-          <div class="spec-row">
-            <dt>Frontend</dt>
-            <dd>React 19, Vite, TanStack Router, Start and Query, Tailwind CSS, shadcn/ui, Framer Motion, Canvas and WebGL, PWAs</dd>
+          <canvas class="orbit-canvas" id="orbit-canvas" data-orbit-canvas role="img" aria-label="One Kepler orbit integrated with explicit Euler, Runge–Kutta 4 and Yoshida, drawn on the same axes with the exact ellipse dashed"></canvas>
+          <figcaption class="caption">
+            One Kepler orbit with eccentricity 0.6, integrated three ways with the same step (Δt = 0.04,
+            about 157 steps per orbit, units with GM = 1 and a = 1). Dashed: the exact ellipse.
+          </figcaption>
+        </figure>
+
+        <footer class="chapter-foot" data-reveal>
+          <p class="actions"><a class="btn btn-primary" href="https://www.physiverse.org/">Open Physiverse</a></p>
+          <p class="built">Built with JavaScript, Canvas and WebGL; RK4, adaptive RK45 and Yoshida integrators.</p>
+        </footer>
+      </section>
+
+      <!-- Other work -->
+      <section class="chapter chapter-other" id="other" aria-labelledby="other-title">
+        <header class="chapter-head head-left">
+          <h2 id="other-title" data-reveal="words">Other work.</h2>
+        </header>
+        <div class="bento bento-other">
+          <article class="tile tile-text tile-feature" data-reveal data-spotlight>
+            <p class="eyebrow">Internship, July 2026 to present</p>
+            <h3>OpenGraph AI</h3>
+            <p>
+              OpenGraph AI turns tables, text, images, audio and video into knowledge graphs that AI agents
+              can query. As a frontend designer and AI engineer, I designed and built its public website,
+              opengraphai.io, end to end. It has a narrative landing page, an interactive graph-exploration
+              playground, a guided pipeline walkthrough, and product and use-case pages, with
+              Supabase-backed sign-in and graph export. Four of my pull requests are merged into
+              <a href="https://github.com/OpenGraphAI/opengraph_better_frontend"><code>opengraph_better_frontend</code></a>.
+            </p>
+            <p>
+              I also worked on the MCP tooling for <code>opengraph-image</code>, the project’s first release.
+              Its five tools let an MCP-compatible agent, such as Claude Code, Claude Desktop or Cursor, build
+              and query an image-derived knowledge graph.
+            </p>
+            <p class="actions">
+              <a class="btn btn-primary btn-small" href="https://opengraphai.io">Visit opengraphai.io</a>
+              <a class="btn btn-ghost btn-small" href="https://github.com/OpenGraphAI/opengraph-ai">See it on GitHub</a>
+            </p>
+            <p class="built">Built with React 19, TypeScript, Vite, TanStack Router, Start and Query, Tailwind CSS, Supabase, Python and MCP.</p>
+          </article>
+          <article class="tile tile-text" data-reveal data-spotlight>
+            <p class="eyebrow">In progress</p>
+            <h3>A mesh-free PINN solver</h3>
+            <p>For structural mechanics, in PyTorch and JAX.</p>
+          </article>
+          <article class="tile tile-text" data-reveal data-spotlight>
+            <p class="eyebrow">Completed</p>
+            <h3>An LLM marking engine</h3>
+            <p>It grades open-ended answers against a teacher’s rubric.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Open source -->
+      <section class="chapter chapter-oss" id="open-source" aria-labelledby="open-source-title">
+        <header class="chapter-head head-left">
+          <p class="eyebrow">Open source</p>
+          <h2 id="open-source-title" data-reveal="words">Six merged pull requests across five repositories.</h2>
+        </header>
+        <ul class="pr-list">
+          <li data-reveal data-spotlight>
+            <a href="https://github.com/JuliaArrays/StaticArrays.jl/pull/1371">StaticArrays.jl <span>#1371</span></a>
+            <p>Throw <code>DimensionMismatch</code> in <code>svd(A) \ B</code> when the row counts differ.</p>
+          </li>
+          <li data-reveal data-spotlight>
+            <a href="https://github.com/JuliaGeometry/Meshes.jl/pull/1488">Meshes.jl <span>#1488</span></a>
+            <p>Fix <code>union</code> and <code>setdiff</code> of a Box or Ball with a MultiPolygon.</p>
+          </li>
+          <li data-reveal data-spotlight>
+            <a href="https://github.com/JuliaEarth/CoordRefSystems.jl/pull/380">CoordRefSystems.jl <span>#380</span></a>
+            <p>Fix the EqualEarth projection round trip at latitude −90°.</p>
+          </li>
+          <li data-reveal data-spotlight>
+            <a href="https://github.com/kahliburke/KaimonSlate.jl/pull/95">KaimonSlate.jl <span>#95</span></a>
+            <p>Replace emoji UI glyphs with Lucide SVG icons and tidy the toolbars.</p>
+          </li>
+          <li data-reveal data-spotlight>
+            <span class="pr-pair"><a href="https://github.com/OpenGraphAI/opengraph-ai/pull/127">opengraph-ai <span>#127</span></a> <a href="https://github.com/OpenGraphAI/opengraph-ai/pull/128"><span>#128</span></a></span>
+            <p>Request extractions as structured output, and stop library imports from loading <code>.env</code> files.</p>
+          </li>
+        </ul>
+        <footer class="chapter-foot" data-reveal>
+          <p class="aside-line">
+            Fourteen more are open across eleven Julia packages, including Flux.jl (a mixed-precision
+            training guide), LinearAlgebra.jl, Symbolics.jl, KernelAbstractions.jl, Unitful.jl and
+            oneAPI.jl. I released SIFKit, a finite-element solver for stress-intensity factors, and the
+            WilliamsVarPro code, both under the MIT licence on Zenodo.
+          </p>
+          <p class="actions"><a class="btn btn-primary" href="https://github.com/ShauryaAttreya37" rel="me">See my GitHub profile</a></p>
+        </footer>
+      </section>
+
+      <!-- Next, then contact -->
+      <section class="chapter chapter-next" aria-labelledby="next-title">
+        <header class="chapter-head head-left">
+          <h2 id="next-title" data-reveal="words">What I want to work on next.</h2>
+        </header>
+        <dl class="bento bento-4 next-list">
+          <div class="tile tile-text" data-reveal data-spotlight>
+            <dt>Physics-informed surrogates</dt>
+            <dd>
+              Neural surrogates that build conservation laws into their training, and finding out when that
+              helps. CrackTwin taught me that a physics loss can’t recover information the data never
+              contained.
+            </dd>
           </div>
-          <div class="spec-row">
-            <dt>Backend and data</dt>
-            <dd>FastAPI, REST APIs, Supabase, Model Context Protocol</dd>
+          <div class="tile tile-text" data-reveal data-spotlight>
+            <dt>CFD benchmarking</dt>
+            <dd>
+              Solving 2D incompressible Navier–Stokes problems across Reynolds numbers to see where PINNs
+              converge, where they stall, and why their gradients misbehave.
+            </dd>
           </div>
-          <div class="spec-row">
-            <dt>Hardware</dt>
-            <dd>ESP32-C3, Arduino (UNO, Leonardo), Bluetooth Low Energy, sensor integration, hardware–software interfacing, CadQuery, 3D printing</dd>
+          <div class="tile tile-text" data-reveal data-spotlight>
+            <dt>Damage and microstructure</dt>
+            <dd>
+              Machine learning for damage mechanics, anisotropic material models, and how stress moves
+              through a material’s microstructure.
+            </dd>
           </div>
-          <div class="spec-row">
-            <dt>Tools</dt>
-            <dd>Git and GitHub, Linux, Jupyter, Makie, LaTeX</dd>
+          <div class="tile tile-text" data-reveal data-spotlight>
+            <dt>Automated research workflows</dt>
+            <dd>AI pipelines that pull results from technical papers, curate data and draft scientific code.</dd>
           </div>
         </dl>
       </section>
 
-      <!-- Research interests -->
-      <section class="chapter theme-mist" id="interests" aria-labelledby="interests-title">
-        <header class="chapter-head wrap" data-reveal>
-          <h2 class="headline" id="interests-title">What I want to work on next.</h2>
-        </header>
-        <div class="grid-2 wrap">
-          <div>
-            <h3 class="minor-head">Physics-informed surrogates</h3>
-            <p>
-              Neural surrogates that build conservation laws into their training, and the honest
-              question of when that helps. CrackTwin taught me that a physics loss can’t recover
-              information the data never contained.
-            </p>
-          </div>
-          <div>
-            <h3 class="minor-head">CFD benchmarking</h3>
-            <p>
-              Solving 2D incompressible Navier–Stokes problems across Reynolds numbers to see where
-              PINNs converge, where they stall, and why their gradients misbehave.
-            </p>
-          </div>
-          <div>
-            <h3 class="minor-head">Damage and microstructure</h3>
-            <p>
-              Machine learning for damage mechanics, anisotropic material models, and how stress moves
-              through a material’s microstructure.
-            </p>
-          </div>
-          <div>
-            <h3 class="minor-head">Automated research workflows</h3>
-            <p>
-              AI pipelines that pull results from technical papers, curate data and draft scientific
-              code, with checks a researcher can trust.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- About -->
-      <section class="chapter theme-light" id="about" aria-labelledby="about-title">
-        <header class="chapter-head wrap" data-reveal>
-          <h2 class="headline" id="about-title">Beyond the work.</h2>
-          <p class="sub">
-            Teaching, building communities, and better ways to explore difficult ideas.
-          </p>
-        </header>
-        <div class="grid-2 wrap">
-          <div>
-            <h3 class="minor-head">STEM Hub, founder and lead coordinator</h3>
-            <p>
-              I founded a technical club for students covering applied physics, introductory machine
-              learning and IoT hardware. I wrote its hands-on curriculum, linking classroom physics with
-              Arduino prototyping and numerical modelling, organise lab workshops, and mentor younger
-              students through open-source software and microcontroller projects.
-            </p>
-          </div>
-          <div>
-            <h3 class="minor-head">Digital Scientific Computing Community, founder</h3>
-            <p>
-              I founded and moderate an online student community on scientific computing, physics
-              simulation and machine learning, and coordinate its peer-led review sessions and
-              collaborative open-source scientific software projects.
-            </p>
-          </div>
-          <div>
-            <h3 class="minor-head">vivo Ignite 2026</h3>
-            <p>Achiever 30, Edition 4. My Aether Smart Badge idea was selected.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section class="contact theme-dark" id="contact" aria-labelledby="contact-title">
-        <canvas class="contact-flow" data-fluid="text" data-fluid-target="#contact-title" aria-hidden="true"></canvas>
-        <div class="contact-content">
-          <h2 class="contact-title" id="contact-title"><span data-word>Let’s</span> <span data-word>talk</span><br> <span data-word>physics.</span></h2>
-          <p class="sub">If you’d like to talk about physics, research or something you’re building, send me a note.</p>
-          <p class="contact-actions">
-            <a class="button" href="mailto:shauryaattreya@gmail.com">Email me</a>
-            <a class="more" href="https://github.com/ShauryaAttreya37" rel="me">GitHub</a>
-            <a class="more" href="https://www.linkedin.com/in/shaurya-attreya-ba962033b/" rel="me">LinkedIn</a>
-            <a class="more" href="https://www.physiverse.org/">Physiverse</a>
-          </p>
-        </div>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="contact-title" id="contact-title" data-reveal="words">If you work on any of these, I’d like to hear from you.</h2>
+        <p class="actions contact-actions" data-reveal>
+          <a class="btn btn-primary btn-large" href="mailto:shauryaattreya@gmail.com">shauryaattreya@gmail.com</a>
+        </p>
+        <p class="contact-links" data-reveal>
+          <a href="https://github.com/ShauryaAttreya37" rel="me">GitHub</a>
+          <a href="https://www.linkedin.com/in/shaurya-attreya-ba962033b/" rel="me">LinkedIn</a>
+          <a href="https://www.physiverse.org/">Physiverse</a>
+        </p>
+        <p class="about" data-reveal>
+          I founded STEM Hub, a hands-on club for applied physics, introductory machine learning and IoT
+          hardware, and wrote its curriculum. I also founded and moderate an online community on scientific
+          computing, physics simulation and machine learning.
+        </p>
       </section>
     </main>
 
-    <!-- Lightboxes. Kept outside the sections so transforms never trap them. -->
-    <div class="lightbox" id="lb-aether-badge" role="dialog" aria-modal="true" aria-label="Assembled Aether badge prototype">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Live PM2.5, air-quality band and shift dose on the badge</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/aether_assets/badge-prototype.webp" alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale" loading="lazy"></div>
-        <div class="lightbox-foot"><span>3D-printed enclosure, caliper for scale</span><a href="assets/aether_assets/badge-prototype.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
+    <footer class="footer">
+      <p>Every simulation on this page runs live in your browser.</p>
+      <p>© 2026 Shaurya Attreya</p>
+    </footer>
 
-    <div class="lightbox" id="lb-aether-pair" role="dialog" aria-modal="true" aria-label="Aether app pairing screen">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel lightbox-panel-phone">
-        <div class="lightbox-head"><p>Pair the badge, no account</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><span class="iphone"><span class="iphone-screen"><img src="assets/aether_assets/app-pairing.webp" alt="Aether app pairing screen: Meet Aether, Air you can act on, a disconnected badge, a Pair badge button, and a Private by design note saying there is no account and no cloud history" loading="lazy"></span><span class="iphone-island" aria-hidden="true"></span></span></div>
-        <div class="lightbox-foot"><span>Companion PWA</span><a href="assets/aether_assets/app-pairing.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-aether-now" role="dialog" aria-modal="true" aria-label="Aether app Now screen">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel lightbox-panel-phone">
-        <div class="lightbox-head"><p>Live reading and shift dose</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><span class="iphone"><span class="iphone-screen"><img src="assets/aether_assets/app-now.webp" alt="Aether app Now screen in demo mode with sample data: PM2.5 of 78 µg/m³ in the Moderate band, advice to limit exposure, shift dose at 64% of a 192 µg·h/m³ reference budget, and 138 µg/m³ expected in the next two hours" loading="lazy"></span><span class="iphone-island" aria-hidden="true"></span></span></div>
-        <div class="lightbox-foot"><span>Companion PWA, demo mode with sample data</span><a href="assets/aether_assets/app-now.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-aether-forecast" role="dialog" aria-modal="true" aria-label="Aether app Forecast screen">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel lightbox-panel-phone">
-        <div class="lightbox-head"><p>Mask hours and 72-hour outlook</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><span class="iphone"><span class="iphone-screen"><img src="assets/aether_assets/app-forecast.webp" alt="Aether app Forecast screen in demo mode with sample forecast data: mask-hour tiles for now, +1 h and +6 h, and a 72-hour outlook chart for Delhi-NCR with a shaded error band" loading="lazy"></span><span class="iphone-island" aria-hidden="true"></span></span></div>
-        <div class="lightbox-foot"><span>Companion PWA, demo mode with sample forecast data</span><a href="assets/aether_assets/app-forecast.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-rsna-2" role="dialog" aria-modal="true" aria-label="Cached series slices, aspect-fitted">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Cached series slices, full field of view, aspect-fitted</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/rsna_assets/2.webp" alt="Jupyter notebook output of 8 knee MRI sagittal slices aspect-fitted" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Multi-slice knee MRI series, slices 0 to 14</span><a href="assets/rsna_assets/2.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-rsna-4" role="dialog" aria-modal="true" aria-label="Overfit gate curves">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Overfit training gate: BCE loss, accuracy and macro AUC</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/rsna_assets/4.webp" alt="Jupyter notebook plots of loss convergence, binary accuracy, and macro AUC progression" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Curves reaching loss ≤ 0.05, accuracy 100% and macro AUC ≥ 0.99</span><a href="assets/rsna_assets/4.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-rsna-1" role="dialog" aria-modal="true" aria-label="Study cache inspection and gate criteria">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Study cache inspection and gate specifications</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/rsna_assets/1.webp" alt="Jupyter notebook cell inspecting tensor shapes and setting overfit gate requirements" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Tensor cache dimensions, hit-rate checks and gate setup</span><a href="assets/rsna_assets/1.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-rsna-3" role="dialog" aria-modal="true" aria-label="160-epoch memorization run">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>160-epoch memorization gate progress</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/rsna_assets/3.webp" alt="Jupyter notebook training logs from epoch 1 to epoch 160 showing convergence" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Loss falling and macro AUC rising to 0.9874</span><a href="assets/rsna_assets/3.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <div class="lightbox" id="lb-rsna-5" role="dialog" aria-modal="true" aria-label="Gold fine-tuning loss and held-out macro AUC">
-      <a class="lightbox-backdrop" href="#close" aria-label="Close"></a>
-      <div class="lightbox-panel">
-        <div class="lightbox-head"><p>Gold fine-tuning loss and held-out macro AUC</p><a class="lightbox-close" href="#close" aria-label="Close">×</a></div>
-        <div class="lightbox-media"><img src="assets/rsna_assets/5.webp" alt="Plots of gold fine-tuning loss and held-out gold macro AUC across epochs" loading="lazy"></div>
-        <div class="lightbox-foot"><span>Training BCE loss and held-out gold macro AUC over 11 fine-tuning epochs</span><a href="assets/rsna_assets/5.webp" target="_blank" rel="noopener">Open full size</a></div>
-      </div>
-    </div>
-
-    <script src="js/motion.js" defer></script>
-    <script src="js/fluid.js?v=20261210" defer></script>
-    <script src="js/fringes.js" defer></script>
-    <script src="js/orbits.js" defer></script>
-    <script src="js/chaos.js?v=20261210b" defer></script>
-    <script src="js/graph.js" defer></script>
-    <script src="js/varpro.js" defer></script>
+    <script src="js/palette.js?v=20261214pro2" defer></script>
+    <script src="js/motion.js?v=20261214pro2" defer></script>
+    <script src="js/cinema.js?v=20261214pro2" defer></script>
+    <script src="js/fluid.js?v=20261214pro2" defer></script>
+    <script src="js/fringes.js?v=20261214pro2" defer></script>
+    <script src="js/orbits.js?v=20261214pro2" defer></script>
+    <script src="js/chaos.js?v=20261214pro2" defer></script>
+    <script src="js/varpro.js?v=20261214pro2" defer></script>
   </body>
 </html>

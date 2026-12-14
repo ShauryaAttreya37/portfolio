@@ -25,27 +25,43 @@
   var steps = story ? Array.prototype.slice.call(story.querySelectorAll('li[data-step]')) : [];
   var progressBars = story ? Array.prototype.slice.call(story.querySelectorAll('.story-progress span')) : [];
   var stage = story ? story.querySelector('.story-stage') : null;
-  var singleColumn = window.matchMedia('(max-width: 833px)');
+  // Must match the single-column breakpoint in styles.css (@media max-width: 47.99rem).
+  var singleColumn = window.matchMedia('(max-width: 47.99rem)');
 
-  var W = canvas.width;
-  var H = canvas.height;
   var VIEW_W = 360; // overlay viewBox width
-  var TO_VIEW = VIEW_W / W;
-  var PLATE_WIDTH = W / H; // model units; the plate is 1 unit tall
-  var PX_PER_UNIT = H;
+  var ASPECT = canvas.width / canvas.height; // 4:3, from the markup
+  var PLATE_WIDTH = ASPECT; // model units; the plate is 1 unit tall
   var CRACK_Y = 0.5;
+  // Backing-store cap. The precomputed field holds ~1.6 cells per pixel at
+  // 12 bytes each, so 900k pixels is ~17 MB and one scroll frame stays cheap.
+  var MAX_PIXELS = 900000;
+  var MAX_DPR = 2;
 
   var CRACK_START = 0.42;
   var CRACK_GROWTH = 0.4;
-  // Tuned so the far field stays in dark first-order grey and the colour
-  // orders gather near the tip, as in a dark-field polariscope.
   var K_SCALE = 640; // nm of retardation per unit of K/√(2πr)
+  // Presentation choice, not physics, so the plate reads as light on black:
+  // - the zeroth- and first-order grey and white fade to black between
+  //   TOE_START_NM and GREY_TOE_NM;
+  // - brightness then rises with order, from OUTER_GAIN at GREY_TOE_NM to full
+  //   at HOT_NM, so the outer rings are dim and the rings at the tip hottest.
+  // Both scale linear light only: every hue from first-order amber up is the
+  // computed Michel-Lévy colour.
+  var TOE_START_NM = 340;
+  var GREY_TOE_NM = 470;
+  var OUTER_GAIN = 0.22;
+  var HOT_NM = 1500;
+  // Bloom: downsampled copies of the field, upscaled with bilinear filtering
+  // and added back on top. A tight glow at 1/4 size and a wide one at 1/12;
+  // the hot inner orders are brightest, so they glow the most.
+  var BLOOM_TIGHT = { downsample: 4, strength: 0.3 };
+  var BLOOM_WIDE = { downsample: 12, strength: 0.38 };
   var T_STRESS = -60; // nm; tilts the fringe loops forward
-  var BRIGHTNESS = 1.15;
-  var EXPOSURE_GAMMA = 1.8; // darkens low-order greys, keeps colour orders vivid
   var MAX_RETARDATION = 2800;
-  var WASHOUT_START = 1500; // high orders wash out to white in white light
   var LUT_SIZE = 1400;
+  // Beyond the computed chart (FRINGE.maxNm) the orders overlap until white
+  // light averages sin² to ½: a neutral grey at Y = 0.5, sRGB 188.
+  var HIGH_ORDER_GREY = 188;
 
   var GAUGE_Y = 26;
   var OCCLUDED_JUMP_X = 50;
@@ -53,37 +69,53 @@
   var VERDICT_DROP = 56;
 
   var lut = buildLut();
-  var image = ctx.createImageData(W, H);
+  var W = 0; // backing-store size in device pixels, set by sizeCanvas()
+  var H = 0;
+  var TO_VIEW = 1;
+  var PX_PER_UNIT = 1;
+  var image = null;
   var currentLength = -1;
   var currentStep = -1;
   var pillWidths = new Map();
 
   /* ---------- Fringe field ---------- */
 
-  function wavelengthToRgb(nm) {
-    var r = 0;
-    var g = 0;
-    var b = 0;
-    if (nm < 440) {
-      r = (440 - nm) / 60;
-      b = 1;
-    } else if (nm < 490) {
-      g = (nm - 440) / 50;
-      b = 1;
-    } else if (nm < 510) {
-      g = 1;
-      b = (510 - nm) / 20;
-    } else if (nm < 580) {
-      r = (nm - 510) / 70;
-      g = 1;
-    } else if (nm < 645) {
-      r = 1;
-      g = (645 - nm) / 65;
-    } else {
-      r = 1;
+  // Isochromatic colour for each retardation, taken from the computed
+  // Michel-Lévy sequence in js/palette.js (CIE 1931 + D65, dark field).
+  function buildLut() {
+    var fringe = window.FRINGE;
+    var maxNm = fringe ? fringe.maxNm : 1;
+    var table = new Uint8ClampedArray(LUT_SIZE * 3);
+    for (var j = 0; j < LUT_SIZE; j++) {
+      var retardation = (j / (LUT_SIZE - 1)) * MAX_RETARDATION;
+      var rgb;
+      if (!fringe) {
+        // palette.js missing: a plain grey ramp, never a made-up rainbow
+        var v = Math.min(255, (retardation / 1800) * 255);
+        rgb = [v, v, v];
+      } else if (retardation <= maxNm) {
+        rgb = fringe.sample(retardation / maxNm);
+      } else {
+        var last = fringe.sample(1);
+        var mix = (retardation - maxNm) / (MAX_RETARDATION - maxNm);
+        rgb = last.map(function (c) { return c + (HIGH_ORDER_GREY - c) * mix; });
+      }
+      var toned = tone(rgb, retardation);
+      table[j * 3] = toned[0];
+      table[j * 3 + 1] = toned[1];
+      table[j * 3 + 2] = toned[2];
     }
-    var edge = nm < 420 ? 0.3 + (0.7 * (nm - 380)) / 40 : nm > 680 ? 0.3 + (0.7 * (720 - nm)) / 40 : 1;
-    return [r * edge, g * edge, b * edge];
+    return table;
+  }
+
+  function toLinear(c) {
+    var v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  }
+
+  function toSrgb(v) {
+    var c = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+    return Math.round(Math.min(1, Math.max(0, c)) * 255);
   }
 
   function smoothstep(edge0, edge1, x) {
@@ -91,45 +123,43 @@
     return t * t * (3 - 2 * t);
   }
 
-  function buildLut() {
-    var spectrum = [];
-    var total = [0, 0, 0];
-    for (var nm = 400; nm <= 700; nm += 6) {
-      var rgb = wavelengthToRgb(nm);
-      spectrum.push({ nm: nm, rgb: rgb });
-      total[0] += rgb[0];
-      total[1] += rgb[1];
-      total[2] += rgb[2];
-    }
-    var table = new Uint8ClampedArray(LUT_SIZE * 3);
-    for (var j = 0; j < LUT_SIZE; j++) {
-      var retardation = (j / (LUT_SIZE - 1)) * MAX_RETARDATION;
-      var sum = [0, 0, 0];
-      for (var s = 0; s < spectrum.length; s++) {
-        var phase = Math.sin((Math.PI * retardation) / spectrum[s].nm);
-        var intensity = phase * phase;
-        sum[0] += spectrum[s].rgb[0] * intensity;
-        sum[1] += spectrum[s].rgb[1] * intensity;
-        sum[2] += spectrum[s].rgb[2] * intensity;
-      }
-      var washout = smoothstep(WASHOUT_START, MAX_RETARDATION, retardation);
-      for (var c = 0; c < 3; c++) {
-        var value = Math.min(1, (sum[c] / total[c]) * BRIGHTNESS);
-        value = value * (1 - washout) + 0.9 * washout;
-        table[j * 3 + c] = Math.pow(value, EXPOSURE_GAMMA) * 255;
-      }
-    }
-    return table;
+  // Scale linear light (hue unchanged): the low-order fade times the gain by order.
+  function tone(rgb, retardation) {
+    var k = smoothstep(TOE_START_NM, GREY_TOE_NM, retardation) *
+      (OUTER_GAIN + (1 - OUTER_GAIN) * smoothstep(GREY_TOE_NM, HOT_NM, retardation));
+    if (k >= 1) return rgb;
+    return rgb.map(function (c) { return toSrgb(toLinear(c) * k); });
   }
 
   // The crack length moves the tip (a shift in x) and scales K, nothing else,
   // so the trigonometry is tabulated once relative to the tip. Each scroll
   // frame is then a multiply-add and a square root per pixel, which keeps
   // the story smooth on phones.
-  var TIP_MIN_PX = Math.floor(CRACK_START * PX_PER_UNIT);
-  var TIP_MAX_PX = Math.ceil((PLATE_WIDTH - 0.3) * PX_PER_UNIT);
-  var FIELD_W = W + TIP_MAX_PX - TIP_MIN_PX;
+  var TIP_MIN_PX = 0;
+  var TIP_MAX_PX = 0;
+  var FIELD_W = 0;
   var field = null; // per cell: sinθ/√(2πr), T·sin(1.5θ), (T·cos(1.5θ))²
+
+  // Match the backing store to the displayed size × devicePixelRatio, capped.
+  // Returns true when the size changed (the field must be rebuilt).
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    var w = Math.round((canvas.clientWidth || canvas.width) * dpr);
+    if (w * (w / ASPECT) > MAX_PIXELS) w = Math.sqrt(MAX_PIXELS * ASPECT);
+    w = Math.max(160, Math.round(w));
+    var h = Math.round(w / ASPECT);
+    if (w === W && h === H) return false;
+    W = canvas.width = w;
+    H = canvas.height = h;
+    TO_VIEW = VIEW_W / W;
+    PX_PER_UNIT = H;
+    TIP_MIN_PX = Math.floor(CRACK_START * PX_PER_UNIT);
+    TIP_MAX_PX = Math.ceil((PLATE_WIDTH - 0.3) * PX_PER_UNIT);
+    FIELD_W = W + TIP_MAX_PX - TIP_MIN_PX;
+    field = null;
+    image = ctx.createImageData(W, H);
+    return true;
+  }
 
   function buildField() {
     field = new Float32Array(FIELD_W * H * 3);
@@ -146,6 +176,40 @@
         field[q + 2] = b * b;
       }
     }
+  }
+
+  function bloomLayer(spec) {
+    var c = document.createElement('canvas');
+    return { spec: spec, canvas: c, ctx: c.getContext('2d') };
+  }
+  var bloomTight = bloomLayer(BLOOM_TIGHT);
+  var bloomWide = bloomLayer(BLOOM_WIDE);
+
+  function downsample(layer, source) {
+    var w = Math.max(8, Math.round(W / layer.spec.downsample));
+    var h = Math.max(6, Math.round(H / layer.spec.downsample));
+    if (layer.canvas.width !== w || layer.canvas.height !== h) {
+      layer.canvas.width = w;
+      layer.canvas.height = h;
+    }
+    layer.ctx.imageSmoothingEnabled = true;
+    layer.ctx.imageSmoothingQuality = 'high';
+    layer.ctx.drawImage(source, 0, 0, w, h);
+  }
+
+  // Both copies are taken before either is added, so the glow never compounds.
+  function bloom() {
+    downsample(bloomTight, canvas);
+    downsample(bloomWide, bloomTight.canvas);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    [bloomTight, bloomWide].forEach(function (layer) {
+      ctx.globalAlpha = layer.spec.strength;
+      ctx.drawImage(layer.canvas, 0, 0, W, H);
+    });
+    ctx.restore();
   }
 
   function render(crackLength) {
@@ -170,6 +234,7 @@
       }
     }
     ctx.putImageData(image, 0, 0);
+    bloom();
 
     // The crack: a dark line from a notch at the left edge to the tip.
     var midPx = CRACK_Y * PX_PER_UNIT;
@@ -209,6 +274,10 @@
       var padding = parseFloat(text.getAttribute('x')) || 7;
       var width = text.getComputedTextLength() + padding * 2;
       rect.setAttribute('width', width.toFixed(1));
+      // v2: fully rounded ends.
+      var radius = (parseFloat(rect.getAttribute('height')) || 14) / 2;
+      rect.setAttribute('rx', radius);
+      rect.setAttribute('ry', radius);
       pillWidths.set(pill, width * pillScale);
 
       if (!pill.hasAttribute('data-base')) pill.setAttribute('data-base', pill.getAttribute('transform') || '');
@@ -297,10 +366,20 @@
     return best;
   }
 
+  // <html data-motion="off"> (system setting or the site's pause toggle): the
+  // crack no longer grows continuously with scroll. It holds one still per
+  // step and changes only when the active step changes.
+  function motionIsOff() {
+    return document.documentElement.getAttribute('data-motion') === 'off';
+  }
+
   function update() {
     var viewportHeight = window.innerHeight;
+    var step = steps.length ? activeStep(viewportHeight) : 0;
     var progress = 0;
-    if (story) {
+    if (motionIsOff()) {
+      progress = steps.length ? (step + 1) / steps.length : 1;
+    } else if (story) {
       var rect = story.getBoundingClientRect();
       progress = Math.min(1, Math.max(0, (viewportHeight * 0.5 - rect.top) / rect.height));
     }
@@ -310,7 +389,7 @@
       render(length);
       positionOverlay(length, currentStep);
     }
-    if (steps.length) setStep(activeStep(viewportHeight));
+    if (steps.length) setStep(step);
   }
 
   var frame = 0;
@@ -323,7 +402,10 @@
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('motionchange', onScroll);
   window.addEventListener('resize', function () {
+    // A new backing store is blank: redraw the field at the current length.
+    if (sizeCanvas() && currentLength >= 0) render(currentLength);
     sizePills();
     positionOverlay(currentLength, currentStep);
     onScroll();
@@ -334,6 +416,7 @@
     sizePills();
     positionOverlay(currentLength, currentStep);
   });
+  sizeCanvas();
   sizePills();
   update();
 })();
