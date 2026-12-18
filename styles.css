@@ -1273,6 +1273,23 @@ canvas[data-varpro]:focus-visible {
   margin-top: 1rem;
 }
 
+.fig-photo {
+  max-width: 64rem;
+  margin: 1rem auto 0;
+}
+
+.fig-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r-show) - 0.75rem);
+}
+
+.fig-photo .caption {
+  margin-inline: auto;
+  text-align: center;
+}
+
 /* --- LBM: the 3D film opens like the Aether photo; plots in a tabbed viewer ------- */
 
 /* The film carries its own title and colour bar, so the frame keeps its 16:9 shape
@@ -1288,7 +1305,7 @@ canvas[data-varpro]:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   transform: scale(calc(1.18 - var(--open) * 0.18));
 }
 

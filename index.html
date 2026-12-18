@@ -63,7 +63,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261218lbm">
+    <link rel="stylesheet" href="styles.css?v=20261218aether">
     <script>
       document.documentElement.classList.add('js');
       // Motion plays unless the system asks for reduced motion; a choice made
@@ -373,18 +373,22 @@
         <div class="reveal-media" data-scene="pin">
           <figure class="reveal-media-stage">
             <div class="reveal-media-frame">
-              <img
-                src="assets/aether_assets/badge-prototype.webp"
-                alt="Aether badge prototype in an orange and blue 3D-printed enclosure, its display showing Satisfactory, 45 µg/m³ PM2.5, a shift dose of 112.6 µg·h/m³, 31 °C and 62% humidity, beside a caliper for scale"
+              <video
+                data-film
+                src="assets/aether_assets/badge-live.mp4"
+                poster="assets/aether_assets/badge-live-poster.webp"
                 width="1600"
-                height="900"
-                loading="lazy"
-                decoding="async"
-              >
+                height="720"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="The Aether badge held in a hand, its orange and blue 3D-printed case framing the redesigned screen as it updates: PM2.5 around 71 µg/m³ in the Moderate band, 23.1 °C, 42% humidity and a shift dose of 351 µg·h/m³"
+              ></video>
             </div>
             <figcaption class="caption">
-              The first assembled badge, beside a caliper for scale. On screen: PM2.5 45 µg/m³, shift dose
-              112.6 µg·h/m³, 31 °C, 62% relative humidity.
+              The badge running with its redesigned screen. Live PM2.5 and its air-quality band sit inside a ring
+              gauge, with temperature, humidity and the shift dose beside it.
             </figcaption>
           </figure>
         </div>
@@ -399,6 +403,21 @@
             <p>µg/m³ RMSE at +24 hours, against 99.46 for persistence.</p>
           </li>
         </ul>
+
+        <figure class="showcase fig-photo" data-reveal data-spotlight>
+          <img
+            src="assets/aether_assets/badge-ui.webp"
+            alt="Close-up of the Aether badge's new screen: 73 µg/m³ PM2.5 inside a coloured ring gauge with a Moderate label, 23.0 °C temperature, 42% humidity, a dose of 350 µg·h/m³, and a peak of 74 over the last 30 minutes"
+            width="2000"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          >
+          <figcaption class="caption">
+            On screen: PM2.5 at 73 µg/m³, which falls in the Moderate band, 23.0 °C, 42% relative humidity and a
+            shift dose of 350 µg·h/m³. The peak over the last 30 minutes was 74.
+          </figcaption>
+        </figure>
 
         <div class="bento bento-2">
           <article class="tile tile-text" data-reveal data-spotlight>
@@ -897,6 +916,7 @@
     <script src="js/orbits.js?v=20261214pro2" defer></script>
     <script src="js/chaos.js?v=20261214pro2" defer></script>
     <script src="js/varpro.js?v=20261214pro2" defer></script>
-    <script src="js/lbm.js?v=20261218lbm" defer></script>
+    <script src="js/film.js?v=20261218aether" defer></script>
+    <script src="js/lbm.js?v=20261218aether" defer></script>
   </body>
 </html>

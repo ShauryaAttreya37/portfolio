@@ -27,10 +27,11 @@ Then open <http://localhost:8000>.
 - `js/chaos.js`: Physiverse chaos fan: 400 double pendulums a billionth of a radian apart, RK4, time scrubbed by scroll
 - `js/orbits.js`: one Kepler orbit integrated with Euler, RK4 and Yoshida on one canvas, with energy error
 - `js/varpro.js`: WilliamsVarPro illustration: profiled Williams-series residual map and damped Gauss–Newton refinement
-- `js/lbm.js`: the lattice Boltzmann chapter's 3D sphere-wake film (plays only on screen with motion on) and its tabbed results plots
+- `js/film.js`: the looping films (Aether badge, LBM sphere wake), played only on screen with motion on
+- `js/lbm.js`: the lattice Boltzmann chapter's tabbed results plots
 - `assets/og-image.jpg`: 1200×630 social share preview, rendered from the crack-tip fringe field
 - `robots.txt`, `sitemap.xml`: crawler rules and sitemap for www.shauryaattreya.com
-- `assets/rsna_assets/`, `assets/physiverse_assets/`, `assets/aether_assets/`, `assets/lbm_assets/`: project images, plus the LBM film
+- `assets/rsna_assets/`, `assets/physiverse_assets/`, `assets/aether_assets/`, `assets/lbm_assets/`: project images, plus the Aether and LBM films
 
 The page has no build step, external dependencies, analytics, cookies, or external font requests. Every simulation pauses off screen and under reduced motion.
 # portfolio
