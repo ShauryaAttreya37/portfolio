@@ -1273,6 +1273,101 @@ canvas[data-varpro]:focus-visible {
   margin-top: 1rem;
 }
 
+/* --- LBM: the 3D film opens like the Aether photo; plots in a tabbed viewer ------- */
+
+/* The film carries its own title and colour bar, so the frame keeps its 16:9 shape
+   instead of cropping it. */
+.reveal-film .reveal-media-frame {
+  width: min(100%, 90rem, 72svh * 16 / 9);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #1b1b1a;
+}
+
+.reveal-media-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(calc(1.18 - var(--open) * 0.18));
+}
+
+.chapter-lbm .stats {
+  margin-top: 1rem;
+}
+
+.plots {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.plot-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  justify-self: center;
+  padding: 0.25rem;
+  border-radius: 1.4rem;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.plot-tabs[hidden] {
+  display: none;
+}
+
+.plot-tabs button {
+  min-height: 2.4rem;
+  padding: 0.45em 1.1em;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg2);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease-soft), color 300ms ease;
+}
+
+.plot-tabs button:hover {
+  color: var(--fg);
+}
+
+.plot-tabs button[aria-selected="true"] {
+  background: var(--fg);
+  color: #000;
+}
+
+.plot[hidden] {
+  display: none;
+}
+
+.plot a {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--r-show) - 0.75rem);
+  cursor: zoom-in;
+}
+
+.plot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plot-tall a {
+  max-width: min(100%, 78svh * 2000 / 2346);
+  margin-inline: auto;
+}
+
+.plot .caption {
+  margin-inline: auto;
+  text-align: center;
+}
+
 /* --- Physiverse: chaos fan pinned while scroll scrubs time ------------------------- */
 
 .chaos {

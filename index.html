@@ -63,7 +63,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261214pro2">
+    <link rel="stylesheet" href="styles.css?v=20261218lbm">
     <script>
       document.documentElement.classList.add('js');
       // Motion plays unless the system asks for reduced motion; a choice made
@@ -436,17 +436,129 @@
           <p class="eyebrow">Lattice Boltzmann</p>
           <h2 id="lbm-title" data-reveal="words">A fluid solver in CUDA C++.</h2>
           <p class="lead" data-reveal>
-            It handles 2D and 3D flow and is written in Python and CUDA C++. The flow below runs the same
-            D2Q9 method in JavaScript on your device, so it is far slower than the real solver.
+            It solves 2D and 3D flow with the lattice Boltzmann method. There is a NumPy reference version
+            and a set of CUDA C++ kernels I wrote and drive from Python, with no CFD framework underneath.
+            The latest round added 16-bit storage, a more stable collision model and moving bodies.
+            <strong>It now resolves the 3D wake behind a sphere and gets the drag right.</strong>
           </p>
         </header>
+
+        <div class="reveal-media reveal-film" data-scene="pin">
+          <figure class="reveal-media-stage">
+            <div class="reveal-media-frame">
+              <video
+                data-film
+                src="assets/lbm_assets/sphere-wake-3d.mp4"
+                poster="assets/lbm_assets/sphere-wake-3d-poster.webp"
+                width="1920"
+                height="1080"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Twelve-second 3D film of vortex cores peeling off a sphere in alternating loops at Reynolds number 300, coloured red and blue by the direction they spin"
+              ></video>
+            </div>
+            <figcaption class="caption">
+              Vortex cores shedding from a sphere at Reynolds number 300, rendered at 60 fps from my solver on an
+              NVIDIA L4 (D3Q19 lattice, 48 grid nodes across the sphere, 16-bit storage). Each frame is a
+              saved snapshot of the flow, and only the camera moves between them.
+            </figcaption>
+          </figure>
+        </div>
+
+        <ul class="stats" aria-label="Solver results">
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">4,070 <span>MLUPS</span></p>
+            <p>Million lattice updates per second in 2D on a laptop RTX 3050 with 16-bit storage, about 1.9× float32. 3D runs at 1,830.</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">99<span>%</span></p>
+            <p>Of the GPU’s measured memory bandwidth for the float32 kernels. The method is memory-bound, so that is the ceiling.</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">0.670</p>
+            <p>Grid-converged drag coefficient of the sphere at Re 300. That is 2.1% above Johnson &amp; Patel (1999) and inside the 0.655–0.683 spread of published simulations.</p>
+          </li>
+          <li class="tile stat" data-reveal data-spotlight>
+            <p class="stat-num">88<span>%</span></p>
+            <p>Of empty-domain speed kept with a moving immersed body, after I fused the immersed-boundary method into 7 kernel launches per step. That is 2.5× the speed of the previous version.</p>
+          </li>
+        </ul>
+
+        <div class="plots" data-plots>
+          <div class="plot-tabs" role="tablist" aria-label="Solver result plots" hidden>
+            <button type="button" role="tab" id="plot-tab-throughput" aria-controls="plot-throughput" aria-selected="true">Throughput</button>
+            <button type="button" role="tab" id="plot-tab-roofline" aria-controls="plot-roofline" aria-selected="false" tabindex="-1">Roofline</button>
+            <button type="button" role="tab" id="plot-tab-sphere" aria-controls="plot-sphere" aria-selected="false" tabindex="-1">Sphere wake</button>
+            <button type="button" role="tab" id="plot-tab-stability" aria-controls="plot-stability" aria-selected="false" tabindex="-1">Stability</button>
+            <button type="button" role="tab" id="plot-tab-validation" aria-controls="plot-validation" aria-selected="false" tabindex="-1">Validation</button>
+          </div>
+
+          <figure class="showcase plot" role="tabpanel" id="plot-throughput" aria-labelledby="plot-tab-throughput" data-reveal>
+            <a href="assets/lbm_assets/throughput.webp" target="_blank" rel="noopener">
+              <img src="assets/lbm_assets/throughput.webp" width="2400" height="1384" loading="lazy" decoding="async"
+                alt="Bar charts of throughput on an RTX 3050 laptop GPU for float32, float64 and two 16-bit storage formats. In 2D, 16-bit storage reaches about 4,000 million lattice updates per second against about 2,000 for float32; in 3D, about 1,800 against 990. float32 and 16-bit runs use 90 to 99 percent of measured memory bandwidth; float64 reaches about 130 to 300.">
+            </a>
+            <figcaption class="caption">
+              Storing the populations in 16 bits gives 1.8–2.1× the float32 throughput, because half the bytes
+              move through memory. Double precision is slow here because this GPU runs FP64 at 1/64 of the FP32 rate.
+            </figcaption>
+          </figure>
+
+          <figure class="showcase plot" role="tabpanel" id="plot-roofline" aria-labelledby="plot-tab-roofline" data-reveal>
+            <a href="assets/lbm_assets/roofline.webp" target="_blank" rel="noopener">
+              <img src="assets/lbm_assets/roofline.webp" width="2400" height="1284" loading="lazy" decoding="async"
+                alt="Roofline plots for 2D and 3D kernels on an RTX 3050 laptop GPU. All kernels sit at 1.25 to 5 FLOP per byte, far left of the ridge at 37 FLOP per byte, on or near the memory-bandwidth roof. Array code written with CuPy reaches only 2 percent of the roof.">
+            </a>
+            <figcaption class="caption">
+              The method does 1.25–5 floating-point operations per byte moved, far left of this GPU’s ridge at 37,
+              so memory bandwidth sets the speed. The float32 kernels sit at 90–100% of that roof. The same
+              algorithm as plain CuPy array code reaches 2%.
+            </figcaption>
+          </figure>
+
+          <figure class="showcase plot plot-tall" role="tabpanel" id="plot-sphere" aria-labelledby="plot-tab-sphere" data-reveal>
+            <a href="assets/lbm_assets/sphere-re300.webp" target="_blank" rel="noopener">
+              <img src="assets/lbm_assets/sphere-re300.webp" width="2000" height="2346" loading="lazy" decoding="async"
+                alt="Sphere wake at Reynolds number 300. Four vorticity snapshots show the wake swinging from side to side. Below, drag and lift settle into a steady oscillation, the lift spectrum peaks at a Strouhal number of 0.132, and mean drag falls with grid size from 0.75 at 16 nodes toward a fitted limit of 0.670, close to the published band of 0.655 to 0.683.">
+            </a>
+            <figcaption class="caption">
+              The Re 300 sphere: the wake over one shedding cycle, drag and lift over time, the shedding frequency,
+              and drag converging with grid size towards 0.670. The Strouhal number, 0.133, comes out 3% low.
+            </figcaption>
+          </figure>
+
+          <figure class="showcase plot" role="tabpanel" id="plot-stability" aria-labelledby="plot-tab-stability" data-reveal>
+            <a href="assets/lbm_assets/collision.webp" target="_blank" rel="noopener">
+              <img src="assets/lbm_assets/collision.webp" width="2400" height="1456" loading="lazy" decoding="async"
+                alt="Kinetic energy of a 3D Taylor–Green vortex at Reynolds number 1600 for three collision models. BGK and TRT diverge after 5 to 9 convective times; the regularized model decays smoothly to 20 convective times. Below, errors on stable 2D cases, where the regularized model is between 0.28 and 1.12 times the TRT error.">
+            </a>
+            <figcaption class="caption">
+              A 3D Taylor–Green vortex at Re 1600. The BGK and TRT collision models blow up after 5–9 convective
+              times. The regularized model runs to the end, and on cases where all three survive its error stays
+              close to TRT’s.
+            </figcaption>
+          </figure>
+
+          <figure class="showcase plot" role="tabpanel" id="plot-validation" aria-labelledby="plot-tab-validation" data-reveal>
+            <a href="assets/lbm_assets/validation.webp" target="_blank" rel="noopener">
+              <img src="assets/lbm_assets/validation.webp" width="2000" height="1460" loading="lazy" decoding="async"
+                alt="Validation chart comparing measured drag, lift, pressure drop and Strouhal number against published reference intervals for the Schäfer–Turek cylinder benchmarks and sphere drag at Reynolds numbers 20 and 100. Eight of nine quantities fall inside the reference interval; the ninth is just outside but within its test gate.">
+            </a>
+            <figcaption class="caption">
+              Checked against the Schäfer–Turek cylinder benchmarks and sphere drag correlations: 8 of 9
+              quantities land inside the published reference interval, and all 11 pass the gates in the test suite.
+            </figcaption>
+          </figure>
+        </div>
 
         <figure class="fig-flow fig-bleed" data-reveal>
           <canvas class="flow-canvas" id="cylinder-flow" data-fluid="cylinder" aria-hidden="true"></canvas>
           <figcaption class="caption">
             Flow past a cylinder at Reynolds number ≈ <output data-telemetry="re" for="cylinder-flow">100</output>,
-            computed live on your device with the D2Q9 lattice Boltzmann method. Vortices shed from
-            alternate sides and form a Kármán vortex street.
+            computed live on your device with the D2Q9 method in JavaScript, far slower than the CUDA solver.
+            Vortices shed from alternate sides and form a Kármán vortex street.
           </figcaption>
           <dl class="telemetry flow-readout" aria-label="Live solver readout">
             <div><dt>Grid</dt><dd><output data-telemetry="grid" for="cylinder-flow">–</output></dd></div>
@@ -455,9 +567,9 @@
           </dl>
         </figure>
 
-
         <footer class="chapter-foot" data-reveal>
           <p class="actions"><a class="btn btn-primary" href="https://shauryaattreya37.github.io/High-Performance-LBM-On-GPU-//">Read about the physics and validation</a></p>
+          <p class="built">Built with Python, CUDA C++, CuPy and NumPy. Plots made with Makie.</p>
         </footer>
       </section>
 
@@ -785,5 +897,6 @@
     <script src="js/orbits.js?v=20261214pro2" defer></script>
     <script src="js/chaos.js?v=20261214pro2" defer></script>
     <script src="js/varpro.js?v=20261214pro2" defer></script>
+    <script src="js/lbm.js?v=20261218lbm" defer></script>
   </body>
 </html>
