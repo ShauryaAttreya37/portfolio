@@ -792,11 +792,18 @@
               Its five tools let an MCP-compatible agent, such as Claude Code, Claude Desktop or Cursor, build
               and query an image-derived knowledge graph.
             </p>
+            <p>
+              I have two more pull requests open in the team’s internal <code>opengraph_workspace</code>
+              repository. They add the managed backend behind the desktop app: a TypeScript API and worker on
+              PostgreSQL that keeps each account’s data separate and runs a credit ledger guarding against
+              overspending and double charges. They also add durable image-to-graph builds, and answers to
+              questions that cite only evidence found in the graph.
+            </p>
             <p class="actions">
               <a class="btn btn-primary btn-small" href="https://opengraphai.io">Visit opengraphai.io</a>
               <a class="btn btn-ghost btn-small" href="https://github.com/OpenGraphAI/opengraph-ai">See it on GitHub</a>
             </p>
-            <p class="built">Built with React 19, TypeScript, Vite, TanStack Router, Start and Query, Tailwind CSS, Supabase, Python and MCP.</p>
+            <p class="built">Built with React 19, TypeScript, Vite, TanStack Router, Start and Query, Tailwind CSS, Supabase, PostgreSQL, Python and MCP.</p>
           </article>
           <article class="tile tile-text" data-reveal data-spotlight>
             <p class="eyebrow">In progress</p>
